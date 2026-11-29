@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-11-29 15:17:32Z, sha 3d91e2f79563; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-11-29 15:18:02Z, sha 49da99b0b384; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -1101,9 +1101,15 @@ const neat = steps * 0.035 * (w / 83);
 const ex = (c.st * c.sm / 60 * 3.5 * w + c.tm / 60 * 2.4 * w) / 7;  // нетто-ккал: силовая ≈4,5 MET, ходьба 5 км/ч ≈3,4 MET
 return {bmr, base: bmr * 1.15, tef: 0.10 * c.kcal, neat, ex, steps, off: off || 0, tdee: bmr * 1.15 + 0.10 * c.kcal + neat + ex + (off || 0)};
 }
+const fcBreaks = () => (D && D.strategy && Array.isArray(D.strategy.breaks) ? D.strategy.breaks : []);
+function fcBrk(k) {  // 29.11: сколько дней k-й недели прогноза попадает в диет-брейк (там едим в поддержку — дефицита нет)
+const B = fcBreaks(); if (!B.length || !WPTS.length) return 0; const s = Date.parse(WPTS[WPTS.length - 1].d); let n = 0;
+for (let i = (k - 1) * 7 + 1; i <= k * 7; i++) { const d = new Date(s + i * 864e5).toISOString().slice(0, 10); if (B.some(b => b.start <= d && d <= b.end)) n++; }
+return n;
+}
 function fcRun(c, w0, off, L) {
 L = L || 0; const pts = [{wk: 0, kg: w0, fat: 0, lean: 0}]; let w = w0, fat = 0, lean = 0, reach = null;
-for (let k = 1; k <= 52; k++) { const t = fcTdee(c, w, off), dE = -(t.tdee - c.kcal) * 7, df = (dE - 1800 * L) / 7700;  // жир 7700, мышцы 1800 ккал/кг
+for (let k = 1; k <= 52; k++) { const t = fcTdee(c, w, off), dE = -(t.tdee - c.kcal) * (7 - fcBrk(k)), df = (dE - 1800 * L) / 7700;  // жир 7700, мышцы 1800 ккал/кг
 fat += df; lean += L; w += df + L; pts.push({wk: k, kg: w, fat, lean});
 if (reach == null && ((w0 > c.goal && w <= c.goal) || (w0 < c.goal && w >= c.goal))) reach = k; }
 return {pts, reach};
@@ -1153,6 +1159,8 @@ const at = k => run.pts[k] ? fcNum(Math.round(run.pts[k].kg * 10) / 10) : '—';
 let when = '';
 if (run.reach != null) { const dd = new Date(Date.parse(last.d) + run.reach * 7 * 864e5); when = `🎯 Цель ${fcNum(c.goal)} кг — ≈ <b>${dm(dd.toISOString().slice(0, 10))}.${String(dd.getFullYear()).slice(2)}</b> (через ${run.reach} нед)`; }
 else when = (def > 0 && c.goal < w0) ? '🎯 За год до цели не дойдёшь с этими настройками' : (c.goal >= w0 ? '🎯 Цель выше текущего веса' : '🎯 С профицитом вес к цели не пойдёт');
+const fb = fcBreaks().filter(b => b.end > last.d);
+if (fb.length) when += `<div class="sub" style="margin-top:2px">🎄 Учтён диет-брейк ${fb.map(b => dm(b.start) + '–' + dm(b.end)).join(', ')}: эти дни на поддержке, вес стоит</div>`;
 const warn = rate > w0 * 0.01 ? '<div class="sub warn" style="margin-top:4px">⚠ Быстрее 1 % веса в неделю — растёт риск терять мышцы. Держи белок 150 г и силовые.</div>'
 : (def < 0 ? `<div class="sub warn" style="margin-top:4px">Профицит ${fmt(Math.round(-def))} ккал/день — вес пойдёт вверх.</div>` : '');
 const trTxt = tr ? `<div class="lbl" style="margin-top:8px"><span>📊 По факту (весы, ${tr.days} дн)</span><b class="${tr.perWk <= 0 ? 'ok' : 'warn'}">${tr.perWk > 0 ? '+' : ''}${fcNum(Math.round(tr.perWk * 100) / 100)} кг/нед</b></div>`
@@ -1205,7 +1213,7 @@ el.innerHTML = `<h2>💪 Рекомпозиция и прогноз</h2>${fcVerd
       <div id="fc-sc" style="margin-top:8px">${changed ? '<div class="sub"><b>С этими изменениями:</b></div>' + fcResult(c, true) : '<div class="sub">Пока ничего не менял — сценарий совпадает с прогнозом выше.</div>'}</div>
       ${changed ? '<button class="btn ghost" data-fcr="1" style="margin-top:6px">↺ Сбросить к моим данным</button>' : ''}
     </details>
-    <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">Берутся твои данные за 4 недели: еда из «Питания», шаги по сменам и выходным, тренировки из «Активности», вес — средняя за 7 дней. Обмен — формула Миффлина–Сан Жеора ×1,15, переваривание 10 %, шаги ≈ 0,035 ккал за шаг, силовая ≈ 4,5 MET, дорожка ≈ 3,4 MET. Потом расход подгоняется под факт: сколько ты реально ел и как реально менялся вес (не больше ±600 ккал). Рекомпозиция: килограмм жира ≈ 7700 ккал, килограмм мышц ≈ 1800 — поэтому прирост мышц делает весы «медленнее». Прирост мышц — оценка: потолок ≈ 0,25 кг/мес, меньше при большом дефиците, без роста силы и при редких силовых. Сила — по каждому упражнению последняя тренировка против предыдущей (нагрузка, потом повторы). Вердикт сводит вес (средняя 7 дн), талию (по пупку) и силу. Вес пересчитывается каждую неделю, поэтому кривая выполаживается. Первые дни дефицита вес падает быстрее из-за воды — это нормально.</div></details>`;
+    <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">Берутся твои данные за 4 недели: еда из «Питания», шаги по сменам и выходным, тренировки из «Активности», вес — средняя за 7 дней. Обмен — формула Миффлина–Сан Жеора ×1,15, переваривание 10 %, шаги ≈ 0,035 ккал за шаг, силовая ≈ 4,5 MET, дорожка ≈ 3,4 MET. Потом расход подгоняется под факт: сколько ты реально ел и как реально менялся вес (не больше ±600 ккал). Рекомпозиция: килограмм жира ≈ 7700 ккал, килограмм мышц ≈ 1800 — поэтому прирост мышц делает весы «медленнее». Прирост мышц — оценка: потолок ≈ 0,25 кг/мес, меньше при большом дефиците, без роста силы и при редких силовых. Сила — по каждому упражнению последняя тренировка против предыдущей (нагрузка, потом повторы). Вердикт сводит вес (средняя 7 дн), талию (по пупку) и силу. Вес пересчитывается каждую неделю, поэтому кривая выполаживается. Дни диет-брейка (из плана питания) идут без дефицита. Первые дни дефицита вес падает быстрее из-за воды — это нормально.</div></details>`;
 }
 $('fcast').addEventListener('toggle', e => { if (e.target.id === 'fc-what') store.set('dunn_fco', e.target.open ? '1' : '0'); }, true);
 $('fcast').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.fc; if (!k) return;
