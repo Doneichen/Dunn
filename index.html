@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-11-30 08:48:27Z, sha 0cbff903aefa; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-11-30 08:50:17Z, sha 74738cfcfe36; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -463,7 +463,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 
 <div class="wrap" id="app" hidden>
   <header><div class="logo">D</div><div class="htx"><h1>DUNN</h1><div class="sub"><i id="ldi" class="ldi ldi-spin" title="загружаю…"></i><span id="upd"></span></div></div><div class="hbtns"><button class="hb hb-add" id="addbtn" title="записать" aria-label="записать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="mebtn" title="мой профиль" aria-label="мой профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="hb" id="thbtn" aria-label="настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb lockbtn" id="lockbtn" title="заблокировать" aria-label="заблокировать"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div></header>
-  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div></section>
+  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
@@ -665,6 +665,7 @@ $('rel').innerHTML = `<h2>Релизы</h2>
     ${r.soon.length ? '<div class="sub">скоро</div><ul>' + r.soon.map(ri).join('') + '</ul>' : ''}
     ${r.recent.length ? '<div class="sub" style="margin-top:8px">недавно вышло</div><ul>' + r.recent.map(ri).join('') + '</ul>' : ''}
     ${r.later.length ? '<div class="sub" style="margin-top:8px">ждём</div><ul>' + r.later.map(ri).join('') + '</ul>' : ''}`;
+const S = d.sched || []; $('dsch').hidden = !S.length; $('dsch').innerHTML = `<details><summary><h2 style="display:inline">🤖 Что делает Дан</h2></summary>${S.map(g => `<div class="sub" style="margin-top:8px"><b>${esc(g.h)}</b></div><ul>${g.i.map(x => `<li><span>${esc(x[1])}</span><span class="due">${esc(x[0])}</span></li>`).join('')}</ul>`).join('')}<div class="sub" style="margin-top:8px">${esc(d.sched_note || '')}</div></details>`;
 }
 
 let TK = null, tdi = -1;
@@ -1213,7 +1214,7 @@ el.innerHTML = `<h2>💪 Рекомпозиция и прогноз</h2>${fcVerd
       <div id="fc-sc" style="margin-top:8px">${changed ? '<div class="sub"><b>С этими изменениями:</b></div>' + fcResult(c, true) : '<div class="sub">Пока ничего не менял — сценарий совпадает с прогнозом выше.</div>'}</div>
       ${changed ? '<button class="btn ghost" data-fcr="1" style="margin-top:6px">↺ Сбросить к моим данным</button>' : ''}
     </details>
-    <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">Берутся твои данные за 4 недели: еда из «Питания», шаги по сменам и выходным, тренировки из «Активности», вес — средняя за 7 дней. Обмен — формула Миффлина–Сан Жеора ×1,15, переваривание 10 %, шаги ≈ 0,035 ккал за шаг, силовая ≈ 4,5 MET, дорожка ≈ 3,4 MET. Потом расход подгоняется под факт: сколько ты реально ел и как реально менялся вес (не больше ±600 ккал). Рекомпозиция: килограмм жира ≈ 7700 ккал, килограмм мышц ≈ 1800 — поэтому прирост мышц делает весы «медленнее». Прирост мышц — оценка: потолок ≈ 0,25 кг/мес, меньше при большом дефиците, без роста силы и при редких силовых. Сила — по каждому упражнению последняя тренировка против предыдущей (нагрузка, потом повторы). Вердикт сводит вес (средняя 7 дн), талию (по пупку) и силу. Вес пересчитывается каждую неделю, поэтому кривая выполаживается. Дни диет-брейка (из плана питания) идут без дефицита. Первые дни дефицита вес падает быстрее из-за воды — это нормально.</div></details>`;
+    <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">${esc(((D||{}).txt||{}).fc||'')}</div></details>`;
 }
 $('fcast').addEventListener('toggle', e => { if (e.target.id === 'fc-what') store.set('dunn_fco', e.target.open ? '1' : '0'); }, true);
 $('fcast').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.fc; if (!k) return;
