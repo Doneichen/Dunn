@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-11-30 08:56:48Z, sha 1290449f8ddf; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-11-30 09:09:49Z, sha 69c9eab236b2; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -463,7 +463,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 
 <div class="wrap" id="app" hidden>
   <header><div class="logo">D</div><div class="htx"><h1>DUNN</h1><div class="sub"><i id="ldi" class="ldi ldi-spin" title="загружаю…"></i><span id="upd"></span></div></div><div class="hbtns"><button class="hb hb-add" id="addbtn" title="записать" aria-label="записать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="mebtn" title="мой профиль" aria-label="мой профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="hb" id="thbtn" aria-label="настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb lockbtn" id="lockbtn" title="заблокировать" aria-label="заблокировать"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div></header>
-  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
+  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="ntf" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
@@ -665,6 +665,8 @@ $('rel').innerHTML = `<h2>Релизы</h2>
     ${r.soon.length ? '<div class="sub">скоро</div><ul>' + r.soon.map(ri).join('') + '</ul>' : ''}
     ${r.recent.length ? '<div class="sub" style="margin-top:8px">недавно вышло</div><ul>' + r.recent.map(ri).join('') + '</ul>' : ''}
     ${r.later.length ? '<div class="sub" style="margin-top:8px">ждём</div><ul>' + r.later.map(ri).join('') + '</ul>' : ''}`;
+const N = d.ntf || {}, nl = (h, a, n) => a && a.length ? `<div class="sub" style="margin-top:6px"><b>${h}</b>${n > a.length ? ' · ещё ' + (n - a.length) : ''}</div><ul>${a.map(x => `<li${okId(x.id) ? ` data-nid="${esc(x.id)}"` : ''}><span>${esc(x.t)}</span><span class="due">${esc(x.w || '')}</span></li>`).join('')}</ul>` : '', nh = nl('⏳ Ждёт твоего ответа', N.w, N.wn) + nl('⚠️ Пропущено', N.m, N.mn) + nl('🔜 Скоро', N.s, 0);
+$('ntf').hidden = !nh; $('ntf').innerHTML = '<h2>🔔 Сейчас</h2>' + nh;
 const S = d.sched || []; $('dsch').hidden = !S.length; $('dsch').innerHTML = `<details><summary><h2 style="display:inline">🤖 Что делает Дан</h2></summary>${S.map(g => `<div class="sub" style="margin-top:8px"><b>${esc(g.h)}</b></div><ul>${g.i.map(x => `<li><span>${esc(x[1])}</span><span class="due">${esc(x[0])}</span></li>`).join('')}</ul>`).join('')}<div class="sub" style="margin-top:8px">${esc(d.sched_note || '')}</div></details>` + ((d.checks || []).length ? `<details style="margin-top:10px"><summary><h2 style="display:inline">🧾 Команды проверки</h2></summary><div class="sub">нажми — скопируется, отправь Дану после ответа</div>${d.checks.map(c => `<div class="sub" style="margin-top:10px"><b>${esc(c.t)}</b></div><button class="btn ghost" data-cp="${esc(c.c)}">⧉ ${esc(c.c)}</button><ul class="kbl">${c.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : '');
 }
 
@@ -859,7 +861,7 @@ return `<div class="fpi${it[3] ? ' sent' : ''}"><span data-fpe="${n}">${x ? esc(
 + (isToday && !it[3] ? `<button data-fps="${n}" aria-label="записать">🥫</button>` : '') + `<button data-fpx="${n}" aria-label="убрать">✕</button></div>` + (FPE && FPE.it === it && x ? fpEdHtml(it) : ''); }).join(''); });
 if (!rows.length) h += `<div class="sub">${isToday ? 'Набери, что съел или собираешься съесть, — посчитаю, сколько останется.' : 'Распиши день заранее — увидишь, влезаешь ли в цель.'}</div>`;
 h += `<div class="fpadd">${FSL.map((sl, si) => `<button data-fpa="${si}">＋ ${SLOT_ICO[sl]}</button>`).join('')}</div>`;
-if (isToday && rows.some(([it]) => !it[3])) h += `<div class="sub" id="fp-h" style="margin-top:6px">Тап по продукту — поправить граммы или «+30». 🥫 — один продукт, «🥫 весь приём» — все неотправленные продукты приёма одной фразой. Фраза уйдёт в буфер и чат со мной: «Вставить» → «Отправить». Продукты из Базы (#b…) пока пиши мне сам: «#b0123 200 г».</div>`;
+if (isToday && rows.some(([it]) => !it[3])) h += `<div class="sub" id="fp-h" style="margin-top:6px">${esc(((D||{}).txt||{}).fp||'')}</div>`;
 return h + '</div>';
 }
 $('meals').addEventListener('click', e => {
@@ -1216,6 +1218,7 @@ el.innerHTML = `<h2>💪 Рекомпозиция и прогноз</h2>${fcVerd
     </details>
     <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">${esc(((D||{}).txt||{}).fc||'')}</div></details>`;
 }
+$('ntf').addEventListener('click', e => { const l = e.target.closest('[data-nid]'); if (l) dunnLinks.notion(l.dataset.nid); });
 $('dsch').addEventListener('click', e => { const b = e.target.closest('[data-cp]'); if (!b) return; try { navigator.clipboard.writeText(b.dataset.cp); b.textContent = '✓ скопировано'; hap(); } catch (x) {} });
 $('fcast').addEventListener('toggle', e => { if (e.target.id === 'fc-what') store.set('dunn_fco', e.target.open ? '1' : '0'); }, true);
 $('fcast').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.fc; if (!k) return;
@@ -1599,7 +1602,7 @@ const daySeg = f.saved ? '' : `<div class="dseg">${['А', 'Б'].map(d => `<butto
 return modeSeg() + (f.saved && f.sum ? sumCard(f.sum) : '') + (f.saved ? '' : dlCard(f.date) + earlyCard() + rdCard(f)) + daySeg + startH + `<div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
       <select class="fsel" id="w-tpl">${GD.tpl.map(t => `<option${t.name === f.tpl ? ' selected' : ''}>${esc(t.name)}</option>`).join('') || '<option>без шаблона</option>'}</select>
       <input class="finp" type="date" id="w-date" value="${esc(f.date)}"></div>
-    <div class="sub" style="margin-top:6px">Подставлено «как в прошлый раз» — правь цифры по ходу. RPE и «до отк.» — по каждому подходу: 0 до отказа = RPE 10, 1 = RPE 9, 2 = RPE 8; заполняй любое из двух, второе посчитается само. ✓ — подход сделан, запускает отдых 1:30; пустой ✓ берёт прошлый результат. Заметки к упражнениям — по желанию, общая внизу. Черновик сохраняется сам.</div>
+    <div class="sub" style="margin-top:6px">${esc(((D||{}).txt||{}).wo||'')}</div>
     <label class="ramp"><input type="checkbox" id="w-ramp"${store.get('dunn_ramp') === '1' ? ' checked' : ''}><span>🔥 Подводящий подход: рабочая нагрузка × 1–2 повтора → отдых 1:30 → рабочие</span></label>
     ${wuCard(f, 'warmup', '🔥 Разминка')}
     ${f.ex.map((e, i) => { const pv = f.ex[i - 1], newSec = e.sec && (!pv || pv.sec !== e.sec), newGrp = e.gi != null && (!pv || pv.gi !== e.gi);
