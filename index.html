@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-03 06:18:13Z, sha d6bb977e826e; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-03 06:19:23Z, sha 50d8eb11f318; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -468,7 +468,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
   <section class="tab" data-tab="tasks" hidden><div class="seg" id="tseg" style="margin-top:12px;grid-template-columns:repeat(3,1fr)"><button data-tv="list">📋 Задачи</button><button data-tv="pj">📁 Проекты</button><button data-tv="dl">🔁 Дейлики</button></div><div class="card" id="tdays"></div><div class="card" id="tasks"></div><div class="card" id="dailies" hidden></div></section>
-  <section class="tab" data-tab="me" hidden><div class="card" id="me"></div></section><section class="tab" data-tab="money" hidden><div class="card" id="money"></div><div class="card" id="mfc"></div><div class="card" id="mdays"></div><div class="card" id="mcats"></div><div class="card" id="mdebts"></div><div class="card" id="mlast"></div></section>
+  <section class="tab" data-tab="me" hidden><div class="card" id="me"></div></section><section class="tab" data-tab="money" hidden><div class="card" id="mntf" hidden></div><div class="card" id="money"></div><div class="card" id="mfc"></div><div class="card" id="mdays"></div><div class="card" id="mcats"></div><div class="card" id="mdebts"></div><div class="card" id="mlast"></div></section>
 </div>
 
 <div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
@@ -667,6 +667,7 @@ $('rel').innerHTML = `<h2>Релизы</h2>
     ${r.later.length ? '<div class="sub" style="margin-top:8px">ждём</div><ul>' + r.later.map(ri).join('') + '</ul>' : ''}`;
 const N = d.ntf || {}, nl = (h, a, n) => a && a.length ? `<div class="sub" style="margin-top:6px"><b>${h}</b>${n > a.length ? ' · ещё ' + (n - a.length) : ''}</div><ul>${a.map(x => `<li${okId(x.id) ? ` data-nid="${esc(x.id)}"` : ''}><span>${esc(x.t)}</span><span class="due">${esc(x.w || '')}</span></li>`).join('')}</ul>` : '', nh = nl('⏳ Ждёт твоего ответа', N.w, N.wn) + nl('⚠️ Пропущено', N.m, N.mn) + nl('🔜 Скоро', N.s, 0);
 $('ntf').hidden = !nh; $('ntf').innerHTML = '<h2>🔔 Сейчас</h2>' + nh;
+const MN = (d.money || {}).ntf || {}, mh = nl('💸 Скоро списание' + (MN.sum ? ' · ' + rub(MN.sum) : ''), MN.p, MN.pn) + nl('💰 Скоро доход', MN.i, 0); $('mntf').hidden = !mh; $('mntf').innerHTML = '<h2>🔔 Сейчас</h2>' + mh;
 const S = d.sched || []; $('dsch').hidden = !S.length; $('dsch').innerHTML = `<details><summary><h2 style="display:inline">🤖 Что делает Дан</h2></summary>${S.map(g => `<div class="sub" style="margin-top:8px"><b>${esc(g.h)}</b></div><ul>${g.i.map(x => `<li><span>${esc(x[1])}</span><span class="due">${esc(x[0])}</span></li>`).join('')}</ul>`).join('')}<div class="sub" style="margin-top:8px">${esc(d.sched_note || '')}</div></details>` + ((d.checks || []).length ? `<details style="margin-top:10px"><summary><h2 style="display:inline">🧾 Команды проверки</h2></summary><div class="sub">нажми — скопируется, отправь Дану после ответа</div>${d.checks.map(c => `<div class="sub" style="margin-top:10px"><b>${esc(c.t)}</b></div><button class="btn ghost" data-cp="${esc(c.c)}">⧉ ${esc(c.c)}</button><ul class="kbl">${c.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : '');
 }
 
@@ -1218,7 +1219,7 @@ el.innerHTML = `<h2>💪 Рекомпозиция и прогноз</h2>${fcVerd
     </details>
     <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">${esc(((D||{}).txt||{}).fc||'')}</div></details>`;
 }
-$('ntf').addEventListener('click', e => { const l = e.target.closest('[data-nid]'); if (l) dunnLinks.notion(l.dataset.nid); });
+['ntf', 'mntf'].forEach(k => $(k).addEventListener('click', e => { const l = e.target.closest('[data-nid]'); if (l) dunnLinks.notion(l.dataset.nid); }));
 $('dsch').addEventListener('click', e => { const b = e.target.closest('[data-cp]'); if (!b) return; try { navigator.clipboard.writeText(b.dataset.cp); b.textContent = '✓ скопировано'; hap(); } catch (x) {} });
 $('fcast').addEventListener('toggle', e => { if (e.target.id === 'fc-what') store.set('dunn_fco', e.target.open ? '1' : '0'); }, true);
 $('fcast').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.fc; if (!k) return;
