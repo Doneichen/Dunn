@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-10 08:59:06Z, sha 407034f0e0a7; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-10 10:30:56Z, sha 5bbf5cd420af; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -303,7 +303,7 @@ details.ml li .mm{width:100%;font:11px ui-monospace,Menlo,monospace;color:var(--
 .dq{padding:8px 0;border-bottom:1px solid var(--line)}.dq:last-of-type{border-bottom:0}.dqn{color:var(--tx);font-size:14px}.dqs{color:var(--amb);font-weight:700;white-space:nowrap}
 .dqh{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:5px}.dqh i{height:6px;border-radius:2px;background:var(--ln3)}.dqh i.d{background:var(--ok)}.dqh i.m{background:var(--red)}.dqh i.f{background:#5aa9e6}
 .psort{display:flex;gap:4px;margin:6px 0 4px}.psort button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--mut)}.psort button.on{border-color:var(--cy);color:var(--cy)}.pr .hi{color:var(--cy);font-weight:600}.pr .prx{color:var(--mut);font-size:12px;font-weight:400}.pr .pl2{font-size:11px;margin-top:5px;padding-top:4px;border-top:1px dashed var(--line)}.pr .pl2 b{color:var(--cy);font-weight:600}
-.bsc{display:flex;gap:8px;margin-top:6px}.bsc .btn{margin:0;padding:10px 12px;white-space:nowrap}.bsc .prq{margin:0}#bcam video{display:block;width:100%;max-height:45vh;border-radius:10px;margin-top:8px;background:#000}
+.bsc{display:flex;gap:8px;margin-top:6px}.bsc .btn{margin:0;padding:10px 12px;white-space:nowrap}.bsc .prq{margin:0}#bcam video,#fpk-cam video{display:block;width:100%;max-height:45vh;border-radius:10px;margin-top:8px;background:#000}
 .prq{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-size:16px;margin:10px 0 4px}
 .pr{padding:8px 0;border-top:1px solid var(--ln2);cursor:pointer}.pr:first-child{border-top:0}
 .prh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.prn{color:var(--tx);font-size:14px;min-width:0;overflow-wrap:anywhere}.pri{color:var(--cyd);font:12px ui-monospace,Menlo,monospace;white-space:nowrap}
@@ -360,18 +360,18 @@ details.ml li .mm{width:100%;font:11px ui-monospace,Menlo,monospace;color:var(--
 .pt{font:12px ui-monospace,Menlo,monospace}
 .wline{font-size:13px;color:var(--mut);margin-top:8px}.wline b{color:var(--tx);font-weight:600}
 /* «+»: черновик в чат бота */
-#add,#fpk{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:6;display:flex;align-items:flex-end;justify-content:center}
-#add[hidden],#fpk[hidden]{display:none}
-#add .sheet,#fpk .sheet{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#add,#fpk,#apk{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:6;display:flex;align-items:flex-end;justify-content:center}
+#add[hidden],#fpk[hidden],#apk[hidden]{display:none}
+#add .sheet,#fpk .sheet,#apk .sheet{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 #add .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
 #add .chips button{all:unset;cursor:pointer;padding:7px 12px;border-radius:16px;border:1px solid var(--line);color:var(--mut);font-size:13px}
 #add .chips button.on{border-color:var(--cy);color:var(--cy);background:rgba(var(--cyr),.09)}
-#add input,#add textarea,#fpk input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--cyd);background:var(--bg2);color:var(--tx);font-size:16px;margin:0 0 8px;font-family:inherit}
+#add input,#add textarea,#fpk input,#apk input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--cyd);background:var(--bg2);color:var(--tx);font-size:16px;margin:0 0 8px;font-family:inherit}
 #add textarea{height:84px;resize:none}
-#add .send,#fpk .send{width:100%;padding:12px;border:0;border-radius:10px;background:var(--cy);color:var(--oncy);font-weight:700;font-size:15px;margin-top:4px}
-#add .hint,#fpk .hint{color:var(--mut);font-size:12px;margin-top:8px;min-height:16px}
+#add .send,#fpk .send,#apk .send{width:100%;padding:12px;border:0;border-radius:10px;background:var(--cy);color:var(--oncy);font-weight:700;font-size:15px;margin-top:4px}
+#add .hint,#fpk .hint,#apk .hint{color:var(--mut);font-size:12px;margin-top:8px;min-height:16px}
 #fpk-l{max-height:42vh;overflow:auto;margin-top:4px}.fpr{padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer}.fpr small{display:block;color:var(--mut);font-size:12px}.fpr.on{color:var(--cy)}.fpb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.fps{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:10px 0 2px;font-size:14px}.fps button{all:unset;cursor:pointer;padding:4px 9px;border-radius:9px;border:1px solid var(--cyd);color:var(--cy);font-size:12px}.fpi{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fpi>span{flex:1}.fpi small{display:block;color:var(--mut);font-size:12px}.fpi.sent{opacity:.5}.fpi>span[data-fpe]{cursor:pointer}.fped{padding:6px 0 10px;border-bottom:1px solid var(--line)}.fpedr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.fpedr input{width:72px;margin:0}.fpedr button{all:unset;cursor:pointer;padding:6px 9px;border-radius:9px;border:1px solid var(--cyd);color:var(--cy);font-size:13px}.fpedr button.ok{background:rgba(var(--cyr),.14)}.fpi button,.fpadd button,.fpt button{all:unset;cursor:pointer;padding:6px 10px;border-radius:9px;border:1px solid var(--line);font-size:13px}.fpadd,.fpt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.fpt{grid-template-columns:repeat(3,1fr)}.fpadd button,.fpt button{text-align:center;color:var(--cy);border-color:var(--cyd)}.fpt button.on{background:rgba(var(--cyr),.12)}.fpw{margin-top:6px}
-#add .x,#fpk .x{all:unset;cursor:pointer;float:right;color:var(--mut);font-size:20px;line-height:1;padding:2px 6px}
+#add .x,#fpk .x,#apk .x{all:unset;cursor:pointer;float:right;color:var(--mut);font-size:20px;line-height:1;padding:2px 6px}
 
 :root[data-theme="calm"] body{background-image:none}
 :root[data-theme="light"] .sbig .over,:root[data-theme="calm"] .sbig .over{background:transparent}
@@ -430,6 +430,14 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 #qbox li{align-items:center}
 #qbox li .ck{margin-left:auto}
 #qbox .btn{margin-top:8px}
+.ml.e .ch{visibility:hidden}.ml.e .kc{color:var(--mut)}
+.mlp{all:unset;cursor:pointer;flex:none;align-self:center;padding:0 10px;border:1px solid var(--cyd);border-radius:8px;color:var(--cy);font:700 15px/24px ui-monospace,Menlo,monospace}
+#fpk .sheet{max-height:94vh;overflow:auto}
+#fpk-cam video{max-height:30vh}
+.lbl .qdel{margin-top:0;padding:2px 8px;font-size:12px;flex:none}
+#apk{z-index:7}
+.apg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#apk .hint{word-break:break-word}
 </style>
 </head>
 <body>
@@ -480,7 +488,8 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
   <section class="tab" data-tab="me" hidden><div class="card" id="me"></div></section><section class="tab" data-tab="money" hidden><div class="card" id="mntf" hidden></div><div class="card" id="money"></div><div class="card" id="mfc"></div><div class="card" id="mdays"></div><div class="card" id="mcats"></div><div class="card" id="mdebts"></div><div class="card" id="mlast"></div></section>
 </div>
 
-<div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
+<div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sc" hidden><div class="bsc"><button class="btn ghost" id="fpk-scan">📷 Сканер</button></div><div id="fpk-cam"></div></div><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
+<div id="apk" hidden><div class="sheet"><button class="x" id="apk-x" aria-label="закрыть">×</button><b>＋ свой продукт · на 100 г</b><input id="ap-n" maxlength="60" autocomplete="off" placeholder="название, как на упаковке" style="margin-top:10px"><div class="apg"><input id="ap-k" inputmode="decimal" autocomplete="off" placeholder="ккал"><input id="ap-p" inputmode="decimal" autocomplete="off" placeholder="Б"><input id="ap-f" inputmode="decimal" autocomplete="off" placeholder="Ж"><input id="ap-c" inputmode="decimal" autocomplete="off" placeholder="У"></div><div class="apg"><input id="ap-fb" inputmode="decimal" autocomplete="off" placeholder="клетч."><input id="ap-b" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="штрихкод, если есть" style="grid-column:span 3"></div><button class="send" id="ap-ok">➕ Отправить Дану</button><div class="hint" id="ap-h"></div></div></div>
 <div id="add" hidden><div class="sheet">
   <button class="x" id="add-x" aria-label="закрыть">×</button>
   <h2 style="font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--cyd);margin:2px 0 0;text-transform:uppercase">Записать Дану</h2>
@@ -558,7 +567,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '10.12a';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '10.12b';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -822,8 +831,8 @@ $('food').innerHTML = `<h2>${fdi < 0 ? 'План' : 'Питание'} · ${esc(x
     <div class="lbl"><span>${ico('fb')}Клетчатка <b>${f.fib} г</b></span><span>Шаги <b>${x.steps ?? '—'}</b>${base ? ' · база ' + base : ''}</span></div>
     ${wo ? `<div class="wline">Тренировка: <b>${esc((wo.kind || []).join(', ') || 'была')}</b>${wo.min ? ' · ' + esc(wo.min) + ' мин' : ''}</div>` : ''}
     ${fdi > 0 ? '<div class="sub" style="margin-top:8px">Б/Ж/У цели прошлых дней — по текущему плану</div>' : ''}`;
-$('meals').innerHTML = `<h2>${fdi < 0 ? 'План на день' : 'Приёмы пищи'}</h2>` + (fdi < 0 ? (meals.length ? `<div class="lbl"><span>✅ Уже записано наперёд</span></div>` + mealsHtml(meals, x.food) : '') : meals.length ? mealsHtml(meals, f) : `<div class="sub">${isToday ? 'сегодня ещё ничего' : 'в этот день ничего не записано'}</div>`)
-+ (fdi <= 0 ? fpHtml(x.d, isToday) : '') + (fdi < 0 ? '' : `<button class="btn ghost" id="bc-go" style="margin-top:10px">📷 По штрих-коду → в чат</button><div class="sub" id="bc-hint" style="margin-top:4px">Откроется чат: пришли фото штрих-кода, подпись — граммы («150 г»). Найду продукт и запишу.</div>`);
+$('meals').innerHTML = `<h2>${fdi < 0 ? 'План на день' : 'Приёмы пищи'}</h2>` + (fdi < 0 ? (meals.length ? `<div class="lbl"><span>✅ Уже записано наперёд</span></div>` + mealsHtml(meals, x.food) : '') : meals.length || isToday ? mealsHtml(meals, f, isToday) : `<div class="sub">${isToday ? 'сегодня ещё ничего' : 'в этот день ничего не записано'}</div>`)
++ (fdi <= 0 ? fpHtml(x.d, isToday) : '');
 }
 const SLOT_ICO = {'Завтрак': '🍳', 'Обед': '🍲', 'Перекус': '🍎', 'Ужин': '🌙', 'Без времени': '🕓'};
 const r1 = v => Math.round((v || 0) * 10) / 10;
@@ -853,8 +862,8 @@ if (!m.size) return {its, err: 'В этом приёме нечего отпра
 if (m.size > 10) return {its, err: 'Больше 10 продуктов в приёме — отправь по одному 🥫.'};
 const bad = [...m].find(([id, g]) => !prPhrase(id, String(g)));
 if (bad) { const x = fpX(bad[0]); return {its, err: `${x ? x.name : '#' + bad[0]}: всего ${bad[1]} г — больше 5000, фразу не отправлю.`}; }
-const ph = '🥫 записать ' + [...m].map(([id, g]) => `#${id} ${g} г`).join(', ');
-return /^🥫 записать #[pb]\d+ \d+ г(, #[pb]\d+ \d+ г){0,9}$/.test(ph) ? {its, ph} : {its, err: 'Фраза не сошлась с форматом — напиши мне сам.'};
+const ph = '🥫 записать ' + mw(si) + [...m].map(([id, g]) => `#${id} ${g} г`).join(', ');
+return new RegExp(`^🥫 записать ${MW_RE}#[pb]\\d+ \\d+ г(, #[pb]\\d+ \\d+ г){0,9}$`, 'u').test(ph) ? {its, ph} : {its, err: 'Фраза не сошлась с форматом — напиши мне сам.'};
 }
 function fpDay(i) {
 const d = dAdd(FD[0].d, -i), e = FP[d] || {}, ty = e.t || (D.fut || {})[d] || 'Выходной', a = (D.ahead || {})[d];
@@ -879,6 +888,7 @@ return h + '</div>';
 $('meals').addEventListener('click', e => {
 const b = e.target.closest('button'); if (!b) return;
 const d = (fdi < 0 ? fpDay(fdi) : FD[fdi]).d;
+if (b.dataset.mlp != null) { e.preventDefault(); if (fdi === 0) fpOpen(d, +b.dataset.mlp, 1); return; }
 if (b.dataset.fpa != null) { fpOpen(d, +b.dataset.fpa); return; }
 if (b.dataset.fpt) { fpGet(d).t = b.dataset.fpt; fpSave(); renderFood(); return; }
 if (b.dataset.fpx != null) { fpGet(d).i.splice(+b.dataset.fpx, 1); fpSave(); renderFood(); return; }
@@ -890,13 +900,13 @@ catch (err) { $('fp-h').textContent = 'Чат не открылся. Фраза 
 return; }
 const fh = t => { const x = $('fp-h'); if (x) x.textContent = t; };
 if (b.dataset.fqi != null) { const i = +b.dataset.fqi, it = fpGet(d).i[i]; if (!it || it[3]) return;
-const ls = qFoodLine([[it[1], +it[2]]]), er = ls ? qAdd(ls) : 'Граммы — целое число от 1 до 5000.';
+const ls = qFoodLine([[it[1], +it[2]]], it[0]), er = ls ? qAdd(ls) : 'Граммы — целое число от 1 до 5000.';
 if (er) { fh(er); return; } fpGet(d).i.splice(i, 1); fpSave(); renderFood(); return; }
 if (b.dataset.fqm != null) { const si = +b.dataset.fqm, its = fpGet(d).i.filter(it => it[0] === si && !it[3] && /^[pb]\d+$/.test(it[1]));
-const ls = its.length ? qFoodLine(its.map(it => [it[1], +it[2]])) : null, er = ls ? qAdd(ls) : 'В этом приёме нечего ставить в очередь (до 5000 г на продукт).';
+const ls = its.length ? qFoodLine(its.map(it => [it[1], +it[2]]), si) : null, er = ls ? qAdd(ls) : 'В этом приёме нечего ставить в очередь (до 5000 г на продукт).';
 if (er) { fh(er); return; } fpGet(d).i = fpGet(d).i.filter(it => !its.includes(it)); fpSave(); renderFood(); return; }
 if (b.dataset.fps != null) { const it = fpGet(d).i[+b.dataset.fps]; if (!it) return;
-const ph = prPhrase(it[1], String(it[2]));
+const ph = prPhrase(it[1], String(it[2]), it[0]);
 if (!ph) { $('fp-h').textContent = 'Граммы — целое число от 1 до 5000.'; return; }
 try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
 try { window.dunnLinks.bot(ph); it[3] = 1; it[4] = Date.now(); fpSave(); renderFood(); }
@@ -935,10 +945,10 @@ const byName = new Map(); PR.forEach(x => { const k = nn(x.name); if (!byName.ha
 ((D && D.food_days) || []).slice(0, 7).forEach(day => (day.meals || []).slice().sort((a, b) => String(b.t || '').localeCompare(String(a.t || ''))).forEach(m => { const x = byName.get(nn(m.pk || m.name)); if (x) add(x.id, Math.round(m.w || 0) || null); }));
 return out;
 }
-function fpOpen(d, si) { FPK = {d, si, sel: null, rg: {}}; $('fpk-t').textContent = `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · ${wd(d)}, ${dm(d)}`; $('fpk-q').value = ''; $('fpk-h').textContent = ''; $('fpk').hidden = false; fpList(); }
+function fpOpen(d, si, m) { FPK = {d, si, sel: null, rg: {}, m: m ? 1 : 0}; $('fpk-t').textContent = m ? `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · записать сейчас` : `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · ${wd(d)}, ${dm(d)}`; $('fpk-sc').hidden = !m; $('fpk-q').placeholder = m ? 'найти: творог, гречка, #p07, штрихкод' : 'найти: творог, гречка, #p07'; $('fpk-q').value = ''; $('fpk-sel').innerHTML = ''; $('fpk-h').textContent = m ? 'Выбери продукт, впиши граммы → «🥫 Записать» сейчас или «＋📤» в очередь.' : ''; $('fpk').hidden = false; fpList(); }
 function fpList() {
 const q = bnorm($('fpk-q').value.trim()).replace(/^#/, ''), ws = q.split(/\s+/).filter(w => w && !BSTOP.has(w)).map(bstem);
-const hit = x => ws.every(w => bnorm(x.name + ' ' + (x.brand || '')).includes(w)) || x.id === q;
+const isC = /^\d{8,14}$/.test(q), hit = x => isC ? !!x.code && bc0(x.code) === bc0(q) : ws.every(w => bnorm(x.name + ' ' + (x.brand || '')).includes(w)) || x.id === q;
 const rec = q ? [] : fpRecent(); rec.forEach(r => { if (r.g) FPK.rg[r.x.id] = r.g; });
 const mine = q ? PR.filter(hit).slice(0, 12) : prTop().filter(x => !rec.some(r => r.x.id === x.id)).slice(0, 15), B = q.length > 1 ? baseRows().filter(hit).slice(0, 25) : [];
 if (q.length > 1 && !BASE) setTimeout(() => { if (FPK && !$('fpk').hidden) fpList(); }, 700);
@@ -946,20 +956,32 @@ const row = (x, tag) => `<div class="fpr${FPK.sel === x.id ? ' on' : ''}" data-f
 $('fpk-l').innerHTML = (rec.length ? '<div class="sub" style="margin-top:6px">🕘 Недавние</div>' + rec.map(r => row(r.x, r.g ? `${r.g} г в прошлый раз · ` : '')).join('') : '')
 + (mine.length ? `<div class="sub" style="margin-top:6px">${q ? 'Мои продукты' : 'Частые'}</div>` + mine.map(x => row(x, '')).join('') : '')
 + (B.length ? '<div class="sub" style="margin-top:8px">База</div>' + B.map(x => row(x, x.brand ? esc(x.brand) + ' · ' : '')).join('') : '')
-+ (!mine.length && !B.length ? `<div class="sub" style="margin-top:8px">${q.length > 1 && !BASE ? 'гружу Базу…' : 'Ничего. Попробуй короче.'}</div>` : '');
++ (!mine.length && !B.length ? `<div class="sub" style="margin-top:8px">${q.length > 1 && !BASE ? 'гружу Базу…' : (isC ? bcMsg(q) : 'Ничего. Попробуй короче.') + apBtn(isC ? q : '', isC ? '' : $('fpk-q').value.trim())}</div>` : '');
 }
 function fpSel() {
 const x = FPK && fpX(FPK.sel); if (!x) { $('fpk-sel').innerHTML = ''; return; } const g = Math.round((FPK.rg || {})[x.id] || x.g || 100);
-$('fpk-sel').innerHTML = `<div class="box" style="margin-top:8px"><b>${esc(x.name)}</b><div class="prc"><input class="prg" id="fpk-g" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${g}" style="width:90px;margin:6px 0"> г <span id="fpk-v">${prCalc(x, g)}</span></div><button class="send" id="fpk-ok">Добавить</button></div>`;
+$('fpk-sel').innerHTML = `<div class="box" style="margin-top:8px"><b>${esc(x.name)}</b><div class="prc"><input class="prg" id="fpk-g" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${g}" style="width:90px;margin:6px 0"> г <span id="fpk-v">${prCalc(x, g)}</span></div>${FPK.m ? '<button class="prlog" id="fpk-log">🥫 Записать сейчас</button><button class="prlog qb" id="fpk-lq">＋📤 в очередь</button>' : '<button class="send" id="fpk-ok">Добавить</button>'}</div>`;
+}
+const fpCode = c => { const h = /^\d{8,14}$/.test(c) ? baseRows().filter(x => x.code && bc0(x.code) === bc0(c)) : []; FPK.sel = h.length === 1 ? h[0].id : null; fpSel(); fpList(); };
+function fpLog(toQ) { const x = FPK && fpX(FPK.sel), i = $('fpk-g'), v = i ? i.value.trim() : '', ph = x && prPhrase(x.id, v, FPK.si), hn = $('fpk-h');
+if (!ph) { hn.textContent = 'Граммы — целое число от 1 до 5000.'; return; }
+if (toQ) { const er = qAdd(qFoodLine([[x.id, +v]], FPK.si) || []); if (er) { hn.textContent = er; return; } hn.textContent = `📤 ${x.name}, ${+v} г — в очереди, отправишь пачкой с главной. Можно ещё.`; }
+else { try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
+try { window.dunnLinks.bot(ph); hn.textContent = `🥫 ${x.name}, ${+v} г — фраза в буфере: в чате зажми поле → «Вставить» → отправить.`; }
+catch (err) { hn.textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; return; } }
+try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (err) {}
+FPK.sel = null; $('fpk-q').value = ''; fpSel(); fpList();
 }
 $('fpk').addEventListener('input', e => {
-if (e.target.id === 'fpk-q') { FPK.sel = null; fpSel(); fpList(); return; }
+if (e.target.id === 'fpk-q') { fpCode(e.target.value.trim()); return; }
 if (e.target.id === 'fpk-g') { const v = e.target.value.replace(/\D+/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v; $('fpk-v').innerHTML = prCalc(fpX(FPK.sel), v); }
 });
 $('fpk').addEventListener('click', e => {
-if (e.target.id === 'fpk-x' || e.target.id === 'fpk') { $('fpk').hidden = true; FPK = null; renderFood(); return; }
+if (e.target.id === 'fpk-x' || e.target.id === 'fpk') { if (BSK === BSF) bstop(); $('fpk').hidden = true; FPK = null; renderFood(); return; }
 const r = e.target.closest('[data-fid]');
 if (r) { FPK.sel = r.dataset.fid; fpSel(); fpList(); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } return; }
+if (e.target.closest('#fpk-scan')) { bscan(BSF); return; }
+if (e.target.id === 'fpk-log' || e.target.id === 'fpk-lq') { fpLog(e.target.id === 'fpk-lq'); return; }
 if (e.target.id === 'fpk-ok') { const g = +$('fpk-g').value, x = fpX(FPK.sel);
 if (!x || !(g >= 1 && g <= 5000)) { $('fpk-h').textContent = 'Граммы — целое число от 1 до 5000.'; return; }
 const same = fpGet(FPK.d).i.find(y => y[0] === FPK.si && y[1] === x.id && !y[3]);
@@ -969,21 +991,25 @@ if (!fpSave()) { if (same) same[2] -= g; else fpGet(FPK.d).i.pop(); $('fpk-h').t
 try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (err) {}
 $('fpk-h').textContent = same ? `✓ ${x.name}: +${g} г, теперь ${same[2]} г. Можно ещё.` : `✓ ${x.name}, ${g} г — добавлено. Можно ещё.`; FPK.sel = null; $('fpk-q').value = ''; fpSel(); fpList(); }
 });
-function mealsHtml(meals, f) {
+function mealsHtml(meals, f, lp) {
 const order = [], by = {};
 meals.forEach(m => { const k = m.slot || 'Без времени'; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(m); });
 const onlyNoTime = order.length === 1 && order[0] === 'Без времени';
+const CAN = ['Завтрак', 'Обед', 'Перекус', 'Ужин'], all = order.slice();
+if (lp) CAN.forEach(s => { if (all.includes(s)) return; const ci = CAN.indexOf(s), j = all.findIndex(o => (CAN.includes(o) ? CAN.indexOf(o) : 99) > ci); all.splice(j < 0 ? all.length : j, 0, s); });
+const emp = k => `<details class="ml e"><summary><span class="ch">▶</span><span class="sl">${SLOT_ICO[k]} ${esc(k)}</span><span class="tm"></span><span class="kc">—</span><button class="mlp" data-mlp="${FSL.indexOf(k)}" aria-label="записать: ${esc(k)}">＋</button></summary></details>`;
+if (!meals.length) return '<div class="sub">сегодня ещё ничего</div>' + all.map(emp).join('');
 const sumOf = arr => arr.reduce((a, m) => ({kcal: a.kcal + (m.kcal || 0), p: a.p + (m.p || 0), f: a.f + (m.f || 0), c: a.c + (m.c || 0), w: a.w + (m.w || 0)}), {kcal: 0, p: 0, f: 0, c: 0, w: 0});
 const gr = w => w ? Math.round(w) + ' г' : '';  // граммовки (его просьба 12.11)
 const dayW = sumOf(meals).w;
 const sec = k => { const arr = by[k], s = sumOf(arr), ts = arr.map(m => m.t).filter(Boolean);
 const tm = ts.length ? (ts[0] === ts[ts.length - 1] ? ts[0] : ts[0] + '–' + ts[ts.length - 1]) : '';
 const hasM = arr.some(m => m.p != null);
-return `<details class="ml" open><summary><span class="ch">▶</span><span class="sl">${SLOT_ICO[k] || '·'} ${esc(onlyNoTime ? 'За день' : k)}</span><span class="tm">${esc(tm)}</span><span class="kc">${Math.round(s.kcal)} ккал</span></summary>
+return `<details class="ml" open><summary><span class="ch">▶</span><span class="sl">${SLOT_ICO[k] || '·'} ${esc(onlyNoTime ? 'За день' : k)}</span><span class="tm">${esc(tm)}</span><span class="kc">${Math.round(s.kcal)} ккал</span>${lp && !onlyNoTime && FSL.includes(k) ? `<button class="mlp" data-mlp="${FSL.indexOf(k)}" aria-label="записать: ${esc(k)}">＋</button>` : ''}</summary>
       ${hasM || s.w ? `<div class="bju">${s.w ? `<b>${gr(s.w)}</b>` + (hasM ? ' · ' : '') : ''}${hasM ? `Б ${r1(s.p)} · Ж ${r1(s.f)} · У ${r1(s.c)}` : ''}</div>` : ''}
       <ul>${arr.map(m => `<li><span class="nm">${esc(m.name)}</span><span class="due">${m.kcal}</span>${m.p != null || m.w ? `<span class="mm">${m.w ? `<b>${gr(m.w)}</b> · ` : ''}${m.t ? esc(m.t) + ' · ' : ''}${m.p != null ? `Б ${r1(m.p)} Ж ${r1(m.f)} У ${r1(m.c)}` : ''}</span>` : ''}</li>`).join('')}</ul></details>`; };
 return `<div class="mtot"><span>Всего <b>${f.kcal}</b> ккал${dayW ? ` · ${gr(dayW)} еды` : ''}</span><span>Б ${f.p} · Ж ${f.f} · У ${f.c}</span></div>
-    ${order.map(sec).join('')}
+    ${all.map(k => by[k] ? sec(k) : emp(k)).join('')}
     <div class="sub" style="margin-top:8px">Всего включает псиллиум (60 ккал, У 16). Тап по приёму сворачивает его.</div>`;
 }
 let WPTS = [], wsel = null, ssel = 0, DF = null;
@@ -2041,9 +2067,13 @@ try { window.dunnLinks.bot(ph); SEL.ids.forEach(b => STEP_SENT[b] = 1); SEL.ids 
 say('Фраза в буфере: вставь в чат и отправь. Отмечу и отвечу.'); }
 catch (err) { say('Не открылся чат. Фраза в буфере — вставь её боту сам.'); } }
 
-let Q = null;
+let Q = null, QARM = '';
+const MEAL_WORD = false;
+const MW_RE = MEAL_WORD ? '(?:(?:завтрак|обед|перекус|ужин) )?' : '';
+const mw = si => MEAL_WORD && FSL[si] ? FSL[si].toLowerCase() + ' ' : '';
 const Q_STALE = 70 * 36e5;
-const Q_RE = {c: /^✓ «[^«»\n]{1,40}» #[0-9a-f]{32}$/u, s: /^☑️? «[^«»\n]{1,15}» #[0-9a-f]{32} #[0-9a-f]{32}$/u, f: /^🥫 \d{2}\.\d{2} \d{2}:\d{2} #[pb]\d+ \d+ г(, #[pb]\d+ \d+ г){0,9}$/u};
+const Q_RE = {c: /^✓ «[^«»\n]{1,40}» #[0-9a-f]{32}$/u, s: /^☑️? «[^«»\n]{1,15}» #[0-9a-f]{32} #[0-9a-f]{32}$/u, f: new RegExp(`^🥫 \\d{2}\\.\\d{2} \\d{2}:\\d{2} ${MW_RE}#[pb]\\d+ \\d+ г(, #[pb]\\d+ \\d+ г){0,9}$`, 'u')};
+const Q_FR = new RegExp(`^🥫 (\\d\\d\\.\\d\\d) (\\d\\d:\\d\\d) ${MW_RE}(.+)$`, 'u');
 const qKind = l => l.startsWith('✓') ? 'c' : l.startsWith('☑') ? 's' : l.startsWith('🥫') ? 'f' : '';
 const qOk = l => typeof l === 'string' && !!qKind(l) && Q_RE[qKind(l)].test(l);
 const qKey = l => { const k = qKind(l), m = /#([0-9a-f]{32})$/.exec(l); return (k === 'c' || k === 's') && m ? k + m[1] : ''; };
@@ -2071,13 +2101,13 @@ for (const l of lines) { const k = qKey(l); if (k && have.has(k)) return 'Это
 const nq = {n: Q.n.concat(lines), f: Q.f, m: Q.m};
 if (qJson(nq).length > 4000) return 'Очередь полна — сначала отправь 📤 с главной.';
 Q = nq; qChanged(); return ''; }
-function qFoodLine(its) { const m = new Map(); its.forEach(([id, g]) => m.set(id, (m.get(id) || 0) + (+g)));
+function qFoodLine(its, si) { const m = new Map(); its.forEach(([id, g]) => m.set(id, (m.get(id) || 0) + (+g)));
 const a = [...m]; if (!a.length || a.some(([id, g]) => !/^[pb]\d+$/.test(id) || !Number.isInteger(g) || g < 1 || g > 5000)) return null;
-const t = qNow(), out = []; for (let i = 0; i < a.length; i += 10) out.push(`🥫 ${t} ` + a.slice(i, i + 10).map(([id, g]) => `#${id} ${g} г`).join(', ')); return out; }
+const t = qNow(), out = []; for (let i = 0; i < a.length; i += 10) out.push(`🥫 ${t} ` + mw(si) + a.slice(i, i + 10).map(([id, g]) => `#${id} ${g} г`).join(', ')); return out; }
 const qBaseWait = () => { if (BASE || !D || !D.base) return; loadBase(); if (BASEP && !BASEP.q) { BASEP.q = 1; BASEP.then(() => { qRender(); try { renderFood(); } catch (e) {} }); } };
 const qItems = s => s.split(', ').map(p => { const m = /^#([pb]\d+) (\d+) г$/.exec(p); const x = m && fpX(m[1]); if (m && !x && m[1][0] === 'b') qBaseWait(); return m ? {id: m[1], g: +m[2], x} : {id: p, g: 0, x: null}; });
 function qFood(d) { const z = {n: 0, kcal: 0, p: 0, f: 0, c: 0, ls: []}; if (!Q || !d) return z; const dd = d.slice(8, 10) + '.' + d.slice(5, 7);
-qAll().forEach(l => { const m = /^🥫 (\d\d\.\d\d) (\d\d:\d\d) (.+)$/u.exec(l); if (!m || m[1] !== dd || !qOk(l)) return; let k = 0;
+qAll().forEach(l => { const m = Q_FR.exec(l); if (!m || m[1] !== dd || !qOk(l)) return; let k = 0;
 const nm = qItems(m[3]).map(({id, g, x}) => { if (x) { const r = g / 100; k += (x.kcal || 0) * r; z.p += (x.p || 0) * r; z.f += (x.f || 0) * r; z.c += (x.c || 0) * r; } return (x ? x.name : '#' + id) + ' ' + g + ' г'; });
 z.n++; z.kcal += k; z.ls.push(`${m[2]} ${nm.join(', ')} · ${Math.round(k)} ккал`); });
 ['kcal', 'p', 'f', 'c'].forEach(k => z[k] = Math.round(z[k])); return z; }
@@ -2085,7 +2115,7 @@ const qFoodHtml = d => { const z = qFood(d); return z.n ? `<div class="sub warn"
 const qDesc = l => { const k = qKind(l);
 if (k === 'c') return '✓ закрыть: ' + l.replace(/^✓ «(.*)» #[0-9a-f]{32}$/u, '$1');
 if (k === 's') return '☑ шаг: ' + l.replace(/^☑️? «(.*)» #[0-9a-f]{32} #[0-9a-f]{32}$/u, '$1');
-const m = /^🥫 (\S+ \S+) (.+)$/u.exec(l); return m ? `🥫 ${m[1]}: ` + qItems(m[2]).map(({id, g, x}) => (x ? x.name : '#' + id) + ' ' + g + ' г').join(', ') : l; };
+const m = Q_FR.exec(l); return m ? `🥫 ${m[1]} ${m[2]}: ` + qItems(m[3]).map(({id, g, x}) => (x ? x.name : '#' + id) + ' ' + g + ' г').join(', ') : l; };
 function qSync() { if (!Q || !D || !Array.isArray(D.batches)) { qRender(); return false; }
 const by = {}; D.batches.forEach(b => { if (b && typeof b.q === 'string') by[b.q] = b; });
 let ch = false, back = [];
@@ -2107,7 +2137,7 @@ el.hidden = false;
 el.innerHTML = '<h2>📤 Очередь</h2>'
 + (Q.m ? `<ul><li><span class="bad">${esc(Q.m)}</span><button class="ck" data-qm="1" aria-label="скрыть">✕</button></li></ul>` : '')
 + (go ? `<button class="btn" id="qgo">📤 ${go}</button>` : '') + `<div class="sub" id="qh" style="margin-top:6px">${esc(hint)}</div>`
-+ fz.map(f => `<div class="lbl" style="margin-top:10px"><span>пачка #q${esc(f.q)} (${f.l.length}) — ${f.s ? 'отправлена, жду подтверждения' : 'ещё не отправлена'}${f.l.some(qBad) ? ' · <b class="warn">в ней еда старше 3 суток — отклоню, строки вернутся сюда</b>' : ''}</span></div><ul>${f.l.map(l => `<li><span>${esc(qDesc(l))}</span></li>`).join('')}</ul>`).join('')
++ fz.map(f => `<div class="lbl" style="margin-top:10px"><span>пачка #q${esc(f.q)} (${f.l.length}) — ${f.s ? 'отправлена, жду подтверждения' : 'ещё не отправлена'}${f.l.some(qBad) ? ' · <b class="warn">в ней еда старше 3 суток — отклоню, строки вернутся сюда</b>' : ''}</span><button class="tn qdel" data-qdel="${esc(f.q)}">${QARM === f.q ? '✕ точно отменить?' : '✕ отменить пачку'}</button></div><ul>${f.l.map(l => `<li><span>${esc(qDesc(l))}</span></li>`).join('')}</ul>`).join('')
 + (Q.n.length ? `<div class="lbl" style="margin-top:10px"><span>${fz.length ? 'в следующую пачку' : 'в пачку'}</span></div><ul>${Q.n.map((l, i) => `<li><span>${esc(qDesc(l))}${qBad(l) ? ` <b class="warn">· ${qBad(l)}: в пачку не пойдёт — удали или впиши мне сам</b>` : ''}</span><button class="ck" data-qx="${i}" aria-label="убрать">✕</button></li>`).join('')}</ul>` : ''); }
 function qGo() { if (!Q) return;
 let b = Q.f.find(f => !f.s);
@@ -2125,6 +2155,9 @@ catch (e) { m = 'Чат не открылся. Пачка в буфере — в
 qSave(); qRender(m); try { D && renderFood(); } catch (e) {} }
 $('qbox').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !Q) return;
 if (b.id === 'qgo') { qGo(); return; }
+if (!b.dataset.qdel) QARM = '';
+if (b.dataset.qdel) { const q = b.dataset.qdel; if (QARM !== q) { QARM = q; qRender(`Ещё раз «✕» — пачка #q${q} пропадёт из очереди вместе со строками, назад не вернётся. Если ты её уже отправил Дану — он её всё равно разберёт.`); return; }
+QARM = ''; Q.f = Q.f.filter(f => f.q !== q); qChanged(); return; }
 if (b.dataset.qm) { Q.m = ''; qChanged(); return; }
 if (b.dataset.qx != null) { const i = +b.dataset.qx; if (Q.n[i] == null) return; Q.n.splice(i, 1); qChanged(); } });
 async function qLoad() { let v = null; try { v = JSON.parse(await kget('dunn_q') || 'null'); } catch (e) {}
@@ -2326,12 +2359,41 @@ let hit = all.filter(x => isCode ? bc0(x.code) === bc0(q) : (!bk || x.kind === b
 if (!hit.length && !isCode && ws.length > 1) { near = true; const nh = x => ws.filter(w => txt(x).includes(w)).length;
 hit = all.filter(x => !bk || x.kind === bk).map(x => [x, nh(x)]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1] || rk(a[0]) - rk(b[0])).slice(0, 30).map(a => a[0]); }
 const show = hit.slice(0, 60);
-if (!show.length) return `<div class="sub" style="margin-top:6px">${!isCode ? 'Ничего не нашлось. Попробуй короче или другим словом.' : /^(\d{8}|\d{13})$/.test(q) && !eck(q) ? 'Цифры не сходятся с контрольной — проверь.' : `Штрихкода ${esc(q)} нет в базе. Сфоткай этикетку (КБЖУ + штрихкод) и отправь Дану — добавлю.`}</div>`;
+if (!show.length) return `<div class="sub" style="margin-top:6px">${!isCode ? 'Ничего не нашлось. Попробуй короче или другим словом.' : bcMsg(q)}${apBtn(isCode ? q : '', isCode ? '' : bq.trim())}</div>`;
 return `<div class="sub" style="margin:4px 0">${near ? 'точно не нашлось — вот похожее' : hit.length > 60 ? `показаны 60 из ${hit.length} — уточни` : `найдено ${hit.length}`}</div>` + show.map(x =>
 `<div class="pr${x.id === bsel ? ' on' : ''}" data-bid="${esc(x.id)}"><div class="prh"><span class="prn">${esc(x.name)}${x.brand ? `<span class="bsrc ${x.kind === 'shop' ? 'off' : 'of'}">${esc(x.brand)}</span>` : ''}</span><span class="pri">#${esc(x.id)}</span></div>`
 + `<div class="sub">100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}${x.g ? ` · порция ${esc(x.g)} г` : ''}${x.chk ? ' · ⚠ сверь' : ''}${x.ap ? ' · ≈ аналог США' : ''}</div></div>`).join('');
 }
 const bc0 = s => String(s || '').replace(/^0+/, '');
+const ADD_PRODUCT = false;
+const AP_RE = /^➕ продукт «[^«»\n]{1,60}»(?: \d{8,14})?: \d{1,3}(?:,\d{1,2})? ккал, Б \d{1,3}(?:,\d{1,2})?, Ж \d{1,3}(?:,\d{1,2})?, У \d{1,3}(?:,\d{1,2})?(?:, клетчатка \d{1,3}(?:,\d{1,2})?)? на 100 г$/u;
+const apBtn = (code, name) => ADD_PRODUCT ? `<div><button class="tn" data-apo="${/^\d{8,14}$/.test(code || '') ? code : ''}" data-apn="${esc(String(name || '').slice(0, 60))}">＋ свой продукт</button></div>` : '';
+function apOpen(code, name) { if (!ADD_PRODUCT) return;
+$('ap-n').value = String(name || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60); $('ap-b').value = /^\d{8,14}$/.test(code || '') ? code : '';
+['ap-k', 'ap-p', 'ap-f', 'ap-c', 'ap-fb'].forEach(i => { $(i).value = ''; }); $('apk').hidden = false; apCheck(); }
+function apRead() { if (!ADD_PRODUCT) return {err: 'Пока выключено.'};
+const nm = $('ap-n').value.replace(/\s+/g, ' ').trim(), n = [...nm].length, code = $('ap-b').value.trim();
+if (!n) return {err: 'Впиши название, как на упаковке.'}; if (n > 60) return {err: 'Название — до 60 символов.'}; if (/[«»]/.test(nm)) return {err: 'В названии — без « и ».'};
+const num = (id, max, opt) => { const s = $(id).value.trim(); if (!s && opt) return ''; if (!/^\d{1,3}(?:[.,]\d{1,2})?$/.test(s)) return null; const v = +s.replace(',', '.'); return v <= max ? v : null; };
+const k = num('ap-k', 950), p = num('ap-p', 100), f = num('ap-f', 100), c = num('ap-c', 100), fb = num('ap-fb', 100, 1);
+if (k == null) return {err: 'Ккал на 100 г — число от 0 до 950, дробь через запятую.'};
+if (p == null || f == null || c == null) return {err: 'Б, Ж, У на 100 г — числа от 0 до 100.'};
+if (Math.round((p + f + c) * 100) > 10500) return {err: 'Б + Ж + У больше 105 г на 100 г — проверь этикетку.'};
+if (fb == null) return {err: 'Клетчатка — число от 0 до 100 или пусто.'};
+if (code && !/^\d{8,14}$/.test(code)) return {err: 'Штрихкод — от 8 до 14 цифр или пусто.'};
+const d = v => String(v).replace('.', ',');
+const ph = `➕ продукт «${nm}»${code ? ' ' + code : ''}: ${d(k)} ккал, Б ${d(p)}, Ж ${d(f)}, У ${d(c)}${fb === '' ? '' : ', клетчатка ' + d(fb)} на 100 г`;
+if (!AP_RE.test(ph)) return {err: 'Фраза не сошлась с форматом — напиши мне сам.'};
+return {ph, warn: code && /^(\d{8}|\d{13})$/.test(code) && !eck(code) ? 'Контрольная цифра штрихкода не сходится — проверь цифры.' : ''}; }
+function apCheck() { const r = apRead(); $('ap-h').textContent = r.ph ? (r.warn ? r.warn + ' ' : '') + 'Уйдёт: ' + r.ph : r.err; }
+function apSend() { const r = apRead(), hn = $('ap-h'); if (!r.ph) { hn.textContent = r.err; return; }
+try { navigator.clipboard && navigator.clipboard.writeText(r.ph).catch(() => {}); } catch (err) {}
+try { window.dunnLinks.bot(r.ph); hn.textContent = 'Фраза в буфере: в чате зажми поле ввода → «Вставить» → отправить. Добавлю продукт и отвечу.'; }
+catch (err) { hn.textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; } }
+$('apk').addEventListener('input', e => { if (e.target.id === 'ap-b') { const v = e.target.value.replace(/\D+/g, '').slice(0, 14); if (v !== e.target.value) e.target.value = v; } if (ADD_PRODUCT) apCheck(); });
+$('apk').addEventListener('click', e => { if (e.target.id === 'apk-x' || e.target.id === 'apk') { $('apk').hidden = true; return; } if (e.target.id === 'ap-ok') apSend(); });
+['prods', 'fpk'].forEach(k => $(k).addEventListener('click', e => { const b = e.target.closest('[data-apo]'); if (b) apOpen(b.dataset.apo, b.dataset.apn); }));
+const bcMsg = q => /^(\d{8}|\d{13})$/.test(q) && !eck(q) ? 'Цифры не сходятся с контрольной — проверь.' : `Штрихкода ${esc(q)} нет в базе. Сфоткай этикетку (КБЖУ + штрихкод) и отправь Дану — добавлю.`;
 function bgo() { const q = bq.trim(), h = /^\d{8,14}$/.test(q) ? baseRows().filter(x => x.code && bc0(x.code) === bc0(q)) : []; bsel = h.length === 1 ? h[0].id : null; $('bl').innerHTML = baseList(); baseSel(); }
 const EL = '3211222121221411113212311114131212133112', EP = [0, 11, 13, 14, 19, 25, 28, 21, 22, 26];
 const eck = c => { let s = 0; for (let i = c.length - 2, w = 3; i >= 0; i--, w = 4 - w) s += c[i] * w; return (10 - s % 10) % 10 == c[c.length - 1]; };
@@ -2351,16 +2413,19 @@ if (f) continue; if (n > 4) { c = EP.indexOf(p); if (c < 0) continue; d = c + d;
 if (eck(d)) return d; }
 return ''; }
 let BS = null, BSW = 0;
-function bstop() { if (BS) { clearTimeout(BS.t); BS.s.getTracks().forEach(t => t.stop()); BS = null; } const o = $('bcam'), b = $('bscan'); if (o) o.innerHTML = ''; if (b) b.textContent = '📷 Сканер'; }
-async function bscan() { if (BS) return bstop(); if (BSW) return; BSW = 1;
-const o = $('bcam'); let s;
+const BSB = {cam: 'bcam', btn: 'bscan', dg: 'в поле справа от кнопки', hit: c => { bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); }};
+const BSF = {cam: 'fpk-cam', btn: 'fpk-scan', dg: 'в поиск выше', hit: c => { if (!FPK) return; $('fpk-q').value = c; fpCode(c); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } }};
+let BSK = BSB;
+function bstop() { if (BS) { clearTimeout(BS.t); BS.s.getTracks().forEach(t => t.stop()); BS = null; } const o = $(BSK.cam), b = $(BSK.btn); if (o) o.innerHTML = ''; if (b) b.textContent = '📷 Сканер'; }
+async function bscan(k) { if (BS) return bstop(); if (BSW) return; BSW = 1; BSK = k || BSB;
+const o = $(BSK.cam); let s;
 try { s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}}); }
-catch (e) { BSW = 0; o.innerHTML = `<div class="sub" style="margin-top:6px">Камера недоступна (${esc(e && e.name)}). Впиши цифры под штрихкодом в поле справа от кнопки.</div>`; return; }
+catch (e) { BSW = 0; o.innerHTML = `<div class="sub" style="margin-top:6px">Камера недоступна (${esc(e && e.name)}). Впиши цифры под штрихкодом ${BSK.dg}.</div>`; return; }
 BSW = 0; o.innerHTML = '<video playsinline muted></video><div class="sub">Штрихкод — горизонтально, в середине кадра. Поймаю сам.</div>';
 const v = o.firstChild, cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true}); let bd = null;
 if ('BarcodeDetector' in window) try { bd = new BarcodeDetector({formats: ['ean_13', 'ean_8', 'upc_a']}); } catch (e) {}
-BS = {s, h: {}}; $('bscan').textContent = '✕ Стоп'; v.srcObject = s; v.play().catch(() => {});
-const tick = async () => { if (!BS || BS.s !== s) return; if (!v.offsetParent || document.hidden) return bstop(); let c = '';
+BS = {s, h: {}}; $(BSK.btn).textContent = '✕ Стоп'; v.srcObject = s; v.play().catch(() => {});
+const tick = async () => { if (!BS || BS.s !== s) return; if (!v.getClientRects().length || document.hidden) return bstop(); let c = '';
 if (bd) try { const r = await bd.detect(v); c = r[0] ? r[0].rawValue : ''; } catch (e) {}
 if (!BS || BS.s !== s) return;
 const w = Math.min(v.videoWidth, 1280), h = Math.round(v.videoHeight * w / v.videoWidth);
@@ -2368,7 +2433,7 @@ if (!c && w) { cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h); const H
 for (let y = 0; y < H && !c; y += H / 12 + 1 | 0) { const px = []; for (let x = 0; x < w; x++) px.push(im[(y * w + x) * 4 + 1]);
 const z = ean(px); if (z && (BS.h[z] = (BS.h[z] || 0) + 1) > 1) c = z; } }
 if (!/^\d{8,14}$/.test(c)) { BS.t = setTimeout(tick, 150); return; }
-bstop(); try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (e) {} bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+const k = BSK; bstop(); try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (e) {} k.hit(c); };
 tick(); }
 function baseSel() {
 const x = baseRows().find(y => y.id === bsel); if (!x) { $('bsel').innerHTML = ''; return; }
@@ -2473,7 +2538,7 @@ $('prl').innerHTML = all.length ? all.map(x => `<div class="pr${x.id === psel ? 
 + `<div class="sub">${per(x)}${x.src === 'label' ? ' · этикетка' : ''}</div>${pl2(x)}</div>`).join('')
 : `<div class="sub" style="margin-top:6px">${pv === 'top' && pcat ? 'В этой категории нет продуктов, которые ел 2+ раза — смотри «Все продукты».' : 'Ничего не нашлось. Новый продукт — пришли этикетку, добавлю.'}</div>`;
 }
-const prPhrase = (id, g) => /^[pb]\d+$/.test(id) && /^\d{1,4}$/.test(g) && +g >= 1 && +g <= 5000 ? `🥫 записать #${id} ${+g} г` : null;
+const prPhrase = (id, g, si) => /^[pb]\d+$/.test(id) && /^\d{1,4}$/.test(g) && +g >= 1 && +g <= 5000 ? `🥫 записать ${mw(si)}#${id} ${+g} г` : null;
 $('prods').addEventListener('click', e => {
 const qb = e.target.closest('button[data-qlog]');
 if (qb) { const x = prBy(psel), inp = $('prsel').querySelector('.prg'); if (!x || !inp) return; const v = inp.value.trim();
@@ -2620,9 +2685,6 @@ if (r.note) h += `<div class="sub" style="margin-top:10px;line-height:1.45">${es
 h += `<div class="sub" style="margin-top:10px">Записать съеденное: напиши мне «${esc(r.name.toLowerCase())} 1 порция» или граммы.</div>`;
 $('recs').innerHTML = h;
 }
-$('meals').addEventListener('click', async e => { if (!e.target.closest('#bc-go')) return; const ph = '📷 штрих-код';
-try { await navigator.clipboard.writeText(ph); } catch (err) {}
-try { window.dunnLinks.bot(ph); $('bc-hint').textContent = 'Чат открыт: пришли фото штрих-кода, подпись — граммы.'; } catch (err) { $('bc-hint').textContent = 'Открой чат с ботом и пришли фото штрих-кода с граммами.'; } });
 $('recs').addEventListener('input', e => { if (RB && e.target.closest('#recs')) rbRead(); });
 $('recs').addEventListener('click', async e => {
 const rb = e.target.closest('[data-rb]');
