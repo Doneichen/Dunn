@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-10 12:46:11Z, sha fbcd2454a01d; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-10 15:41:16Z, sha 843d50e1df0c; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -589,7 +589,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '10.12i';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '10.12j';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -976,7 +976,8 @@ return out;
 function fpOpen(d, si, m) { FPK = {d, si, sel: null, rg: {}, m: m ? 1 : 0, tab: '', bk: '', bn: 60}; $('fpk-t').textContent = m ? `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · записать сейчас` : `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · ${wd(d)}, ${dm(d)}`; $('fpk-sc').hidden = false; $('fpk-q').placeholder = 'найти: творог, гречка, #p07, штрихкод'; $('fpk-q').value = ''; $('fpk-sel').innerHTML = ''; $('fpk-h').textContent = m ? 'Выбери продукт, впиши граммы → «🥫 Записать» сейчас или «＋📤» в очередь.' : ''; $('fpk').hidden = false; fpList(); camBtns(); }
 const fpRow = (x, tag) => `<div class="fpr${FPK.sel === x.id ? ' on' : ''}" data-fid="${esc(x.id)}">${esc(x.name)}<small>${tag}#${esc(x.id)} · 100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}</small></div>`;
 const fpQ = () => { const q = bnorm($('fpk-q').value.trim()).replace(/^#/, ''), ws = q.split(/\s+/).filter(w => w && !BSTOP.has(w)).map(bstem), isC = /^\d{8,14}$/.test(q);
-return {q, isC, hit: x => isC ? !!x.code && bc0(x.code) === bc0(q) : ws.every(w => bnorm(x.name + ' ' + (x.brand || '')).includes(w)) || x.id === q}; };
+const qt = isC ? [] : sQuery($('fpk-q').value.trim().replace(/^#/, ''));
+return {q, isC, hit: x => isC ? !!x.code && bc0(x.code) === bc0(q) : ws.every(w => bnorm(x.name + ' ' + (x.brand || '')).includes(w)) || x.id === q || sAll(x, qt)}; };
 const fpMore = (all, tag) => { const n = FPK.bn || 60; return all.slice(0, n).map(x => fpRow(x, tag(x))).join('') + (all.length > n ? `<button class="tn" data-fkm="1">ещё ${Math.min(60, all.length - n)} (осталось ${all.length - n})</button>` : ''); };
 const FPT = [['', '🕘 Недавние'], ['my', '📋 Мои'], ['b', '🔎 База'], ['r', '📖 Рецепты']];
 function fpMine() { const {q, hit} = fpQ(), all = PR.filter(x => !q || hit(x)).slice().sort((a, b) => a.name.localeCompare(b.name, 'ru'));
@@ -989,8 +990,8 @@ function fpBase() { const raw = $('fpk-q').value.trim(), q = bnorm(raw).trim(), 
 if (!BASE) { loadBase(); if (BASEP && !BASEP.f) { BASEP.f = 1; BASEP.then(() => { if (FPK && FPK.tab === 'b' && !$('fpk').hidden) fpList(); }); } return '<div class="sub" style="margin-top:6px">Распаковываю базу…</div>'; }
 const r = q.length >= 2 ? baseHits(raw, k) : {hit: baseRows().filter(x => !k || x.kind === k).sort((a, b) => a.name.localeCompare(b.name, 'ru')), near: false, isCode: false};
 if (!r.hit.length) return `<div class="sub" style="margin-top:6px">${r.isCode ? bcMsg(q) : 'Ничего не нашлось. Попробуй короче или другим словом.'}${apBtn(r.isCode ? q : '', r.isCode ? '' : raw)}</div>`;
-return `<div class="sub" style="margin:6px 0 2px">${r.near ? 'точно не нашлось — вот похожее' : q.length >= 2 ? `найдено в Базе: ${r.hit.length}` : `в Базе ${r.hit.length}${k ? ' · ' + BK[k] : ''} — по алфавиту, или впиши поиск`}</div>`
-+ fpMore(r.hit, x => x.brand ? esc(x.brand) + ' · ' : ''); }
+return `<div class="sub" style="margin:6px 0 2px">${r.near ? 'Похожие: точно такого нет' : q.length >= 2 ? `найдено в Базе: ${r.hit.length}` : `в Базе ${r.hit.length}${k ? ' · ' + BK[k] : ''} — по алфавиту, или впиши поиск`}</div>`
++ fpMore(r.hit, x => x.brand ? esc(x.brand) + ' · ' : '') + (r.near ? apBtn('', raw) : ''); }
 function fpList() {
 const tab = FPK.tab || '';
 $('fpk-tb').innerHTML = `<div class="seg">${FPT.map(([v, t]) => `<button data-fks="${v}" class="${v === tab ? 'on' : ''}">${t}</button>`).join('')}</div>`
@@ -998,13 +999,13 @@ $('fpk-tb').innerHTML = `<div class="seg">${FPT.map(([v, t]) => `<button data-fk
 if (tab) { $('fpk-l').innerHTML = tab === 'b' ? fpBase() : tab === 'r' ? fpRec() : fpMine(); return; }
 const {q, isC, hit} = fpQ();
 const rec = q ? [] : fpRecent(); rec.forEach(r => { if (r.g) FPK.rg[r.x.id] = r.g; });
-const mine = q ? PR.filter(hit).slice(0, 12) : prTop().filter(x => !rec.some(r => r.x.id === x.id)).slice(0, 15), BA = q.length > 1 ? baseRows().filter(hit) : [], B = BA.slice(0, 25), RC = q.length > 1 ? rcAll().filter(x => !x.bad && hit(x)).slice(0, 8) : [];
+const mine = q ? PR.filter(hit).slice(0, 12) : prTop().filter(x => !rec.some(r => r.x.id === x.id)).slice(0, 15), BH = q.length > 1 && !isC && !/^[pbr]\d+$/.test(q) && BASE ? baseHits($('fpk-q').value.trim(), '') : null, BA = BH ? BH.hit : q.length > 1 ? baseRows().filter(hit) : [], B = BA.slice(0, 25), RC = q.length > 1 ? rcAll().filter(x => !x.bad && hit(x)).slice(0, 8) : [];
 if (q.length > 1 && !BASE) setTimeout(() => { if (FPK && !$('fpk').hidden) fpList(); }, 700);
 const row = fpRow;
 $('fpk-l').innerHTML = (rec.length ? '<div class="sub" style="margin-top:6px">🕘 Недавние</div>' + rec.map(r => row(r.x, r.g ? `${r.g} г в прошлый раз · ` : '')).join('') : '')
 + (mine.length ? `<div class="sub" style="margin-top:6px">${q ? '📋 Мои продукты' : '⭐ Частые'}</div>` + mine.map(x => row(x, '')).join('') : '')
 + (RC.length ? '<div class="sub" style="margin-top:8px">📖 Рецепты</div>' + RC.map(x => row(x, '📖 ')).join('') : '')
-+ (B.length ? '<div class="sub" style="margin-top:8px">🔎 База</div>' + B.map(x => row(x, x.brand ? esc(x.brand) + ' · ' : '')).join('') + (BA.length > B.length ? `<button class="tn" data-fks="b">все ${BA.length} в «🔎 База» →</button>` : '') : '')
++ (B.length ? `<div class="sub" style="margin-top:8px">🔎 База${BH && BH.near ? ' — похожие:' : ''}</div>` + B.map(x => row(x, x.brand ? esc(x.brand) + ' · ' : '')).join('') + (BA.length > B.length ? `<button class="tn" data-fks="b">все ${BA.length} в «🔎 База» →</button>` : '') + (BH && BH.near ? apBtn('', $('fpk-q').value.trim()) : '') : '')
 + (!mine.length && !B.length && !RC.length ? `<div class="sub" style="margin-top:8px">${q.length > 1 && !BASE ? 'гружу Базу…' : (isC ? bcMsg(q) : 'Ничего. Попробуй короче.') + apBtn(isC ? q : '', isC ? '' : $('fpk-q').value.trim())}</div>` : '');
 }
 function fpSel() {
@@ -2365,14 +2366,14 @@ const bmap = rows => rows.map(r => ({id: r[0], name: r[1], brand: r[2], kind: r[
 function loadBase() {
 if (BASE || BASEP) return; const b = D && D.base;
 if (!b) { BASE = []; return; }
-if (b.rows) { BASE = bmap(b.rows); return; }
+if (b.rows) { BASE = bmap(b.rows); sIndex(BASE); return; }
 if (!b.gz || typeof DecompressionStream === 'undefined') { BASE = []; return; }
 const d0 = D;
 BASEP = (async () => {
 const bin = Uint8Array.from(atob(b.gz), c => c.charCodeAt(0));
 const txt = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 if (D !== d0) return;
-BASE = bmap(JSON.parse(txt));
+BASE = bmap(JSON.parse(txt)); sIndex(BASE);
 })().catch(() => { BASE = []; }).finally(() => { BASEP = null; if (fv === 'prod' && (pv === 'base' || pv === '')) { if (pv === 'base' && $('bl')) $('bl').innerHTML = baseList(); else renderProds(); } });
 }
 const baseRows = () => { if (!BASE) loadBase(); return BASE || []; };
@@ -2380,6 +2381,34 @@ const baseCount = () => BASE ? BASE.length : ((D && D.base && D.base.n) || 0);
 const bnorm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
 const BSTOP = new Set(['в', 'во', 'с', 'со', 'и', 'на', 'из', 'по', 'для', 'без', 'от', 'к', 'у', 'а']);
 const bstem = w => w.length >= 6 ? w.slice(0, -2) : w.length >= 4 ? w.slice(0, -1) : w;
+const TRL = {а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya'};
+const STC = new Map(), strl = w => { let r = STC.get(w); if (r === undefined) { r = /[а-я]/.test(w) ? w.replace(/[а-я]/g, c => TRL[c] ?? c) : w; STC.set(w, r); } return r; };
+const snorm = s => { let t = bnorm(s); if (/\d/.test(t)) t = t.replace(/(\d)\s*[.,]\s*(\d)/g, '$1.$2').replace(/(\d)\s*%/g, '$1%'); return t.replace(/[^a-zа-я0-9%.]+/g, ' ').replace(/(^|[^\d])\.|\.(?!\d)/g, '$1 '); };
+const stok = w => /^\d/.test(w) ? w : strl(w);
+const SYN = [['греческий', 'greek'], ['йогурт', 'yogurt', 'yoghurt'], ['творог', 'tvorog', 'cottage'], ['молоко', 'milk'], ['сыр', 'cheese'], ['сметана', 'smetana'], ['кефир', 'kefir']].map(g => g.map(w => strl(bstem(w))));
+const sQuery = raw => { const w0 = snorm(raw).split(' ').filter(Boolean), w1 = w0.filter(w => !BSTOP.has(w));
+return (w1.length ? w1 : w0).map(w => { if (/^\d/.test(w)) return {w, d: 1, a: [w]}; const c = strl(bstem(w)), a = new Set([c]);
+let y = 0; SYN.forEach(g => { if (g.some(s => c.startsWith(s) || (c.length >= 3 && s.startsWith(c)))) { y = 1; g.forEach(s => a.add(s)); } }); return {w, d: 0, a: [...a], y}; }); };
+const sToks = x => x.sk || (x.sk = snorm(x.name + ' ' + (x.brand || '')).split(' ').filter(Boolean).map(stok));
+const sAll = (x, qt) => qt.length > 0 && qt.every(t => sToks(x).some(k => t.a.some(a => t.d ? k === a : k.startsWith(a))));
+let SIX = null;
+function sIndex(rows) { const tok = new Map(), bt = new Set(), bc = new Map();
+rows.forEach((x, i) => { x.sx = bnorm(x.name + ' ' + x.brand); let sb = x.brand ? bc.get(x.brand) : []; if (!sb) { sb = snorm(x.brand).split(' ').filter(Boolean).map(stok); bc.set(x.brand, sb); sb.forEach(b => bt.add(b)); } x.sb = sb;
+x.sn = snorm(x.name).split(' ').filter(Boolean).map(stok); x.sk = x.sn.concat(x.sb); x.sk.forEach(k => { let a = tok.get(k); if (!a) tok.set(k, a = []); if (a[a.length - 1] !== i) a.push(i); }); });
+SIX = {rows, tok, keys: [...tok.keys()].sort(), bkeys: [...bt].sort()}; }
+const sLo = (K, p) => { let lo = 0, hi = K.length; while (lo < hi) { const m = (lo + hi) >> 1; if (K[m] < p) lo = m + 1; else hi = m; } return lo; };
+const sPre = p => { const K = SIX.keys, out = []; for (let i = sLo(K, p); i < K.length && K[i].startsWith(p); i++) out.push(SIX.tok.get(K[i])); return out; };
+const sBrand = t => !t.d && !t.y && t.a.some(a => a.length >= 3 && (SIX.bkeys[sLo(SIX.bkeys, a)] || '').startsWith(a));
+function sSmart(raw, all, bk, rk, has) { if (!SIX || SIX.rows !== all) sIndex(all);
+const qt = sQuery(raw); if (!qt.length) return {hit: [], near: false};
+const sets = qt.map(t => { const s = new Set(); t.a.forEach(a => (t.d ? [SIX.tok.get(a) || []] : sPre(a)).forEach(l => l.forEach(i => s.add(i)))); return s; });
+const ok = i => !bk || all[i].kind === bk, by = (a, b) => rk(a) - rk(b);
+const full = [...sets.reduce((a, b) => a.size <= b.size ? a : b)].filter(i => ok(i) && sets.every(s => s.has(i)));
+if (full.length || has || qt.length < 2) return {hit: full.map(i => all[i]).sort(by), near: false};
+const wt = qt.map(t => sBrand(t) ? 3 : t.d && /%$/.test(t.w) ? 2 : 1), hm = (ks, t) => ks.some(k => t.a.some(a => t.d ? k === a : k.startsWith(a))), sc = new Map();
+sets.forEach((s, j) => s.forEach(i => { if (!ok(i)) return; const v = sc.get(i) || [0, 0, 0]; v[0] += wt[j]; v[1]++; if (hm(all[i].sn, qt[j])) v[2]++; sc.set(i, v); }));
+const pr = ([i, v]) => v[2] / Math.max(1, all[i].sn.length);
+return {hit: [...sc].sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0] || pr(b) - pr(a) || by(all[a[0]], all[b[0]])).slice(0, 30).map(a => all[a[0]]), near: true}; }
 function baseInfo() {
 const m = (D && D.base && D.base.meta) || [], by = k => m.filter(x => x.kind === k);
 const line = x => `${esc(x.source)} — ${esc(x.n)} шт.${x.fetched ? ', собрано ' + esc(dm(x.fetched)) : ''}${x.note ? ' (' + esc(x.note) + ')' : ''}`;
@@ -2405,10 +2434,9 @@ return `<button class="binf${binfo ? ' on' : ''}" data-binfo="1">ℹ️ Как �
 function baseHits(raw, kind) {
 const all = baseRows(), q = bnorm(raw).trim(), bk = kind;
 const w0 = bnorm(q).replace(/[^a-zа-я0-9 ]+/g, ' ').split(/\s+/).filter(Boolean), w1 = w0.filter(w => !BSTOP.has(w)), ws = (w1.length ? w1 : w0).map(bstem), isCode = /^\d{6,}$/.test(q);
-const txt = x => bnorm(x.name + ' ' + x.brand), rk = x => (bnorm(x.name).startsWith(ws[0]) ? 0 : 2) + (x.kind === 'shop' ? 1 : 0) + x.name.length / 1000;
+const txt = x => x.sx ?? bnorm(x.name + ' ' + x.brand), rk = x => (bnorm(x.name).startsWith(ws[0]) ? 0 : 2) + (x.kind === 'shop' ? 1 : 0) + x.name.length / 1000;
 let hit = all.filter(x => isCode ? bc0(x.code) === bc0(q) : (!bk || x.kind === bk) && ws.every(w => txt(x).includes(w))).sort((a, b) => rk(a) - rk(b)), near = false;
-if (!hit.length && !isCode && ws.length > 1) { near = true; const nh = x => ws.filter(w => txt(x).includes(w)).length;
-hit = all.filter(x => !bk || x.kind === bk).map(x => [x, nh(x)]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1] || rk(a[0]) - rk(b[0])).slice(0, 30).map(a => a[0]); }
+if (!isCode && q) { const r = sSmart(raw, all, bk, rk, hit.length); if (!hit.length) ({hit, near} = r); else if (r.hit.length) { const s = new Set(hit); hit = hit.concat(r.hit.filter(x => !s.has(x))); } }
 return {q, hit, near, isCode}; }
 function baseList() {
 const all = baseRows(), q = bnorm(bq).trim();
@@ -2417,9 +2445,9 @@ if (q.length < 2) return `<div class="sub" style="margin-top:6px">Начни в�
 const {hit, near, isCode} = baseHits(bq, bk);
 const show = hit.slice(0, 60);
 if (!show.length) return `<div class="sub" style="margin-top:6px">${!isCode ? 'Ничего не нашлось. Попробуй короче или другим словом.' : bcMsg(q)}${apBtn(isCode ? q : '', isCode ? '' : bq.trim())}</div>`;
-return `<div class="sub" style="margin:4px 0">${near ? 'точно не нашлось — вот похожее' : hit.length > 60 ? `показаны 60 из ${hit.length} — уточни` : `найдено ${hit.length}`}</div>` + show.map(x =>
+return `<div class="sub" style="margin:4px 0">${near ? 'Похожие: точно такого нет' : hit.length > 60 ? `показаны 60 из ${hit.length} — уточни` : `найдено ${hit.length}`}</div>` + show.map(x =>
 `<div class="pr${x.id === bsel ? ' on' : ''}" data-bid="${esc(x.id)}"><div class="prh"><span class="prn">${esc(x.name)}${x.brand ? `<span class="bsrc ${x.kind === 'shop' ? 'off' : 'of'}">${esc(x.brand)}</span>` : ''}</span><span class="pri">#${esc(x.id)}</span></div>`
-+ `<div class="sub">100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}${x.g ? ` · порция ${esc(x.g)} г` : ''}${x.chk ? ' · ⚠ сверь' : ''}${x.ap ? ' · ≈ аналог США' : ''}</div></div>`).join('');
++ `<div class="sub">100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}${x.g ? ` · порция ${esc(x.g)} г` : ''}${x.chk ? ' · ⚠ сверь' : ''}${x.ap ? ' · ≈ аналог США' : ''}</div></div>`).join('') + (near ? apBtn('', bq.trim()) : '');
 }
 const bc0 = s => String(s || '').replace(/^0+/, '');
 const ADD_PRODUCT = true;
