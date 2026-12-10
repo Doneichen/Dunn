@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-05 15:38:54Z, sha 740f817c5889; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-10 08:59:06Z, sha 407034f0e0a7; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -303,6 +303,7 @@ details.ml li .mm{width:100%;font:11px ui-monospace,Menlo,monospace;color:var(--
 .dq{padding:8px 0;border-bottom:1px solid var(--line)}.dq:last-of-type{border-bottom:0}.dqn{color:var(--tx);font-size:14px}.dqs{color:var(--amb);font-weight:700;white-space:nowrap}
 .dqh{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:5px}.dqh i{height:6px;border-radius:2px;background:var(--ln3)}.dqh i.d{background:var(--ok)}.dqh i.m{background:var(--red)}.dqh i.f{background:#5aa9e6}
 .psort{display:flex;gap:4px;margin:6px 0 4px}.psort button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--mut)}.psort button.on{border-color:var(--cy);color:var(--cy)}.pr .hi{color:var(--cy);font-weight:600}.pr .prx{color:var(--mut);font-size:12px;font-weight:400}.pr .pl2{font-size:11px;margin-top:5px;padding-top:4px;border-top:1px dashed var(--line)}.pr .pl2 b{color:var(--cy);font-weight:600}
+.bsc{display:flex;gap:8px;margin-top:6px}.bsc .btn{margin:0;padding:10px 12px;white-space:nowrap}.bsc .prq{margin:0}#bcam video{display:block;width:100%;max-height:45vh;border-radius:10px;margin-top:8px;background:#000}
 .prq{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-size:16px;margin:10px 0 4px}
 .pr{padding:8px 0;border-top:1px solid var(--ln2);cursor:pointer}.pr:first-child{border-top:0}
 .prh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.prn{color:var(--tx);font-size:14px;min-width:0;overflow-wrap:anywhere}.pri{color:var(--cyd);font:12px ui-monospace,Menlo,monospace;white-space:nowrap}
@@ -421,6 +422,14 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 :root[data-theme="notionl"] .bar i{box-shadow:none!important;background:#00a5cf}
 :root[data-theme^="notion"] nav button.on{color:rgb(var(--neon));background:rgba(var(--neon),.10)}
 :root[data-theme="notionl"] nav button.on{color:#0091b8}
+.ck.q{color:var(--bg3);background:var(--cyd);border-color:var(--cyd)}
+.ckq{margin-left:-4px;font-size:11px}
+.tst.q i{background:var(--cyd);border-color:var(--cyd)}
+.prlog.qb{background:transparent;border:1px solid var(--cyd);color:var(--cy)}
+.prlog.qb.sent{border-color:var(--ok);color:var(--ok)}
+#qbox li{align-items:center}
+#qbox li .ck{margin-left:auto}
+#qbox .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -463,7 +472,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 
 <div class="wrap" id="app" hidden>
   <header><div class="logo">D</div><div class="htx"><h1>DUNN</h1><div class="sub"><i id="ldi" class="ldi ldi-spin" title="загружаю…"></i><span id="upd"></span></div></div><div class="hbtns"><button class="hb hb-add" id="addbtn" title="записать" aria-label="записать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="mebtn" title="мой профиль" aria-label="мой профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="hb" id="thbtn" aria-label="настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb lockbtn" id="lockbtn" title="заблокировать" aria-label="заблокировать"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div></header>
-  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="ntf" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
+  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="qbox" hidden></div><div class="card" id="ntf" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
@@ -549,7 +558,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '27.11a';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '10.12a';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -635,7 +644,7 @@ const wk = d.workouts || [], lastW = wk[0], today = d.date || new Date().toISOSt
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const sinceW = lastW ? days(lastW.d, today) : null;
 $('tiles').innerHTML =
-tile('food', 'Калории', `${f.kcal}<small> / ${t.kcal}</small>`, left < 0 ? `<span class="bad">перебор ${-left}</span>` : `осталось ${left}`, mini(f.kcal, t.kcal, f.kcal > t.kcal * 1.05)) +
+tile('food', 'Калории', `${f.kcal}<small> / ${t.kcal}</small>`, left < 0 ? `<span class="bad">перебор ${-left}</span>` : `осталось ${left}`, mini(f.kcal, t.kcal, f.kcal > t.kcal * 1.05) + '<div class="s warn" id="qk" hidden></div>') +
 tile('food', 'Белок', `${f.p}<small> / ${t.p} г</small>`, f.p >= t.p ? '<span class="ok">норма закрыта</span>' : `ещё ${t.p - f.p} г`, mini(f.p, t.p)) +
 streakTile(d.streak) +
 tile('body', 'Вес · 7 дн', `${last ? last.avg : '—'}<small> кг</small>`, df ? `<span class="${df.kcal < 0 ? 'bad' : 'ok'}">${df.kcal > 0 ? 'дефицит' : 'профицит'} ${Math.abs(df.kcal)}</span>` : (last ? 'последний ' + dm(last.d) : '')) +
@@ -660,6 +669,7 @@ renderForecast(); applyBtab();  // после GD: рекомпозиции ну�
 
 M = m; if (mdi >= ((m.days || []).length || 1)) mdi = 0; renderMoney();
 
+if (qSync()) { renderFood(); renderTasks(); }
 const r = d.releases, ri = x => `<li><span>${esc(x.ru)}</span><span class="due">${x.date ? dm(x.date) : esc(x.window)}</span></li>`;
 $('rel').innerHTML = `<h2>Релизы</h2>
     ${r.soon.length ? '<div class="sub">скоро</div><ul>' + r.soon.map(ri).join('') + '</ul>' : ''}
@@ -674,7 +684,7 @@ const S = d.sched || []; $('dsch').hidden = !S.length; $('dsch').innerHTML = `<d
 let TK = null, tdi = -1;
 const okId = id => /^[0-9a-f]{32}$/i.test(String(id || '').replace(/-/g, ''));
 const tli = (x, right, ck) => { const go = okId(x.id), cid = go ? String(x.id).replace(/-/g, '').toLowerCase() : '';
-const btn = x.done ? '<span class="dn">✓</span>' : (ck && go ? `<button class="ck${CLOSED[cid] ? ' sent' : ''}" data-cid="${esc(cid)}" data-ct="${esc(x.t)}" aria-label="закрыть задачу">✓</button>` : '');
+const btn = x.done ? '<span class="dn">✓</span>' : (ck && go ? `<button class="ck${CLOSED[cid] ? ' sent' : qHas('c' + cid) ? ' q' : ''}" data-cid="${esc(cid)}" data-ct="${esc(x.t)}" aria-label="закрыть задачу">${qHas('c' + cid) ? '📤' : '✓'}</button>` : '');
 const bd = go && TBD()[cid], op = go && TOPEN[cid];
 const cls = [go ? 'go' : '', x.done ? 'done' : '', op ? 'op' : ''].filter(Boolean).join(' ');
 return `<li${cls ? ` class="${cls}"` : ''}${go ? ` data-id="${esc(x.id)}"` : ''}>${btn}<span class="t">${esc(x.time) || '·'}</span><span>${esc(x.t)}${x.p ? `<span class="sub"> · ${esc(x.p)}</span>` : ''}${go ? `<span class="arr">${bd ? '📝' : ''}${op ? '▴' : '▾'}</span>` : ''}</span>${right ? `<span class="due">${right}</span>` : ''}</li>${op ? tBody(cid) : ''}`; };
@@ -682,10 +692,10 @@ const TBD = () => (TK && TK.bodies) || {};
 const TOPEN = {}, STEP_SENT = {};
 const STEP_OK = true;
 const tBody = cid => { const it = (TBD()[cid] || []).map(z => z.k === 'td'
-? `<div class="tst${z.c ? ' c' : STEP_SENT[z.b] ? ' sent' : SEL.tid === cid && SEL.ids.includes(z.b) ? ' arm' : ''}"${!z.c && okId(z.b) ? ` data-b="${esc(z.b)}" data-tid="${esc(cid)}" data-x="${esc(z.x)}"` : ''}><i>${z.c || STEP_SENT[z.b] ? '✓' : ''}</i><span>${esc(z.x)}</span></div>`
+? `<div class="tst${z.c ? ' c' : STEP_SENT[z.b] ? ' sent' : qSt(z.b) ? ' sent q' : SEL.tid === cid && SEL.ids.includes(z.b) ? ' arm' : ''}"${!z.c && okId(z.b) ? ` data-b="${esc(z.b)}" data-tid="${esc(cid)}" data-x="${esc(z.x)}"` : ''}><i>${z.c || STEP_SENT[z.b] ? '✓' : qSt(z.b) ? '📤' : ''}</i><span>${esc(z.x)}</span></div>`
 : `<div class="tp${z.k === 'h' ? ' h' : ''}">${z.k === 'li' || z.k === 'nl' ? '• ' : ''}${esc(z.x)}</div>`).join('');
 const nS = SEL.tid === cid ? SEL.ids.length : 0;
-return `<li class="tb">${it || '<div class="sub">в аппе тела нет — смотри в Notion</div>'}${nS ? `<button class="tn tsb" data-sid="${esc(cid)}">☑ Отметить (${nS})</button> ` : ''}<button class="tn" data-nid="${esc(cid)}">Открыть в Notion ↗</button></li>`; };
+return `<li class="tb">${it || '<div class="sub">в аппе тела нет — смотри в Notion</div>'}${nS ? `<button class="tn tsb" data-sid="${esc(cid)}">☑ Отметить (${nS})</button> <button class="tn tsq" data-qsid="${esc(cid)}">＋📤 в очередь</button> ` : ''}<button class="tn" data-nid="${esc(cid)}">Открыть в Notion ↗</button></li>`; };
 const SEL = {tid: '', ids: []};
 const tdCls = (y, isPast) => { const all = (y.cal || []).concat(y.due || []); if (!all.length) return '';
 const open = all.filter(z => !z.done).length; return !open ? 'ok' : (isPast ? 'over' : 'low'); };
@@ -797,7 +807,7 @@ return `<div class="lft"><span class="lh">Осталось</span>${one('Белк
 function renderFood() {
 if (fv === 'vit') try { renderVits(); } catch (e) {}
 const x = fdi < 0 ? fpDay(fdi) : FD[fdi], ps = fpSum(x.d), f = fdi < 0 ? (x.food ? {kcal: x.food.kcal + ps.kcal, p: x.food.p + ps.p, f: x.food.f + ps.f, c: x.food.c + ps.c, fib: x.food.fib} : ps) : (x.food || {kcal: 0, p: 0, f: 0, c: 0, fib: 0}), t = x.target || {kcal: 0, p: 0, f: 0, c: 0};
-const left = t.kcal - f.kcal, isToday = fdi === 0, meals = x.meals || [], fc = isToday && ps.n ? {kcal: f.kcal + ps.kcal, p: f.p + ps.p, f: f.f + ps.f, c: f.c + ps.c} : null;
+const left = t.kcal - f.kcal, isToday = fdi === 0, meals = x.meals || [], qz = fdi >= 0 ? qFood(x.d) : {n: 0}, dn = isToday && ps.n, fc = dn || qz.n ? ['kcal', 'p', 'f', 'c'].reduce((o, k) => (o[k] = f[k] + (dn ? ps[k] : 0) + (qz.n ? qz[k] : 0), o), {}) : null;
 const base = isToday && D.activity ? D.activity.steps_base : null;
 const wo = (D.workouts || []).find(w => w.d === x.d);
 $('fdays').innerHTML = `<div class="dnav"><button data-step="1" ${fdi >= FD.length - 1 ? 'disabled' : ''} aria-label="день назад">‹</button>
@@ -808,7 +818,7 @@ $('fdays').innerHTML = `<div class="dnav"><button data-step="1" ${fdi >= FD.leng
 $('food').innerHTML = `<h2>${fdi < 0 ? 'План' : 'Питание'} · ${esc(x.type || '')}</h2>
     <div class="row"><div class="big">${f.kcal}<small> / ${t.kcal} ккал</small></div><div class="${left < 0 ? 'bad' : 'ok'}">${left < 0 ? 'перебор ' + (-left) : (isToday || fdi < 0 ? 'осталось ' : 'недобор ') + left}</div></div>
     <div class="bar"><i class="${f.kcal > t.kcal * 1.05 ? 'over' : ''}" style="width:${t.kcal ? Math.min(100, f.kcal / t.kcal * 100) : 0}%"></i></div>
-    ${fc ? `<div class="sub fpw">📝 с черновиком: <b>${fc.kcal}</b> / ${t.kcal} ккал${fc.kcal > t.kcal ? ' · <b class="bad">перебор ' + (fc.kcal - t.kcal) + '</b>' : ''}</div>` + leftRow(fc, t) : (isToday || fdi < 0 ? leftRow(f, t) : '')}${bar('Белок', f.p, t.p, 'г', 'p')}${bar('Жиры', f.f, t.f, 'г', 'f')}${bar('Углеводы', f.c, t.c, 'г', 'c')}
+    ${fc ? `<div class="sub fpw">${dn && qz.n ? '📝📤 с черновиком и очередью' : qz.n ? '📤 с очередью' : '📝 с черновиком'}: <b>${fc.kcal}</b> / ${t.kcal} ккал${fc.kcal > t.kcal ? ' · <b class="bad">перебор ' + (fc.kcal - t.kcal) + '</b>' : ''}${qz.n ? ` · <span class="warn">${qz.kcal} ккал в очереди, ещё не отправлено</span>` : ''}</div>` + leftRow(fc, t) : (isToday || fdi < 0 ? leftRow(f, t) : '')}${bar('Белок', f.p, t.p, 'г', 'p')}${bar('Жиры', f.f, t.f, 'г', 'f')}${bar('Углеводы', f.c, t.c, 'г', 'c')}
     <div class="lbl"><span>${ico('fb')}Клетчатка <b>${f.fib} г</b></span><span>Шаги <b>${x.steps ?? '—'}</b>${base ? ' · база ' + base : ''}</span></div>
     ${wo ? `<div class="wline">Тренировка: <b>${esc((wo.kind || []).join(', ') || 'была')}</b>${wo.min ? ' · ' + esc(wo.min) + ' мин' : ''}</div>` : ''}
     ${fdi > 0 ? '<div class="sub" style="margin-top:8px">Б/Ж/У цели прошлых дней — по текущему плану</div>' : ''}`;
@@ -837,14 +847,14 @@ e.i.forEach(it => { const x = fpX(it[1]); if (!x) return; const k = it[2] / 100;
 z.kcal = Math.round(z.kcal); z.p = Math.round(z.p); z.f = Math.round(z.f); z.c = Math.round(z.c); return z;
 }
 function fpMeal(d, si) {
-const its = fpGet(d).i.filter(it => it[0] === si && !it[3] && /^p\d+$/.test(it[1])), m = new Map();
+const its = fpGet(d).i.filter(it => it[0] === si && !it[3] && /^[pb]\d+$/.test(it[1])), m = new Map();
 its.forEach(it => m.set(it[1], (m.get(it[1]) || 0) + (+it[2])));
 if (!m.size) return {its, err: 'В этом приёме нечего отправлять.'};
 if (m.size > 10) return {its, err: 'Больше 10 продуктов в приёме — отправь по одному 🥫.'};
 const bad = [...m].find(([id, g]) => !prPhrase(id, String(g)));
 if (bad) { const x = fpX(bad[0]); return {its, err: `${x ? x.name : '#' + bad[0]}: всего ${bad[1]} г — больше 5000, фразу не отправлю.`}; }
 const ph = '🥫 записать ' + [...m].map(([id, g]) => `#${id} ${g} г`).join(', ');
-return /^🥫 записать #p\d+ \d+ г(, #p\d+ \d+ г){0,9}$/.test(ph) ? {its, ph} : {its, err: 'Фраза не сошлась с форматом — напиши мне сам.'};
+return /^🥫 записать #[pb]\d+ \d+ г(, #[pb]\d+ \d+ г){0,9}$/.test(ph) ? {its, ph} : {its, err: 'Фраза не сошлась с форматом — напиши мне сам.'};
 }
 function fpDay(i) {
 const d = dAdd(FD[0].d, -i), e = FP[d] || {}, ty = e.t || (D.fut || {})[d] || 'Выходной', a = (D.ahead || {})[d];
@@ -856,12 +866,13 @@ let h = `<div class="fpb"><div class="lbl"><span>📝 ${isToday ? 'Чернов�
 if (!isToday && !(D.fut || {})[d]) h += `<div class="fpt">${['Смена', 'Выходной с силовой', 'Выходной'].map(t => `<button data-fpt="${esc(t)}" class="${(e.t || 'Выходной') === t ? 'on' : ''}">${t === 'Выходной с силовой' ? 'Силовая' : esc(t)}</button>`).join('')}</div>`;
 FSL.forEach((sl, si) => { const r = rows.filter(([it]) => it[0] === si); if (!r.length) return;
 const k = r.reduce((a, [it]) => { const x = fpX(it[1]), g = it[2] / 100; return x ? {k: a.k + (x.kcal || 0) * g, p: a.p + (x.p || 0) * g, f: a.f + (x.f || 0) * g, c: a.c + (x.c || 0) * g} : a; }, {k: 0, p: 0, f: 0, c: 0});
-const un = r.filter(([it]) => !it[3] && /^p\d+$/.test(it[1])).length;
-h += `<div class="fps"><b>${SLOT_ICO[sl]} ${sl}</b><span class="sub">${Math.round(k.k)} ккал · Б ${Math.round(k.p)} · Ж ${Math.round(k.f)} · У ${Math.round(k.c)}</span>${isToday && un > 1 ? `<button data-fpm="${si}">🥫 весь приём</button>` : ''}</div>` + r.map(([it, n]) => { const x = fpX(it[1]);
+const un = r.filter(([it]) => !it[3] && /^[pb]\d+$/.test(it[1])).length, uq = r.filter(([it]) => !it[3] && /^[pb]\d+$/.test(it[1])).length;
+h += `<div class="fps"><b>${SLOT_ICO[sl]} ${sl}</b><span class="sub">${Math.round(k.k)} ккал · Б ${Math.round(k.p)} · Ж ${Math.round(k.f)} · У ${Math.round(k.c)}</span>${isToday && un > 1 ? `<button data-fpm="${si}">🥫 весь приём</button>` : ''}${isToday && uq > 1 ? `<button data-fqm="${si}" aria-label="весь приём в очередь">＋📤</button>` : ''}</div>` + r.map(([it, n]) => { const x = fpX(it[1]);
 return `<div class="fpi${it[3] ? ' sent' : ''}"><span data-fpe="${n}">${x ? esc(x.name) : '#' + esc(it[1]) + ' — нет в данных'}${x ? ' <span class="sub">✎</span>' : ''}<small>${it[2]} г${x ? ' · ' + Math.round((x.kcal || 0) * it[2] / 100) + ' ккал · Б ' + r1((x.p || 0) * it[2] / 100) + ' · Ж ' + r1((x.f || 0) * it[2] / 100) + ' · У ' + r1((x.c || 0) * it[2] / 100) : ''}${it[3] ? ' · отправлено, жду записи' : ''}</small></span>`
-+ (isToday && !it[3] ? `<button data-fps="${n}" aria-label="записать">🥫</button>` : '') + `<button data-fpx="${n}" aria-label="убрать">✕</button></div>` + (FPE && FPE.it === it && x ? fpEdHtml(it) : ''); }).join(''); });
++ (isToday && !it[3] ? `<button data-fps="${n}" aria-label="записать">🥫</button>` + (/^[pb]\d+$/.test(it[1]) ? `<button data-fqi="${n}" aria-label="в очередь">＋📤</button>` : '') : '') + `<button data-fpx="${n}" aria-label="убрать">✕</button></div>` + (FPE && FPE.it === it && x ? fpEdHtml(it) : ''); }).join(''); });
 if (!rows.length) h += `<div class="sub">${isToday ? 'Набери, что съел или собираешься съесть, — посчитаю, сколько останется.' : 'Распиши день заранее — увидишь, влезаешь ли в цель.'}</div>`;
 h += `<div class="fpadd">${FSL.map((sl, si) => `<button data-fpa="${si}">＋ ${SLOT_ICO[sl]}</button>`).join('')}</div>`;
+if (isToday) h += qFoodHtml(d);
 if (isToday && rows.some(([it]) => !it[3])) h += `<div class="sub" id="fp-h" style="margin-top:6px">${esc(((D||{}).txt||{}).fp||'')}</div>`;
 return h + '</div>';
 }
@@ -877,9 +888,16 @@ try { navigator.clipboard && navigator.clipboard.writeText(r.ph).catch(() => {})
 try { window.dunnLinks.bot(r.ph); const now = Date.now(); r.its.forEach(it => { it[3] = 1; it[4] = now; }); fpSave(); renderFood(); }
 catch (err) { $('fp-h').textContent = 'Чат не открылся. Фраза в буфере — вставь её мне сам.'; }
 return; }
+const fh = t => { const x = $('fp-h'); if (x) x.textContent = t; };
+if (b.dataset.fqi != null) { const i = +b.dataset.fqi, it = fpGet(d).i[i]; if (!it || it[3]) return;
+const ls = qFoodLine([[it[1], +it[2]]]), er = ls ? qAdd(ls) : 'Граммы — целое число от 1 до 5000.';
+if (er) { fh(er); return; } fpGet(d).i.splice(i, 1); fpSave(); renderFood(); return; }
+if (b.dataset.fqm != null) { const si = +b.dataset.fqm, its = fpGet(d).i.filter(it => it[0] === si && !it[3] && /^[pb]\d+$/.test(it[1]));
+const ls = its.length ? qFoodLine(its.map(it => [it[1], +it[2]])) : null, er = ls ? qAdd(ls) : 'В этом приёме нечего ставить в очередь (до 5000 г на продукт).';
+if (er) { fh(er); return; } fpGet(d).i = fpGet(d).i.filter(it => !its.includes(it)); fpSave(); renderFood(); return; }
 if (b.dataset.fps != null) { const it = fpGet(d).i[+b.dataset.fps]; if (!it) return;
 const ph = prPhrase(it[1], String(it[2]));
-if (!ph) { $('fp-h').textContent = `Это продукт из Базы — напиши мне сам: «#${it[1]} ${it[2]} г».`; return; }
+if (!ph) { $('fp-h').textContent = 'Граммы — целое число от 1 до 5000.'; return; }
 try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
 try { window.dunnLinks.bot(ph); it[3] = 1; it[4] = Date.now(); fpSave(); renderFood(); }
 catch (err) { $('fp-h').textContent = 'Чат не открылся. Фраза в буфере — вставь её мне сам.'; } }
@@ -1975,16 +1993,19 @@ $('tiles').onclick = e => { const x = e.target.closest('[data-go]'); if (x) show
 const CLOSED = {};
 let ckArm = null;
 const ckPhrase = (t, id) => { let n = String(t || '').replace(/\s+/g, ' ').trim(); if (n.length > 100) n = n.slice(0, 99) + '…'; return `✓ закрыть «${n}» #${id}`; };
-$('tasks').onclick = e => { const c = e.target.closest('button.ck');
+$('tasks').onclick = e => { const cq = e.target.closest('button.ckq'); if (cq) { ckQueue(cq, e); return; } const c = e.target.closest('button.ck');
 if (c) { e.stopPropagation(); const id = c.dataset.cid; if (!/^[0-9a-f]{32}$/.test(id)) return;
-if (ckArm !== id) { document.querySelectorAll('#tasks button.ck.arm').forEach(b => { b.classList.remove('arm'); b.textContent = '✓'; });
-ckArm = id; c.classList.add('arm'); c.textContent = 'закрыть?'; $('ck-hint').textContent = 'Ещё раз ✓ — фраза уйдёт в буфер и откроется чат с ботом.'; return; }
-ckArm = null; const ph = ckPhrase(c.dataset.ct, id);
+if (qHas('c' + id)) { $('ck-hint').textContent = 'Уже в очереди 📤 — убрать можно на главной.'; return; }
+if (ckArm !== id) { document.querySelectorAll('#tasks button.ck.arm').forEach(b => { b.classList.remove('arm'); b.textContent = '✓'; }); document.querySelectorAll('#tasks .ckq').forEach(b => b.remove());
+ckArm = id; c.classList.add('arm'); c.textContent = 'закрыть?'; c.insertAdjacentHTML('afterend', `<button class="ck ckq" data-qc="${id}" aria-label="в очередь">＋📤</button>`);
+$('ck-hint').textContent = 'Ещё раз ✓ — фраза уйдёт в буфер и откроется чат с ботом. «＋📤» — в очередь, отправишь пачкой.'; return; }
+ckArm = null; document.querySelectorAll('#tasks .ckq').forEach(b => b.remove()); const ph = ckPhrase(c.dataset.ct, id);
 try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
 try { window.dunnLinks.bot(ph); CLOSED[id] = 1; c.classList.remove('arm'); c.classList.add('sent'); c.textContent = '✓';
 $('ck-hint').textContent = 'Фраза в буфере: в чате зажми поле ввода → «Вставить» → отправить. Закрою и отвечу.'; }
 catch (err) { $('ck-hint').textContent = 'Не открылся чат. Фраза в буфере — вставь её боту сам.'; }
 return; }
+const sq = e.target.closest('button.tsq'); if (sq) { stepQueue(sq.dataset.qsid); return; }
 const sb = e.target.closest('button.tsb');
 if (sb) { stepSend(sb.dataset.sid); return; }
 const n = e.target.closest('button.tn');
@@ -2001,7 +2022,7 @@ let stArm = null;
 const stPhrase = (t, tid, b) => { let n = String(t || '').replace(/[«»]/g, '"').replace(/\s+/g, ' ').trim(); if (n.length > 100) n = n.slice(0, 99) + '…'; return `☑ шаг «${n}» #${tid} #${b}`; };
 const stLbl = t => { let c = [...String(t || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim()]; if (c.length > 15) c = c.slice(0, 14).concat('…'); return c.join('') || '·'; };
 function stepTap(st) { const b = String(st.dataset.b).toLowerCase(), tid = String(st.dataset.tid).toLowerCase(), h = $('ck-hint');
-if (!/^[0-9a-f]{32}$/.test(b) || !/^[0-9a-f]{32}$/.test(tid) || STEP_SENT[b]) return;
+if (!/^[0-9a-f]{32}$/.test(b) || !/^[0-9a-f]{32}$/.test(tid) || STEP_SENT[b] || qSt(b)) return;
 if (!STEP_OK) { if (h) h.textContent = 'Отметка шагов из аппа выключена. Пока — «Открыть в Notion ↗».'; return; }
 if (SEL.tid !== tid) { SEL.tid = tid; SEL.ids = []; }
 const i = SEL.ids.indexOf(b); if (i >= 0) SEL.ids.splice(i, 1); else SEL.ids.push(b);
@@ -2019,6 +2040,109 @@ try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); 
 try { window.dunnLinks.bot(ph); SEL.ids.forEach(b => STEP_SENT[b] = 1); SEL.ids = []; renderTasks();
 say('Фраза в буфере: вставь в чат и отправь. Отмечу и отвечу.'); }
 catch (err) { say('Не открылся чат. Фраза в буфере — вставь её боту сам.'); } }
+
+let Q = null;
+const Q_STALE = 70 * 36e5;
+const Q_RE = {c: /^✓ «[^«»\n]{1,40}» #[0-9a-f]{32}$/u, s: /^☑️? «[^«»\n]{1,15}» #[0-9a-f]{32} #[0-9a-f]{32}$/u, f: /^🥫 \d{2}\.\d{2} \d{2}:\d{2} #[pb]\d+ \d+ г(, #[pb]\d+ \d+ г){0,9}$/u};
+const qKind = l => l.startsWith('✓') ? 'c' : l.startsWith('☑') ? 's' : l.startsWith('🥫') ? 'f' : '';
+const qOk = l => typeof l === 'string' && !!qKind(l) && Q_RE[qKind(l)].test(l);
+const qKey = l => { const k = qKind(l), m = /#([0-9a-f]{32})$/.exec(l); return (k === 'c' || k === 's') && m ? k + m[1] : ''; };
+const qLbl = (t, n) => { let c = [...String(t || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim()]; if (c.length > n) c = c.slice(0, n - 1).concat('…'); return c.join('') || '·'; };
+const qp2 = n => String(n).padStart(2, '0');
+const qNow = () => { const d = new Date(); return `${qp2(d.getDate())}.${qp2(d.getMonth() + 1)} ${qp2(d.getHours())}:${qp2(d.getMinutes())}`; };
+const qWhen = l => { const m = /^🥫 (\d\d)\.(\d\d) (\d\d):(\d\d)/u.exec(l); if (!m) return 0; const n = new Date(), at = y => new Date(y, m[2] - 1, +m[1], +m[3], +m[4]).getTime();
+let t = at(n.getFullYear()); if (t > n.getTime() + 864e5) t = at(n.getFullYear() - 1); return t; };
+const qBad = l => !qOk(l) ? 'строка не по формату' : qKind(l) === 'f' && Date.now() - qWhen(l) > Q_STALE ? 'еда старше 3 суток' : '';
+const qAll = () => Q ? Q.n.concat(...Q.f.map(f => f.l)) : [];
+const qHas = k => qAll().some(l => qKey(l) === k);
+const qSt = b => qHas('s' + String(b).toLowerCase());
+const qJson = q => JSON.stringify({n: q.n, f: q.f, m: q.m || ''});
+const qText = (q, l) => `📤 пачка #q${q} (${l.length})\n` + l.join('\n');
+const qNewId = () => { let q; do q = hex(crypto.getRandomValues(new Uint8Array(4))); while (Q.f.some(f => f.q === q)); return q; };
+function qSplit(ls) { const out = []; let cur = [];
+ls.forEach(l => { if (cur.length && (cur.length >= 30 || qText('00000000', cur.concat([l])).length > 3500)) { out.push(cur); cur = []; } cur.push(l); });
+if (cur.length) out.push(cur); return out; }
+function qSave() { if (!Q) return; kset('dunn_q', qJson(Q)).then(ok => { if (!ok && cloud()) qRender('⚠️ Очередь не сохранилась в Telegram — пока она только на этом устройстве.'); }).catch(() => {}); }
+const qChanged = () => { qSave(); qRender(); try { D && renderFood(); } catch (e) {} try { TK && renderTasks(); } catch (e) {} };
+function qAdd(lines) { if (!Q) return 'Очередь ещё грузится — повтори через секунду.';
+if (!lines.length || !lines.every(qOk)) return 'Строка не сошлась с форматом — напиши мне сам.';
+const have = new Set(qAll().map(qKey).filter(Boolean));
+for (const l of lines) { const k = qKey(l); if (k && have.has(k)) return 'Это уже в очереди 📤.'; if (k) have.add(k); }
+const nq = {n: Q.n.concat(lines), f: Q.f, m: Q.m};
+if (qJson(nq).length > 4000) return 'Очередь полна — сначала отправь 📤 с главной.';
+Q = nq; qChanged(); return ''; }
+function qFoodLine(its) { const m = new Map(); its.forEach(([id, g]) => m.set(id, (m.get(id) || 0) + (+g)));
+const a = [...m]; if (!a.length || a.some(([id, g]) => !/^[pb]\d+$/.test(id) || !Number.isInteger(g) || g < 1 || g > 5000)) return null;
+const t = qNow(), out = []; for (let i = 0; i < a.length; i += 10) out.push(`🥫 ${t} ` + a.slice(i, i + 10).map(([id, g]) => `#${id} ${g} г`).join(', ')); return out; }
+const qBaseWait = () => { if (BASE || !D || !D.base) return; loadBase(); if (BASEP && !BASEP.q) { BASEP.q = 1; BASEP.then(() => { qRender(); try { renderFood(); } catch (e) {} }); } };
+const qItems = s => s.split(', ').map(p => { const m = /^#([pb]\d+) (\d+) г$/.exec(p); const x = m && fpX(m[1]); if (m && !x && m[1][0] === 'b') qBaseWait(); return m ? {id: m[1], g: +m[2], x} : {id: p, g: 0, x: null}; });
+function qFood(d) { const z = {n: 0, kcal: 0, p: 0, f: 0, c: 0, ls: []}; if (!Q || !d) return z; const dd = d.slice(8, 10) + '.' + d.slice(5, 7);
+qAll().forEach(l => { const m = /^🥫 (\d\d\.\d\d) (\d\d:\d\d) (.+)$/u.exec(l); if (!m || m[1] !== dd || !qOk(l)) return; let k = 0;
+const nm = qItems(m[3]).map(({id, g, x}) => { if (x) { const r = g / 100; k += (x.kcal || 0) * r; z.p += (x.p || 0) * r; z.f += (x.f || 0) * r; z.c += (x.c || 0) * r; } return (x ? x.name : '#' + id) + ' ' + g + ' г'; });
+z.n++; z.kcal += k; z.ls.push(`${m[2]} ${nm.join(', ')} · ${Math.round(k)} ккал`); });
+['kcal', 'p', 'f', 'c'].forEach(k => z[k] = Math.round(z[k])); return z; }
+const qFoodHtml = d => { const z = qFood(d); return z.n ? `<div class="sub warn" style="margin-top:6px">📤 В очереди, ещё не отправлено (${z.kcal} ккал):<br>${z.ls.map(esc).join('<br>')}</div>` : ''; };
+const qDesc = l => { const k = qKind(l);
+if (k === 'c') return '✓ закрыть: ' + l.replace(/^✓ «(.*)» #[0-9a-f]{32}$/u, '$1');
+if (k === 's') return '☑ шаг: ' + l.replace(/^☑️? «(.*)» #[0-9a-f]{32} #[0-9a-f]{32}$/u, '$1');
+const m = /^🥫 (\S+ \S+) (.+)$/u.exec(l); return m ? `🥫 ${m[1]}: ` + qItems(m[2]).map(({id, g, x}) => (x ? x.name : '#' + id) + ' ' + g + ' г').join(', ') : l; };
+function qSync() { if (!Q || !D || !Array.isArray(D.batches)) { qRender(); return false; }
+const by = {}; D.batches.forEach(b => { if (b && typeof b.q === 'string') by[b.q] = b; });
+let ch = false, back = [];
+Q.f = Q.f.filter(f => { const b = by[f.q], r = b && b.result;
+if (r === 'done' || r === 'partial') { ch = true; return false; }
+if (r === 'rejected') { ch = true; back = back.concat(f.l); Q.m = `Пачка #q${f.q} отклонена: ${String(b.reason || 'причина не указана').slice(0, 300)}. Её строки вернулись в очередь.`; return false; }
+return true; });
+if (back.length) { const have = new Set(qAll().map(qKey).filter(Boolean)); Q.n = back.filter(l => { const k = qKey(l); if (!k) return true; if (have.has(k)) return false; have.add(k); return true; }).concat(Q.n); }
+if (ch) qSave(); qRender(); return ch; }
+function qRender(msg) { const el = $('qbox'); if (!el) return;
+const k = $('qk'), z = Q && D && D.food ? qFood(D.date) : null;
+if (k) { k.hidden = !(z && z.n); if (z && z.n) k.textContent = `📤 с очередью ${D.food.kcal + z.kcal} — ${z.kcal} ккал ещё не отправлено`; }
+if (!Q || (!Q.n.length && !Q.f.length && !Q.m)) { el.hidden = true; el.innerHTML = ''; return; }
+const fz = Q.f, nb = Q.n.filter(l => !qBad(l)).length, go = fz.reduce((a, f) => a + f.l.length, 0) + nb, un = fz.find(f => !f.s);
+const hint = msg || (un ? `📤 — пачка #q${un.q} (${un.l.length}) в буфер, откроется чат: вставь и отправь целиком.`
+: fz.length ? `Жду, когда разберу #q${fz[0].q}. 📤 отправит её ещё раз тем же текстом.${Q.n.length ? ' Новые нажатия уйдут следующей пачкой.' : ''}`
+: nb ? '📤 — вся очередь одной пачкой в буфер, откроется чат: вставь и отправь целиком.' : 'Отправлять нечего.');
+el.hidden = false;
+el.innerHTML = '<h2>📤 Очередь</h2>'
++ (Q.m ? `<ul><li><span class="bad">${esc(Q.m)}</span><button class="ck" data-qm="1" aria-label="скрыть">✕</button></li></ul>` : '')
++ (go ? `<button class="btn" id="qgo">📤 ${go}</button>` : '') + `<div class="sub" id="qh" style="margin-top:6px">${esc(hint)}</div>`
++ fz.map(f => `<div class="lbl" style="margin-top:10px"><span>пачка #q${esc(f.q)} (${f.l.length}) — ${f.s ? 'отправлена, жду подтверждения' : 'ещё не отправлена'}${f.l.some(qBad) ? ' · <b class="warn">в ней еда старше 3 суток — отклоню, строки вернутся сюда</b>' : ''}</span></div><ul>${f.l.map(l => `<li><span>${esc(qDesc(l))}</span></li>`).join('')}</ul>`).join('')
++ (Q.n.length ? `<div class="lbl" style="margin-top:10px"><span>${fz.length ? 'в следующую пачку' : 'в пачку'}</span></div><ul>${Q.n.map((l, i) => `<li><span>${esc(qDesc(l))}${qBad(l) ? ` <b class="warn">· ${qBad(l)}: в пачку не пойдёт — удали или впиши мне сам</b>` : ''}</span><button class="ck" data-qx="${i}" aria-label="убрать">✕</button></li>`).join('')}</ul>` : ''); }
+function qGo() { if (!Q) return;
+let b = Q.f.find(f => !f.s);
+if (!b && !Q.f.length) { const seen = new Set(), ok = [];
+Q.n.forEach(l => { if (qBad(l)) return; const k = qKey(l); if (k && seen.has(k)) return; if (k) seen.add(k); ok.push(l); });
+if (!ok.length) { qRender('Отправлять нечего: оставшиеся строки в пачку не пойдут.'); return; }
+qSplit(ok).forEach(l => Q.f.push({q: qNewId(), l, s: 0})); Q.n = Q.n.filter(qBad); b = Q.f[0]; }
+if (!b) b = Q.f[0];
+const t = qText(b.q, b.l);
+if (!/^[0-9a-f]{8}$/.test(b.q) || !b.l.length || b.l.length > 30 || t.length > 3500 || !b.l.every(qOk)) { qRender('Пачка не сошлась с форматом — не отправляю. Напиши мне.'); return; }
+try { navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {}
+let m;
+try { window.dunnLinks.bot(t.split('\n')[0]); b.s = 1; m = `Пачка #q${b.q} в буфере: в чате зажми поле → «Вставить» → отправь целиком. Разберу и отвечу; из очереди уйдёт, когда подтвержу.`; }
+catch (e) { m = 'Чат не открылся. Пачка в буфере — вставь её боту сам, целиком.'; }
+qSave(); qRender(m); try { D && renderFood(); } catch (e) {} }
+$('qbox').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !Q) return;
+if (b.id === 'qgo') { qGo(); return; }
+if (b.dataset.qm) { Q.m = ''; qChanged(); return; }
+if (b.dataset.qx != null) { const i = +b.dataset.qx; if (Q.n[i] == null) return; Q.n.splice(i, 1); qChanged(); } });
+async function qLoad() { let v = null; try { v = JSON.parse(await kget('dunn_q') || 'null'); } catch (e) {}
+const S = a => Array.isArray(a) ? a.filter(l => typeof l === 'string' && l.length < 400) : [];
+Q = {n: S(v && v.n), f: (v && Array.isArray(v.f) ? v.f : []).filter(f => f && /^[0-9a-f]{8}$/.test(f.q) && S(f.l).length).map(f => ({q: f.q, l: S(f.l), s: f.s ? 1 : 0})), m: v && typeof v.m === 'string' ? v.m : ''};
+qSync(); try { D && renderFood(); } catch (e) {} try { TK && renderTasks(); } catch (e) {} }
+window.addEventListener('load', () => setTimeout(qLoad, 450));
+function ckQueue(cq, e) { e.stopPropagation(); const id = cq.dataset.qc, h = $('ck-hint'); ckArm = null;
+const c = /^[0-9a-f]{32}$/.test(id) ? $('tasks').querySelector(`button.ck[data-cid="${id}"]`) : null; if (!c) return;
+if (CLOSED[id]) { renderTasks(); if ($('ck-hint')) $('ck-hint').textContent = 'Эта задача уже отправлена отдельно.'; return; }
+const er = qAdd([`✓ «${qLbl(c.dataset.ct, 40)}» #${id}`]);
+if (er) renderTasks(); const h2 = $('ck-hint'); if (h2) h2.textContent = er || 'В очереди 📤 — отправишь пачкой с главной.'; }
+function stepQueue(tid) { const say = t => { const x = $('ck-hint'); if (x) x.textContent = t; };
+if (SEL.tid !== tid || !SEL.ids.length || !/^[0-9a-f]{32}$/.test(tid)) return;
+const txt = {}; (TBD()[tid] || []).forEach(z => { if (z.k === 'td' && z.b) txt[String(z.b).toLowerCase()] = z.x; });
+if (SEL.ids.some(b => !(b in txt) || !/^[0-9a-f]{32}$/.test(b) || STEP_SENT[b])) return;
+const er = qAdd(SEL.ids.map(b => `☑ «${stLbl(txt[b])}» #${tid} #${b}`));
+if (er) { say(er); return; } SEL.ids = []; renderTasks(); say('В очереди 📤 — отправишь пачкой с главной.'); }
 
 const ADD = {
 w: {f: '<input id="a1" inputmode="decimal" placeholder="вес, кг (83.2)">', mk: () => num('a1') && 'Вес ' + num('a1')},
@@ -2188,6 +2312,7 @@ return `<div class="binfo"><b>Откуда цифры</b>
 function baseView() {
 return `<button class="binf${binfo ? ' on' : ''}" data-binfo="1">ℹ️ Как устроена база и откуда цифры <span>${binfo ? '▴' : '▾'}</span></button>${binfo ? baseInfo() : ''}`
 + `<input id="bq" class="prq" type="search" placeholder="воппер, гречка, творог, штрихкод" autocomplete="off" value="${esc(bq)}">`
++ `<div class="bsc"><button class="btn ghost" id="bscan">📷 Сканер</button><input id="bcd" class="prq" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="или цифры штрихкода"></div><div id="bcam"></div>`
 + `<div class="psort">${Object.keys(BK).map(k => `<button data-bk="${k}" class="${bk === k ? 'on' : ''}">${BK[k]}</button>`).join('')}</div>`
 + `<div id="bsel"></div><div id="bl">${baseList()}</div>`;
 }
@@ -2197,28 +2322,70 @@ if (!BASE) return '<div class="sub" style="margin-top:6px">Распаковыв�
 if (q.length < 2) return `<div class="sub" style="margin-top:6px">Начни вводить — ищу по ${all.length} продуктам${bk ? ' (' + BK[bk] + ')' : ''}.</div>`;
 const w0 = bnorm(q).replace(/[^a-zа-я0-9 ]+/g, ' ').split(/\s+/).filter(Boolean), w1 = w0.filter(w => !BSTOP.has(w)), ws = (w1.length ? w1 : w0).map(bstem), isCode = /^\d{6,}$/.test(q);
 const txt = x => bnorm(x.name + ' ' + x.brand), rk = x => (bnorm(x.name).startsWith(ws[0]) ? 0 : 2) + (x.kind === 'shop' ? 1 : 0) + x.name.length / 1000;
-let hit = all.filter(x => (!bk || x.kind === bk) && (isCode ? x.code === q : ws.every(w => txt(x).includes(w)))).sort((a, b) => rk(a) - rk(b)), near = false;
+let hit = all.filter(x => isCode ? bc0(x.code) === bc0(q) : (!bk || x.kind === bk) && ws.every(w => txt(x).includes(w))).sort((a, b) => rk(a) - rk(b)), near = false;
 if (!hit.length && !isCode && ws.length > 1) { near = true; const nh = x => ws.filter(w => txt(x).includes(w)).length;
 hit = all.filter(x => !bk || x.kind === bk).map(x => [x, nh(x)]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1] || rk(a[0]) - rk(b[0])).slice(0, 30).map(a => a[0]); }
 const show = hit.slice(0, 60);
-if (!show.length) return '<div class="sub" style="margin-top:6px">Ничего не нашлось. Попробуй короче или другим словом.</div>';
+if (!show.length) return `<div class="sub" style="margin-top:6px">${!isCode ? 'Ничего не нашлось. Попробуй короче или другим словом.' : /^(\d{8}|\d{13})$/.test(q) && !eck(q) ? 'Цифры не сходятся с контрольной — проверь.' : `Штрихкода ${esc(q)} нет в базе. Сфоткай этикетку (КБЖУ + штрихкод) и отправь Дану — добавлю.`}</div>`;
 return `<div class="sub" style="margin:4px 0">${near ? 'точно не нашлось — вот похожее' : hit.length > 60 ? `показаны 60 из ${hit.length} — уточни` : `найдено ${hit.length}`}</div>` + show.map(x =>
 `<div class="pr${x.id === bsel ? ' on' : ''}" data-bid="${esc(x.id)}"><div class="prh"><span class="prn">${esc(x.name)}${x.brand ? `<span class="bsrc ${x.kind === 'shop' ? 'off' : 'of'}">${esc(x.brand)}</span>` : ''}</span><span class="pri">#${esc(x.id)}</span></div>`
 + `<div class="sub">100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}${x.g ? ` · порция ${esc(x.g)} г` : ''}${x.chk ? ' · ⚠ сверь' : ''}${x.ap ? ' · ≈ аналог США' : ''}</div></div>`).join('');
 }
+const bc0 = s => String(s || '').replace(/^0+/, '');
+function bgo() { const q = bq.trim(), h = /^\d{8,14}$/.test(q) ? baseRows().filter(x => x.code && bc0(x.code) === bc0(q)) : []; bsel = h.length === 1 ? h[0].id : null; $('bl').innerHTML = baseList(); baseSel(); }
+const EL = '3211222121221411113212311114131212133112', EP = [0, 11, 13, 14, 19, 25, 28, 21, 22, 26];
+const eck = c => { let s = 0; for (let i = c.length - 2, w = 3; i >= 0; i--, w = 4 - w) s += c[i] * w; return (10 - s % 10) % 10 == c[c.length - 1]; };
+function edg(r, i) { const s = (r[i] + r[i + 1] + r[i + 2] + r[i + 3]) / 7; let b = -1, bv = .7;
+for (let k = 0; k < 20; k++) { let v = 0; for (let j = 0; j < 4; j++) v += (r[i + j] / s - EL[k % 10 * 4 + (k > 9 ? 3 - j : j)]) ** 2; if (v < bv) { bv = v; b = k; } } return b; }
+function ean(px) { const W = px.length; let mn = 255, mx = 0, k = 0; px.forEach(v => { mn = Math.min(mn, v); mx = Math.max(mx, v); }); if (mx - mn < 30) return '';
+const r = [0];
+for (let x = 0; x < W; x++) { let a = 255, b = 0; for (let y = Math.max(0, x - 32); y < x + 33 && y < W; y++) { a = Math.min(a, px[y]); b = Math.max(b, px[y]); }
+if ((b - a > (mx - mn) / 3 && px[x] < (a + b) / 2) != k % 2) r[++k] = 0; r[k]++; }
+for (let i = 1; i < r.length; i += 2) for (const n of [6, 4]) { const e = i + 8 * n + 11, A = (1 << n) - 1; if (e > r.length) continue;
+let u = 0, d = '', F = 0, j = i + 3, c; for (let q = i; q < e; q++) u += r[q]; u /= 14 * n + 11;
+if (r[i - 1] < 5 * u || !(r[e] >= 5 * u) || Math.abs((r[i] + r[i + 1] + r[i + 2]) / u - 3) > 1.5) continue;
+for (let q = 0; q < 2 * n; q++, j += 4) { if (q == n) j += 5; c = edg(r, j); if (c < 0) break; d += c % 10; F = F * 2 + (c > 9); }
+if (d.length < 2 * n) continue; let p = F >> n, f = F & A;
+if (p == A) { d = [...d].reverse().join(''); p = 0; for (let q = 0; q < n; q++) p = p * 2 + 1 - (f >> q & 1); f = 0; }
+if (f) continue; if (n > 4) { c = EP.indexOf(p); if (c < 0) continue; d = c + d; } else if (p) continue;
+if (eck(d)) return d; }
+return ''; }
+let BS = null, BSW = 0;
+function bstop() { if (BS) { clearTimeout(BS.t); BS.s.getTracks().forEach(t => t.stop()); BS = null; } const o = $('bcam'), b = $('bscan'); if (o) o.innerHTML = ''; if (b) b.textContent = '📷 Сканер'; }
+async function bscan() { if (BS) return bstop(); if (BSW) return; BSW = 1;
+const o = $('bcam'); let s;
+try { s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1280}}}); }
+catch (e) { BSW = 0; o.innerHTML = `<div class="sub" style="margin-top:6px">Камера недоступна (${esc(e && e.name)}). Впиши цифры под штрихкодом в поле справа от кнопки.</div>`; return; }
+BSW = 0; o.innerHTML = '<video playsinline muted></video><div class="sub">Штрихкод — горизонтально, в середине кадра. Поймаю сам.</div>';
+const v = o.firstChild, cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true}); let bd = null;
+if ('BarcodeDetector' in window) try { bd = new BarcodeDetector({formats: ['ean_13', 'ean_8', 'upc_a']}); } catch (e) {}
+BS = {s, h: {}}; $('bscan').textContent = '✕ Стоп'; v.srcObject = s; v.play().catch(() => {});
+const tick = async () => { if (!BS || BS.s !== s) return; if (!v.offsetParent || document.hidden) return bstop(); let c = '';
+if (bd) try { const r = await bd.detect(v); c = r[0] ? r[0].rawValue : ''; } catch (e) {}
+if (!BS || BS.s !== s) return;
+const w = Math.min(v.videoWidth, 1280), h = Math.round(v.videoHeight * w / v.videoWidth);
+if (!c && w) { cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h); const H = h * .4 | 0, im = cx.getImageData(0, h * .3 | 0, w, H).data;
+for (let y = 0; y < H && !c; y += H / 12 + 1 | 0) { const px = []; for (let x = 0; x < w; x++) px.push(im[(y * w + x) * 4 + 1]);
+const z = ean(px); if (z && (BS.h[z] = (BS.h[z] || 0) + 1) > 1) c = z; } }
+if (!/^\d{8,14}$/.test(c)) { BS.t = setTimeout(tick, 150); return; }
+bstop(); try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (e) {} bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+tick(); }
 function baseSel() {
 const x = baseRows().find(y => y.id === bsel); if (!x) { $('bsel').innerHTML = ''; return; }
 const g = Math.round(x.g || 100);
 $('bsel').innerHTML = `<div class="box"><div class="prh"><span class="prn">${esc(x.name)}</span><span class="pri">#${esc(x.id)}</span></div>
     <div class="sub">${esc(x.brand || '')}${x.kind === 'shop' ? ' · Open Food Facts' : (x.kind === 'ff' ? ' · официально' : ' · USDA')}${x.code ? ' · ' + esc(x.code) : ''}</div>
     <div class="prc"><input class="prg bg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(g)}"> г <span class="bv">${prCalc(x, g)}</span></div>
-    <div class="sub" style="margin-top:6px">Записать: напиши мне <b>«#${esc(x.id)} <span class="bgv">${esc(g)}</span> г»</b></div></div>`;
+    <button class="prlog" data-blog="1">🥫 Записать <span class="bgv">${esc(g)}</span> г</button><button class="prlog qb" data-bqlog="1">＋📤 в очередь</button>
+    <div class="sub" id="blog-hint">Фраза уйдёт в буфер и откроется чат с ботом — вставишь и отправишь. Или напиши сам «#${esc(x.id)} ${esc(g)} г».</div></div>`;
 }
 $('prods').addEventListener('input', e => {
-if (e.target.id === 'bq') { bq = e.target.value; bsel = null; $('bsel').innerHTML = ''; $('bl').innerHTML = baseList(); return; }
+if (e.target.id === 'bq') { bq = e.target.value; bgo(); return; }
+if (e.target.id === 'bcd') { const v = e.target.value.replace(/\D+/g, ''); e.target.value = v; if (/^(\d{8}|\d{12,14})$/.test(v)) { bq = $('bq').value = v; bgo(); } return; }
 if (e.target.classList.contains('bg')) { const x = baseRows().find(y => y.id === bsel); if (!x) return;
 const v = e.target.value.replace(/\D+/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v;
-$('bsel').querySelector('.bv').innerHTML = prCalc(x, v); $('bsel').querySelector('.bgv').textContent = v || '…'; }
+$('bsel').querySelector('.bv').innerHTML = prCalc(x, v); const ok = !!prPhrase(x.id, v), b1 = $('bsel').querySelector('[data-blog]'), b2 = $('bsel').querySelector('[data-bqlog]');
+if (b1) { b1.disabled = !ok; b1.classList.remove('sent'); b1.innerHTML = `🥫 Записать <span class="bgv">${esc(v) || '…'}</span> г`; } if (b2) { b2.disabled = !ok; b2.classList.remove('sent'); b2.textContent = '＋📤 в очередь'; } }
 });
 function recentView() {
 const days = (D && D.food_days || []).slice(0, 7), today = D && D.date;
@@ -2273,7 +2440,7 @@ const g = Math.round(x.g || 100);
 $('prsel').innerHTML = `<div class="box"><div class="prh"><span class="prn">${esc(x.name)}</span><span class="pri">#${esc(x.id)}</span></div>
     <div class="sub">на 100 г: ${prPer(x)}${x.src === 'label' ? ' · этикетка' : ''}</div>
     <div class="prc"><input class="prg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(g)}"> г <span class="prv">${prCalc(x, g)}</span>
-    <button class="prlog" data-log="1">🥫 Записать <span class="prgv">${esc(g)}</span> г</button><div class="sub" id="prlog-hint">Фраза уйдёт в буфер и откроется чат с ботом — вставишь и отправишь. Или напиши сам «#${esc(x.id)} ${esc(g)} г».</div></div></div>`;
+    <button class="prlog" data-log="1">🥫 Записать <span class="prgv">${esc(g)}</span> г</button><button class="prlog qb" data-qlog="1">＋📤 в очередь</button><div class="sub" id="prlog-hint">Фраза уйдёт в буфер и откроется чат с ботом — вставишь и отправишь. Или напиши сам «#${esc(x.id)} ${esc(g)} г».</div></div></div>`;
 }
 const pl2 = x => {  // нижняя строка под выбранную сортировку (его просьба 08.11): «Осталось У 83 г → съесть 120 г (430 ккал)»
 const k = (pv === 'all' || pv === 'top') && ['c', 'f', 'kcal'].includes(psort) ? psort : 'p', L = {p: 'Б', c: 'У', f: 'Ж', kcal: 'ккал'}[k];
@@ -2306,25 +2473,42 @@ $('prl').innerHTML = all.length ? all.map(x => `<div class="pr${x.id === psel ? 
 + `<div class="sub">${per(x)}${x.src === 'label' ? ' · этикетка' : ''}</div>${pl2(x)}</div>`).join('')
 : `<div class="sub" style="margin-top:6px">${pv === 'top' && pcat ? 'В этой категории нет продуктов, которые ел 2+ раза — смотри «Все продукты».' : 'Ничего не нашлось. Новый продукт — пришли этикетку, добавлю.'}</div>`;
 }
-const prPhrase = (id, g) => /^p\d+$/.test(id) && /^\d{1,4}$/.test(g) && +g >= 1 && +g <= 5000 ? `🥫 записать #${id} ${+g} г` : null;
+const prPhrase = (id, g) => /^[pb]\d+$/.test(id) && /^\d{1,4}$/.test(g) && +g >= 1 && +g <= 5000 ? `🥫 записать #${id} ${+g} г` : null;
 $('prods').addEventListener('click', e => {
+const qb = e.target.closest('button[data-qlog]');
+if (qb) { const x = prBy(psel), inp = $('prsel').querySelector('.prg'); if (!x || !inp) return; const v = inp.value.trim();
+const ls = /^\d{1,4}$/.test(v) ? qFoodLine([[x.id, +v]]) : null, er = ls ? qAdd(ls) : 'Граммы — целое число от 1 до 5000.';
+$('prlog-hint').textContent = er || 'В очереди 📤 — отправишь пачкой с главной. Время — сейчас.';
+if (!er) { qb.classList.add('sent'); qb.textContent = '✓ в очереди'; qb.disabled = true; const l2 = $('prsel').querySelector('button[data-log]'); if (l2) l2.disabled = true; } return; }
 const lb = e.target.closest('button[data-log]');
 if (lb) {
 const x = prBy(psel), inp = $('prsel').querySelector('.prg'); if (!x || !inp) return;
 const ph = prPhrase(x.id, inp.value.trim());
 if (!ph) { $('prlog-hint').textContent = 'Граммы — целое число от 1 до 5000.'; return; }
 try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
-try { window.dunnLinks.bot(ph); lb.classList.add('sent'); lb.textContent = '✓ фраза в буфере';
+try { window.dunnLinks.bot(ph); lb.classList.add('sent'); lb.textContent = '✓ фраза в буфере'; const q2 = $('prsel').querySelector('.qb'); if (q2) q2.disabled = true;
 $('prlog-hint').textContent = 'В чате зажми поле ввода → «Вставить» → отправить. Запишу и отвечу продуктом, граммами и ккал.'; }
 catch (err) { $('prlog-hint').textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; }
 return;
 }
+if (e.target.closest('#bscan')) { bscan(); return; }
 if (e.target.closest('[data-binfo]')) { binfo = !binfo; renderProds(); return; }
 const bkb = e.target.closest('[data-bk]');
 if (bkb) { bk = bkb.dataset.bk; $('prods').querySelectorAll('[data-bk]').forEach(b => b.classList.toggle('on', b.dataset.bk === bk)); $('bl').innerHTML = baseList(); return; }
 const bb = e.target.closest('[data-bid]');
 if (bb) { bsel = bb.dataset.bid; $('bl').innerHTML = baseList(); baseSel(); $('bsel').scrollIntoView({block: 'center', behavior: 'smooth'});
 const i = $('bsel').querySelector('.bg'); if (i) { i.focus({preventScroll: true}); i.select(); } return; }
+const bl = e.target.closest('button[data-blog], button[data-bqlog]');
+if (bl) { const x = baseRows().find(y => y.id === bsel), inp = $('bsel').querySelector('.bg'), hn = $('blog-hint'); if (!x || !inp || !hn) return;
+const v = inp.value.trim(), ph = prPhrase(x.id, v), b1 = $('bsel').querySelector('[data-blog]'), b2 = $('bsel').querySelector('[data-bqlog]');
+if (!ph) { hn.textContent = 'Граммы — целое число от 1 до 5000.'; return; }
+if (bl.dataset.bqlog) { const er = qAdd(qFoodLine([[x.id, +v]]) || []); hn.textContent = er || 'В очереди 📤 — отправишь пачкой с главной. Время — сейчас.';
+if (!er) { bl.classList.add('sent'); bl.textContent = '✓ в очереди'; bl.disabled = true; if (b1) b1.disabled = true; } return; }
+try { navigator.clipboard && navigator.clipboard.writeText(ph).catch(() => {}); } catch (err) {}
+try { window.dunnLinks.bot(ph); bl.classList.add('sent'); bl.textContent = '✓ фраза в буфере'; if (b2) b2.disabled = true;
+hn.textContent = 'В чате зажми поле ввода → «Вставить» → отправить. Запишу и отвечу продуктом, граммами и ккал.'; }
+catch (err) { hn.textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; }
+return; }
 if (e.target.closest('#bsel')) return;
 const ps = e.target.closest('[data-ps]');
 if (ps) { psort = ps.dataset.ps; try { store.set('dunn_psort', psort); } catch (err) {} renderProds(); return; }
@@ -2350,6 +2534,7 @@ if (!e.target.classList.contains('prg')) return;
 const x = prBy(psel); if (!x) return;
 const clean = e.target.value.replace(/\D+/g, '').slice(0, 4); if (clean !== e.target.value) e.target.value = clean;
 const lb = $('prsel').querySelector('.prlog'); if (lb) { const ok = !!prPhrase(x.id, clean); lb.disabled = !ok; lb.classList.remove('sent'); lb.innerHTML = `🥫 Записать <span class="prgv"></span> г`; }
+const q3 = $('prsel').querySelector('.qb'); if (q3) { q3.disabled = !(lb && !lb.disabled); q3.classList.remove('sent'); q3.textContent = '＋📤 в очередь'; }
 $('prsel').querySelector('.prv').innerHTML = prCalc(x, e.target.value);
 $('prsel').querySelector('.prgv').textContent = e.target.value || '…';
 });
