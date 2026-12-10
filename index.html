@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-10 12:30:44Z, sha 9a63f2f05d15; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-10 12:46:11Z, sha fbcd2454a01d; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -442,15 +442,22 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 .kbju{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}.kbju .bar{margin:4px 0 2px}
 .fpadd.fptop{grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;margin:2px 0 10px}
 #fpk-tb .seg{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 0}#fpk-tb .seg button{font-size:12px}#fpk-tb .psort{margin-top:6px}
-#bov{position:fixed;inset:0;z-index:9;background:#000;overflow:hidden}#bov[hidden]{display:none}
+#bov{position:fixed;inset:0;z-index:9;background:var(--bg,#05080e);overflow:hidden;color:var(--tx)}#bov[hidden]{display:none}
 #bov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bov-f{position:absolute;left:8%;right:8%;top:37%;height:26%;border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
-.bov-f i{position:absolute;width:28px;height:28px;border:3px solid #fff}
-.bov-f i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.bov-f i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
-.bov-f i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0;border-radius:0 0 0 12px}.bov-f i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0;border-radius:0 0 12px 0}
-.bov-t{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000}
-.bov-x,.bov-l{all:unset;position:absolute;top:calc(12px + env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
-.bov-x{left:12px}.bov-l{right:12px}.bov-l[hidden]{display:none}.bov-l.on{background:#ffbe3c;color:#000}
+.bov-f{position:absolute;left:8%;right:8%;top:37%;height:26%;border-radius:12px;border:1px solid rgba(var(--cyr),.35);box-shadow:0 0 0 100vmax rgba(0,0,0,.55);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 68%,transparent);transition:background .15s,border-color .15s}
+.bov-m{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(var(--cyr),.05) 0 1px,transparent 1px 3px),linear-gradient(rgba(var(--cyr),.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--cyr),.07) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8% 37%,8% 63%,92% 63%,92% 37%,8% 37%)}
+.bov-f i{position:absolute;width:30px;height:30px;border:3px solid var(--cy);filter:drop-shadow(0 0 4px var(--cy)) drop-shadow(0 0 10px rgba(var(--cyr),.6))}
+.bov-f i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.bov-f i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.bov-f i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0;border-radius:0 0 0 12px}.bov-f i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.bov-s{position:absolute;left:3%;right:3%;top:6%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);box-shadow:0 0 10px var(--cy),0 0 22px rgba(var(--cyr),.6);animation:bovscan 1.8s ease-in-out infinite alternate}
+@keyframes bovscan{from{top:6%}to{top:92%}}
+#bov.ok .bov-f{background:rgba(var(--cyr),.25);border-color:var(--cy)}#bov.warn .bov-f{background:rgba(var(--ambr),.25);border-color:var(--amb)}
+#bov.warn .bov-f i{border-color:var(--amb);filter:drop-shadow(0 0 6px var(--amb))}#bov.ok .bov-s,#bov.warn .bov-s{opacity:0}
+.bov-h{position:absolute;left:64px;right:64px;top:calc(25px + env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top,0px));text-align:center;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:var(--cy);text-shadow:0 0 8px rgba(var(--cyr),.7)}
+.bov-t{position:absolute;left:8%;right:8%;top:66%;text-align:center;font:600 15px ui-monospace,Menlo,monospace;color:var(--tx);text-shadow:0 0 6px var(--bg)}
+.bov-x,.bov-l{all:unset;position:absolute;top:calc(12px + env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;background:rgba(var(--cyr),.12);border:1px solid rgba(var(--cyr),.45);box-shadow:0 0 14px rgba(var(--cyr),.3),inset 0 0 10px rgba(var(--cyr),.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tx);font-size:20px;display:grid;place-items:center;cursor:pointer}
+.bov-x{left:12px}.bov-l{right:12px}.bov-l[hidden]{display:none}.bov-l.on{background:rgba(var(--ambr),.85);border-color:var(--amb);color:var(--bg);box-shadow:0 0 18px rgba(var(--ambr),.7)}
+@media (prefers-reduced-motion:reduce){.bov-s{animation:none;top:50%;opacity:.7}.bov-f{transition:none}}
 #camdot{all:unset;display:block;width:fit-content;margin:0 auto 8px;padding:4px 12px;border-radius:14px;background:rgba(var(--cyr),.08);border:1px solid var(--red);color:var(--tx);font-size:12px;cursor:pointer}#camdot[hidden]{display:none}body:has(#fpk:not([hidden])) #camdot,body:has(#apk:not([hidden])) #camdot,body:has(#add:not([hidden])) #camdot,body:has(#bov:not([hidden])) #camdot{display:none}.bsc .camx{flex:none;padding:10px 14px}.bsc .camx[hidden]{display:none}
 </style>
 </head>
@@ -504,7 +511,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 </div>
 
 <div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sc" hidden><div class="bsc"><button class="btn ghost" id="fpk-scan">📷 Сканер</button><button class="btn ghost camx" id="fpk-camx" hidden aria-label="выключить камеру">✕</button></div><div id="fpk-cam"></div></div><div id="fpk-tb"></div><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
-<div id="bov" hidden><video id="bov-v" playsinline muted></video><div class="bov-f"><i></i><i></i><i></i><i></i></div><div class="bov-t">Наведи штрихкод в рамку</div><button class="bov-x" id="bov-x" aria-label="закрыть сканер">✕</button><button class="bov-l" id="bov-l" hidden aria-label="фонарик">🔦</button></div><div id="apk" hidden><div class="sheet"><button class="x" id="apk-x" aria-label="закрыть">×</button><b>＋ свой продукт · на 100 г</b><input id="ap-n" maxlength="60" autocomplete="off" placeholder="название, как на упаковке" style="margin-top:10px"><div class="apg"><input id="ap-k" inputmode="decimal" autocomplete="off" placeholder="ккал"><input id="ap-p" inputmode="decimal" autocomplete="off" placeholder="Б"><input id="ap-f" inputmode="decimal" autocomplete="off" placeholder="Ж"><input id="ap-c" inputmode="decimal" autocomplete="off" placeholder="У"></div><div class="apg"><input id="ap-fb" inputmode="decimal" autocomplete="off" placeholder="клетч."><input id="ap-b" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="штрихкод, если есть" style="grid-column:span 3"></div><button class="send" id="ap-ok">➕ Отправить Дану</button><div class="hint" id="ap-h"></div></div></div>
+<div id="bov" hidden><video id="bov-v" playsinline muted></video><div class="bov-f"><i></i><i></i><i></i><i></i><b class="bov-s"></b></div><div class="bov-m"></div><div class="bov-h">DUNN · SCAN</div><div class="bov-t" id="bov-t">Штрихкод — в рамку. Я поймаю.</div><button class="bov-x" id="bov-x" aria-label="закрыть сканер">✕</button><button class="bov-l" id="bov-l" hidden aria-label="фонарик">🔦</button></div><div id="apk" hidden><div class="sheet"><button class="x" id="apk-x" aria-label="закрыть">×</button><b>＋ свой продукт · на 100 г</b><input id="ap-n" maxlength="60" autocomplete="off" placeholder="название, как на упаковке" style="margin-top:10px"><div class="apg"><input id="ap-k" inputmode="decimal" autocomplete="off" placeholder="ккал"><input id="ap-p" inputmode="decimal" autocomplete="off" placeholder="Б"><input id="ap-f" inputmode="decimal" autocomplete="off" placeholder="Ж"><input id="ap-c" inputmode="decimal" autocomplete="off" placeholder="У"></div><div class="apg"><input id="ap-fb" inputmode="decimal" autocomplete="off" placeholder="клетч."><input id="ap-b" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="штрихкод, если есть" style="grid-column:span 3"></div><button class="send" id="ap-ok">➕ Отправить Дану</button><div class="hint" id="ap-h"></div></div></div>
 <div id="add" hidden><div class="sheet">
   <button class="x" id="add-x" aria-label="закрыть">×</button>
   <h2 style="font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--cyd);margin:2px 0 0;text-transform:uppercase">Записать Дану</h2>
@@ -582,7 +589,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '10.12h';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '10.12i';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -2466,6 +2473,7 @@ let BS = null, BSW = 0, CAM = null, BTOK = 0;
 const BSB = {cam: 'bcam', btn: 'bscan', x: 'bscan-x', dg: 'в поле справа от кнопки', hit: c => { bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); }};
 const BSF = {cam: 'fpk-cam', btn: 'fpk-scan', x: 'fpk-camx', dg: 'в поиск выше', hit: c => { if (!FPK) return; $('fpk-q').value = c; fpCode(c); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } }};
 let BSK = BSB;
+const BQ = ['Штрихкод — в рамку. Я поймаю.', 'Не дрожи, я не кассир.', 'Чуть ближе. Ещё. Вот.', 'Ровнее. Штрихкод не любит наклон.'];
 const camOn = () => { if (CAM && CAM.s.getTracks().some(t => t.readyState === 'ended')) camKill(); return !!CAM; };
 const sheetOpen = () => ['fpk', 'apk', 'add', 'bov'].some(i => { const e = $(i); return e && !e.hidden; });
 function camBtns() { const on = camOn(); [BSB, BSF].forEach(k => { const b = $(k.btn), x = $(k.x); if (b) b.textContent = BS && BSK === k ? '✕ Стоп' : on ? '📷 ● камера включена' : '📷 Сканер'; if (x) x.hidden = !on || !!BS; }); const d = $('camdot'); if (d) d.hidden = !on || !!BS || sheetOpen(); }
@@ -2479,7 +2487,7 @@ const k = Math.max(W / vw, H / vh), ox = (W - vw * k) / 2, oy = (H - vh * k) / 2
 const x0 = cl((W * .08 - ox) / k, vw), x1 = cl((W * .92 - ox) / k, vw), y0 = cl((H * .37 - oy) / k, vh), y1 = cl((H * .63 - oy) / k, vh);
 return {x: x0, y: y0, w: x1 - x0, h: y1 - y0}; }
 function bclose(kill) { BTOK++; if (BS) { clearTimeout(BS.t); BS = null; } const v = $('bov-v'); if (v) { try { v.pause(); } catch (e) {} v.srcObject = null; }
-const l = $('bov-l'); if (l && l.classList.contains('on') && CAM && !kill) bTorchSet(false); $('bov').hidden = true; if (kill) camKill(); else camIdle(); }
+const l = $('bov-l'); if (l && l.classList.contains('on') && CAM && !kill) bTorchSet(false); $('bov').hidden = true; $('bov').classList.remove('ok', 'warn'); if (kill) camKill(); else camIdle(); }
 function bstop() { bclose(0); }
 async function bscan(k) { if (BS) return bclose(0); if (BSW) return; BSK = k || BSB; const o = $(BSK.cam), tk = ++BTOK; if (o) o.innerHTML = '';
 if (!camOn()) { BSW = 1; let s;
@@ -2489,8 +2497,9 @@ BSW = 0; if (tk !== BTOK || document.hidden) { s.getTracks().forEach(t => t.stop
 clearTimeout(CAM.t);
 const v = $('bov-v'), s = CAM.s, cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true}); let bd = null;
 if ('BarcodeDetector' in window) try { bd = new BarcodeDetector({formats: ['ean_13', 'ean_8', 'upc_a']}); } catch (e) {}
-BS = {h: {}, t: 0}; const me = BS; $('bov').hidden = false; v.srcObject = s; v.play().catch(() => {}); bTorch(); camBtns();
+BS = {h: {}, t: 0, t0: Date.now(), q: 0}; const me = BS; $('bov-t').textContent = BQ[0]; $('bov').hidden = false; v.srcObject = s; v.play().catch(() => {}); bTorch(); camBtns();
 const tick = async () => { if (BS !== me) return; if (document.hidden) return bclose(1); let c = '';
+const wt = Date.now() - me.t0; if (wt > 8000) { const qi = 1 + Math.floor((wt - 8000) / 4000) % (BQ.length - 1); if (qi !== me.q) { me.q = qi; $('bov-t').textContent = BQ[qi]; } }
 if (bd) try { const r = await bd.detect(v); c = r[0] ? r[0].rawValue : ''; } catch (e) {}
 if (BS !== me) return;
 const g = bovRect(v);
@@ -2499,7 +2508,9 @@ cx.drawImage(v, g.x, g.y, g.w, g.h, 0, 0, w, hh); const im = cx.getImageData(0, 
 for (let y = 0; y < hh && !c; y += hh / 12 + 1 | 0) { const px = []; for (let x = 0; x < w; x++) px.push(im[(y * w + x) * 4 + 1]);
 const z = ean(px); if (z && (me.h[z] = (me.h[z] || 0) + 1) > 1) c = z; } }
 if (!/^\d{8,14}$/.test(c)) { me.t = setTimeout(tick, 150); return; }
-const kk = BSK; bclose(0); try { tg() && tg().HapticFeedback.notificationOccurred('success'); } catch (e) {} kk.hit(c); };
+const kk = BSK, ok = baseRows().some(x => x.code && bc0(x.code) === bc0(c)); $('bov').classList.add(ok ? 'ok' : 'warn');
+try { tg() && tg().HapticFeedback.notificationOccurred(ok ? 'success' : 'warning'); } catch (e) {}
+const bovDone = () => { if (BS !== me) return; bclose(0); kk.hit(c); }; setTimeout(bovDone, 260); };
 tick(); }
 $('bov').addEventListener('click', e => { if (e.target.closest('#bov-x')) { bclose(0); return; } if (e.target.closest('#bov-l')) bTorchSet(!$('bov-l').classList.contains('on')); });
 $('camdot').addEventListener('click', () => bclose(1));
