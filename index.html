@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-10 12:19:08Z, sha bf22883df608; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-10 12:30:44Z, sha 9a63f2f05d15; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -451,7 +451,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 .bov-t{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000}
 .bov-x,.bov-l{all:unset;position:absolute;top:calc(12px + env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
 .bov-x{left:12px}.bov-l{right:12px}.bov-l[hidden]{display:none}.bov-l.on{background:#ffbe3c;color:#000}
-#camdot{all:unset;position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;cursor:pointer;border:1px solid var(--red)}#camdot[hidden]{display:none}
+#camdot{all:unset;display:block;width:fit-content;margin:0 auto 8px;padding:4px 12px;border-radius:14px;background:rgba(var(--cyr),.08);border:1px solid var(--red);color:var(--tx);font-size:12px;cursor:pointer}#camdot[hidden]{display:none}body:has(#fpk:not([hidden])) #camdot,body:has(#apk:not([hidden])) #camdot,body:has(#add:not([hidden])) #camdot,body:has(#bov:not([hidden])) #camdot{display:none}.bsc .camx{flex:none;padding:10px 14px}.bsc .camx[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -494,6 +494,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 
 <div class="wrap" id="app" hidden>
   <header><div class="logo">D</div><div class="htx"><h1>DUNN</h1><div class="sub"><i id="ldi" class="ldi ldi-spin" title="загружаю…"></i><span id="upd"></span></div></div><div class="hbtns"><button class="hb hb-add" id="addbtn" title="записать" aria-label="записать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="mebtn" title="мой профиль" aria-label="мой профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="hb" id="thbtn" aria-label="настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb lockbtn" id="lockbtn" title="заблокировать" aria-label="заблокировать"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div></header>
+  <button id="camdot" hidden aria-label="выключить камеру">● камера включена · ✕ выключить</button>
   <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="qbox" hidden></div><div class="card" id="ntf" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
@@ -502,9 +503,8 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
   <section class="tab" data-tab="me" hidden><div class="card" id="me"></div></section><section class="tab" data-tab="money" hidden><div class="card" id="mntf" hidden></div><div class="card" id="money"></div><div class="card" id="mfc"></div><div class="card" id="mdays"></div><div class="card" id="mcats"></div><div class="card" id="mdebts"></div><div class="card" id="mlast"></div></section>
 </div>
 
-<div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sc" hidden><div class="bsc"><button class="btn ghost" id="fpk-scan">📷 Сканер</button></div><div id="fpk-cam"></div></div><div id="fpk-tb"></div><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
-<div id="bov" hidden><video id="bov-v" playsinline muted></video><div class="bov-f"><i></i><i></i><i></i><i></i></div><div class="bov-t">Наведи штрихкод в рамку</div><button class="bov-x" id="bov-x" aria-label="закрыть сканер">✕</button><button class="bov-l" id="bov-l" hidden aria-label="фонарик">🔦</button></div><button id="camdot" hidden aria-label="выключить камеру">● камера включена · ✕</button>
-<div id="apk" hidden><div class="sheet"><button class="x" id="apk-x" aria-label="закрыть">×</button><b>＋ свой продукт · на 100 г</b><input id="ap-n" maxlength="60" autocomplete="off" placeholder="название, как на упаковке" style="margin-top:10px"><div class="apg"><input id="ap-k" inputmode="decimal" autocomplete="off" placeholder="ккал"><input id="ap-p" inputmode="decimal" autocomplete="off" placeholder="Б"><input id="ap-f" inputmode="decimal" autocomplete="off" placeholder="Ж"><input id="ap-c" inputmode="decimal" autocomplete="off" placeholder="У"></div><div class="apg"><input id="ap-fb" inputmode="decimal" autocomplete="off" placeholder="клетч."><input id="ap-b" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="штрихкод, если есть" style="grid-column:span 3"></div><button class="send" id="ap-ok">➕ Отправить Дану</button><div class="hint" id="ap-h"></div></div></div>
+<div id="fpk" hidden><div class="sheet"><button class="x" id="fpk-x" aria-label="закрыть">×</button><b id="fpk-t"></b><input id="fpk-q" type="search" placeholder="найти: творог, гречка, #p07" autocomplete="off" style="margin-top:10px"><div id="fpk-sc" hidden><div class="bsc"><button class="btn ghost" id="fpk-scan">📷 Сканер</button><button class="btn ghost camx" id="fpk-camx" hidden aria-label="выключить камеру">✕</button></div><div id="fpk-cam"></div></div><div id="fpk-tb"></div><div id="fpk-sel"></div><div id="fpk-l"></div><div class="hint" id="fpk-h"></div></div></div>
+<div id="bov" hidden><video id="bov-v" playsinline muted></video><div class="bov-f"><i></i><i></i><i></i><i></i></div><div class="bov-t">Наведи штрихкод в рамку</div><button class="bov-x" id="bov-x" aria-label="закрыть сканер">✕</button><button class="bov-l" id="bov-l" hidden aria-label="фонарик">🔦</button></div><div id="apk" hidden><div class="sheet"><button class="x" id="apk-x" aria-label="закрыть">×</button><b>＋ свой продукт · на 100 г</b><input id="ap-n" maxlength="60" autocomplete="off" placeholder="название, как на упаковке" style="margin-top:10px"><div class="apg"><input id="ap-k" inputmode="decimal" autocomplete="off" placeholder="ккал"><input id="ap-p" inputmode="decimal" autocomplete="off" placeholder="Б"><input id="ap-f" inputmode="decimal" autocomplete="off" placeholder="Ж"><input id="ap-c" inputmode="decimal" autocomplete="off" placeholder="У"></div><div class="apg"><input id="ap-fb" inputmode="decimal" autocomplete="off" placeholder="клетч."><input id="ap-b" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="штрихкод, если есть" style="grid-column:span 3"></div><button class="send" id="ap-ok">➕ Отправить Дану</button><div class="hint" id="ap-h"></div></div></div>
 <div id="add" hidden><div class="sheet">
   <button class="x" id="add-x" aria-label="закрыть">×</button>
   <h2 style="font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.15em;color:var(--cyd);margin:2px 0 0;text-transform:uppercase">Записать Дану</h2>
@@ -582,7 +582,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '10.12g';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '10.12h';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -966,7 +966,7 @@ const byName = new Map(); PR.forEach(x => { const k = nn(x.name); if (!byName.ha
 ((D && D.food_days) || []).slice(0, 7).forEach(day => (day.meals || []).slice().sort((a, b) => String(b.t || '').localeCompare(String(a.t || ''))).forEach(m => { const x = byName.get(nn(m.pk || m.name)); if (x) add(x.id, Math.round(m.w || 0) || null); }));
 return out;
 }
-function fpOpen(d, si, m) { FPK = {d, si, sel: null, rg: {}, m: m ? 1 : 0, tab: '', bk: '', bn: 60}; $('fpk-t').textContent = m ? `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · записать сейчас` : `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · ${wd(d)}, ${dm(d)}`; $('fpk-sc').hidden = false; $('fpk-q').placeholder = 'найти: творог, гречка, #p07, штрихкод'; $('fpk-q').value = ''; $('fpk-sel').innerHTML = ''; $('fpk-h').textContent = m ? 'Выбери продукт, впиши граммы → «🥫 Записать» сейчас или «＋📤» в очередь.' : ''; $('fpk').hidden = false; fpList(); }
+function fpOpen(d, si, m) { FPK = {d, si, sel: null, rg: {}, m: m ? 1 : 0, tab: '', bk: '', bn: 60}; $('fpk-t').textContent = m ? `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · записать сейчас` : `＋ ${SLOT_ICO[FSL[si]]} ${FSL[si]} · ${wd(d)}, ${dm(d)}`; $('fpk-sc').hidden = false; $('fpk-q').placeholder = 'найти: творог, гречка, #p07, штрихкод'; $('fpk-q').value = ''; $('fpk-sel').innerHTML = ''; $('fpk-h').textContent = m ? 'Выбери продукт, впиши граммы → «🥫 Записать» сейчас или «＋📤» в очередь.' : ''; $('fpk').hidden = false; fpList(); camBtns(); }
 const fpRow = (x, tag) => `<div class="fpr${FPK.sel === x.id ? ' on' : ''}" data-fid="${esc(x.id)}">${esc(x.name)}<small>${tag}#${esc(x.id)} · 100 г — ${esc(x.kcal)} ккал · Б ${pr1(x.p)} · Ж ${pr1(x.f)} · У ${pr1(x.c)}</small></div>`;
 const fpQ = () => { const q = bnorm($('fpk-q').value.trim()).replace(/^#/, ''), ws = q.split(/\s+/).filter(w => w && !BSTOP.has(w)).map(bstem), isC = /^\d{8,14}$/.test(q);
 return {q, isC, hit: x => isC ? !!x.code && bc0(x.code) === bc0(q) : ws.every(w => bnorm(x.name + ' ' + (x.brand || '')).includes(w)) || x.id === q}; };
@@ -1019,11 +1019,12 @@ if (e.target.id === 'fpk-q') { fpCode(e.target.value.trim()); return; }
 if (e.target.id === 'fpk-g') { const v = e.target.value.replace(/\D+/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v; $('fpk-v').innerHTML = prCalc(fpX(FPK.sel), v); }
 });
 $('fpk').addEventListener('click', e => {
-if (e.target.id === 'fpk-x' || e.target.id === 'fpk') { if (BSK === BSF) bstop(); $('fpk').hidden = true; FPK = null; renderFood(); return; }
+if (e.target.id === 'fpk-x' || e.target.id === 'fpk') { if (BSK === BSF) bstop(); $('fpk').hidden = true; camBtns(); FPK = null; renderFood(); return; }
 const tb = e.target.closest('[data-fks], [data-fkk], [data-fkm]');
 if (tb && FPK) { const s = tb.dataset; if (s.fks != null) { FPK.tab = s.fks; FPK.bn = 60; } else if (s.fkk != null) { FPK.bk = s.fkk; FPK.bn = 60; } else FPK.bn += 60; fpList(); return; }
 const r = e.target.closest('[data-fid]');
 if (r) { FPK.sel = r.dataset.fid; fpSel(); fpList(); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } return; }
+if (e.target.closest('#fpk-camx')) { bclose(1); return; }
 if (e.target.closest('#fpk-scan')) { bscan(BSF); return; }
 if (e.target.id === 'fpk-log' || e.target.id === 'fpk-lq') { fpLog(e.target.id === 'fpk-lq'); return; }
 if (e.target.id === 'fpk-ok') { const g = +$('fpk-g').value, x = fpX(FPK.sel);
@@ -2240,9 +2241,9 @@ addKind = k; $('add-f').innerHTML = ADD[k].f; $('add-hint').textContent = '';
 document.querySelectorAll('#add-kind button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
 const first = $('a1'); first && first.focus();
 }
-$('addbtn').onclick = () => { $('add').hidden = false; addPick(addKind); };
-$('add-x').onclick = () => { $('add').hidden = true; };
-$('add').onclick = e => { if (e.target.id === 'add') $('add').hidden = true; };
+$('addbtn').onclick = () => { $('add').hidden = false; addPick(addKind); camBtns(); };
+$('add-x').onclick = () => { $('add').hidden = true; camBtns(); };
+$('add').onclick = e => { if (e.target.id === 'add') { $('add').hidden = true; camBtns(); } };
 $('add-kind').onclick = e => { const b = e.target.closest('button'); if (b) addPick(b.dataset.k); };
 $('add-go').onclick = () => {
 const phrase = ADD[addKind].mk();
@@ -2390,7 +2391,7 @@ return `<div class="binfo"><b>Откуда цифры</b>
 function baseView() {
 return `<button class="binf${binfo ? ' on' : ''}" data-binfo="1">ℹ️ Как устроена база и откуда цифры <span>${binfo ? '▴' : '▾'}</span></button>${binfo ? baseInfo() : ''}`
 + `<input id="bq" class="prq" type="search" placeholder="воппер, гречка, творог, штрихкод" autocomplete="off" value="${esc(bq)}">`
-+ `<div class="bsc"><button class="btn ghost" id="bscan">📷 Сканер</button><input id="bcd" class="prq" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="или цифры штрихкода"></div><div id="bcam"></div>`
++ `<div class="bsc"><button class="btn ghost" id="bscan">${camOn() ? '📷 ● камера включена' : '📷 Сканер'}</button><button class="btn ghost camx" id="bscan-x"${camOn() && !BS ? '' : ' hidden'} aria-label="выключить камеру">✕</button><input id="bcd" class="prq" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="или цифры штрихкода"></div><div id="bcam"></div>`
 + `<div class="psort">${Object.keys(BK).map(k => `<button data-bk="${k}" class="${bk === k ? 'on' : ''}">${BK[k]}</button>`).join('')}</div>`
 + `<div id="bsel"></div><div id="bl">${baseList()}</div>`;
 }
@@ -2419,7 +2420,7 @@ const AP_RE = /^➕ продукт «[^«»\n]{1,60}»(?: \d{8,14})?: \d{1,3}(?:
 const apBtn = (code, name) => ADD_PRODUCT ? `<div><button class="tn" data-apo="${/^\d{8,14}$/.test(code || '') && !/^2/.test(code) ? code : ''}" data-apn="${esc(String(name || '').slice(0, 60))}">＋ свой продукт</button></div>` : '';
 function apOpen(code, name) { if (!ADD_PRODUCT) return;
 $('ap-n').value = String(name || '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60); $('ap-b').value = /^\d{8,14}$/.test(code || '') ? code : '';
-['ap-k', 'ap-p', 'ap-f', 'ap-c', 'ap-fb'].forEach(i => { $(i).value = ''; }); $('apk').hidden = false; apCheck(); }
+['ap-k', 'ap-p', 'ap-f', 'ap-c', 'ap-fb'].forEach(i => { $(i).value = ''; }); $('apk').hidden = false; apCheck(); camBtns(); }
 function apRead() { if (!ADD_PRODUCT) return {err: 'Пока выключено.'};
 const nm = $('ap-n').value.replace(/\s+/g, ' ').trim(), n = [...nm].length, code = $('ap-b').value.trim();
 if (!n) return {err: 'Впиши название, как на упаковке.'}; if (n > 60) return {err: 'Название — до 60 символов.'}; if (/[«»]/.test(nm)) return {err: 'В названии — без « и ».'};
@@ -2440,9 +2441,9 @@ try { navigator.clipboard && navigator.clipboard.writeText(r.ph).catch(() => {})
 try { window.dunnLinks.bot(r.ph); hn.textContent = 'Фраза в буфере: в чате зажми поле ввода → «Вставить» → отправить. Добавлю продукт и отвечу.'; }
 catch (err) { hn.textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; } }
 $('apk').addEventListener('input', e => { if (e.target.id === 'ap-b') { const v = e.target.value.replace(/\D+/g, '').slice(0, 14); if (v !== e.target.value) e.target.value = v; } if (ADD_PRODUCT) apCheck(); });
-$('apk').addEventListener('click', e => { if (e.target.id === 'apk-x' || e.target.id === 'apk') { $('apk').hidden = true; return; } if (e.target.id === 'ap-ok') apSend(); });
+$('apk').addEventListener('click', e => { if (e.target.id === 'apk-x' || e.target.id === 'apk') { $('apk').hidden = true; camBtns(); return; } if (e.target.id === 'ap-ok') apSend(); });
 ['prods', 'fpk'].forEach(k => $(k).addEventListener('click', e => { const b = e.target.closest('[data-apo]'); if (b) apOpen(b.dataset.apo, b.dataset.apn); }));
-const bcMsg = q => /^(\d{8}|\d{13})$/.test(q) && !eck(q) ? 'Цифры не сходятся с контрольной — проверь.' : /^2/.test(q) ? 'Это весовой код магазина — он есть только у этой упаковки. Найди продукт по названию или «＋ свой продукт» без штрихкода.' : `Штрихкода ${esc(q)} нет в базе. Сфоткай этикетку (КБЖУ + штрихкод) и отправь Дану — добавлю.`;
+const bcMsg = q => /^(\d{8}|\d{13})$/.test(q) && !eck(q) ? 'Цифры не сходятся с контрольной — проверь.' : /^2/.test(q) ? 'Это весовой код магазина — он есть только у этой упаковки. Найди продукт по названию или «＋ свой продукт» без штрихкода.' : `Штрихкода ${esc(q)} нет в базе. ${ADD_PRODUCT ? 'Нажми «＋ свой продукт» и впиши КБЖУ с этикетки — продукт останется в Базе.' : 'Сфоткай этикетку (КБЖУ + штрихкод) и отправь Дану — добавлю.'}`;
 function bgo() { const q = bq.trim(), h = /^\d{8,14}$/.test(q) ? baseRows().filter(x => x.code && bc0(x.code) === bc0(q)) : []; bsel = h.length === 1 ? h[0].id : null; $('bl').innerHTML = baseList(); baseSel(); }
 const EL = '3211222121221411113212311114131212133112', EP = [0, 11, 13, 14, 19, 25, 28, 21, 22, 26];
 const eck = c => { let s = 0; for (let i = c.length - 2, w = 3; i >= 0; i--, w = 4 - w) s += c[i] * w; return (10 - s % 10) % 10 == c[c.length - 1]; };
@@ -2462,11 +2463,12 @@ if (f) continue; if (n > 4) { c = EP.indexOf(p); if (c < 0) continue; d = c + d;
 if (eck(d)) return d; }
 return ''; }
 let BS = null, BSW = 0, CAM = null, BTOK = 0;
-const BSB = {cam: 'bcam', btn: 'bscan', dg: 'в поле справа от кнопки', hit: c => { bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); }};
-const BSF = {cam: 'fpk-cam', btn: 'fpk-scan', dg: 'в поиск выше', hit: c => { if (!FPK) return; $('fpk-q').value = c; fpCode(c); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } }};
+const BSB = {cam: 'bcam', btn: 'bscan', x: 'bscan-x', dg: 'в поле справа от кнопки', hit: c => { bq = $('bq').value = c; $('bcd').value = ''; bgo(); $('bsel').scrollIntoView({block: 'start', behavior: 'smooth'}); }};
+const BSF = {cam: 'fpk-cam', btn: 'fpk-scan', x: 'fpk-camx', dg: 'в поиск выше', hit: c => { if (!FPK) return; $('fpk-q').value = c; fpCode(c); const i = $('fpk-g'); if (i) { i.focus(); i.select(); } }};
 let BSK = BSB;
 const camOn = () => { if (CAM && CAM.s.getTracks().some(t => t.readyState === 'ended')) camKill(); return !!CAM; };
-function camBtns() { const on = camOn(); [BSB, BSF].forEach(k => { const b = $(k.btn); if (b) b.textContent = BS && BSK === k ? '✕ Стоп' : on ? '📷 ● камера включена' : '📷 Сканер'; }); const d = $('camdot'); if (d) d.hidden = !on || !!BS; }
+const sheetOpen = () => ['fpk', 'apk', 'add', 'bov'].some(i => { const e = $(i); return e && !e.hidden; });
+function camBtns() { const on = camOn(); [BSB, BSF].forEach(k => { const b = $(k.btn), x = $(k.x); if (b) b.textContent = BS && BSK === k ? '✕ Стоп' : on ? '📷 ● камера включена' : '📷 Сканер'; if (x) x.hidden = !on || !!BS; }); const d = $('camdot'); if (d) d.hidden = !on || !!BS || sheetOpen(); }
 function camKill() { if (CAM) { clearTimeout(CAM.t); const s = CAM.s; CAM = null; s.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } camBtns(); }
 function camIdle() { if (CAM) { clearTimeout(CAM.t); CAM.t = setTimeout(camKill, 60000); } camBtns(); }
 function bTorch() { const b = $('bov-l'); let ok = false; try { const t = CAM && CAM.s.getVideoTracks()[0], c = t && t.getCapabilities && t.getCapabilities(); ok = !!(c && c.torch); } catch (e) {} b.hidden = !ok; b.classList.remove('on'); }
@@ -2624,6 +2626,7 @@ $('prlog-hint').textContent = 'В чате зажми поле ввода → «
 catch (err) { $('prlog-hint').textContent = 'Чат не открылся. Фраза в буфере — вставь её боту сам.'; }
 return;
 }
+if (e.target.closest('#bscan-x')) { bclose(1); return; }
 if (e.target.closest('#bscan')) { bscan(); return; }
 if (e.target.closest('[data-binfo]')) { binfo = !binfo; renderProds(); return; }
 const bkb = e.target.closest('[data-bk]');
