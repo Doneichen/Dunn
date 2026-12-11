@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-10 15:41:16Z, sha 843d50e1df0c; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-11 06:10:47Z, sha 8095985ec476; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -78,6 +78,7 @@ li{padding:7px 0;border-top:1px solid var(--ln2);display:flex;gap:10px}
 li:first-child{border-top:0}
 .t{font:12px ui-monospace,Menlo,monospace;color:var(--cy);min-width:44px}
 .due{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+#dwork summary .sub,#dwork li .sub{display:block;margin-top:3px}#dwork li.done{opacity:.5}
 .ok{color:var(--ok)}.bad{color:var(--red)}.warn{color:var(--amb)}
 svg{width:100%;height:auto;display:block}
 /* обзор: плитки */
@@ -502,7 +503,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
 <div class="wrap" id="app" hidden>
   <header><div class="logo">D</div><div class="htx"><h1>DUNN</h1><div class="sub"><i id="ldi" class="ldi ldi-spin" title="загружаю…"></i><span id="upd"></span></div></div><div class="hbtns"><button class="hb hb-add" id="addbtn" title="записать" aria-label="записать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="mebtn" title="мой профиль" aria-label="мой профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><button class="hb" id="thbtn" aria-label="настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb lockbtn" id="lockbtn" title="заблокировать" aria-label="заблокировать"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div></header>
   <button id="camdot" hidden aria-label="выключить камеру">● камера включена · ✕ выключить</button>
-  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="qbox" hidden></div><div class="card" id="ntf" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
+  <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="qbox" hidden></div><div class="card" id="ntf" hidden></div><div class="card" id="dwork" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
   <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
@@ -589,7 +590,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '10.12j';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '11.12k';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -664,6 +665,15 @@ const sub = td.st === 'party' ? `<span class="warn">🎉 ${td.hol || 'празд
 return `<div class="tile wide" data-go="food"><div class="k">🔥 Ударный режим</div><div class="v">${s.cur}<small> дн подряд · рекорд недели ${s.best}</small></div><div class="s">${sub}</div><div class="sdots">${dots}</div></div>`;
 }
 
+const WST = [['review', '👀', 'Ждёт тебя', 'ждёт тебя'], ['work', '🔨', 'Делаю', 'делаю'], ['blocked', '⛔', 'Стоит', 'стоит'], ['done', '✅', 'Готово', 'готово']];
+function renderWork(w) { const el = $('dwork'), g = {}; ((w && Array.isArray(w.items)) ? w.items : []).forEach(x => { if (x && typeof x === 'object') (g[x.st] = g[x.st] || []).push(x); });
+const C = WST.filter(s => g[s[0]]); el.hidden = !C.length; if (!C.length) { el.innerHTML = ''; return; }
+const nb = v => String(v).replace(/ /g, '\u00a0'), row = x => { const go = okId(x.n), dn = x.st === 'done', cl = (go ? 'go ' : '') + (dn ? 'done' : ''),
+sub = [x.p, ...(dn ? [x.done && nb('готово ' + x.done)] : [x.since && nb('с ' + x.since), x.eta && nb('к ' + x.eta)])].filter(Boolean).join(' · ');
+return `<li${cl ? ` class="${cl.trim()}"` : ''}${go ? ` data-nid="${esc(String(x.n).toLowerCase())}"` : ''}><span>${esc(x.t)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}${x.note ? `<span class="cn">${esc(x.note)}</span>` : ''}</span>${go ? '<span class="due">↗</span>' : ''}</li>`; };
+el.innerHTML = `<details${g.review ? ' open' : ''}><summary><h2 style="display:inline">🤖 Дан в работе</h2><span class="sub">${[1, 0, 2, 3].map(i => WST[i]).filter(s => g[s[0]]).map(s => nb(`${s[1]} ${g[s[0]].length} ${s[3]}`)).join(' · ')}</span></summary>`
++ C.map(s => `<div class="sub" style="margin-top:8px"><b>${s[1]} ${s[2]}</b></div><ul>${g[s[0]].map(row).join('')}</ul>`).join('') + `<div class="sub" style="margin-top:8px">обновлено ${esc(w.updated || '—')}</div></details>`; }
+
 function render(d) {
 { const [dd, tt] = String(d.updated || '').split(' '), td = new Date().toLocaleDateString('ru-RU', {day: '2-digit', month: '2-digit'}), wd = ['вс','пн','вт','ср','чт','пт','сб'][new Date().getDay()];
 $('upd').textContent = $('upd').dataset.base = (dd === td ? 'данные на ' + tt : 'данные ' + d.updated); }
@@ -711,6 +721,7 @@ $('rel').innerHTML = `<h2>Релизы</h2>
     ${r.later.length ? '<div class="sub" style="margin-top:8px">ждём</div><ul>' + r.later.map(ri).join('') + '</ul>' : ''}`;
 const N = d.ntf || {}, nl = (h, a, n) => a && a.length ? `<div class="sub" style="margin-top:6px"><b>${h}</b>${n > a.length ? ' · ещё ' + (n - a.length) : ''}</div><ul>${a.map(x => `<li${okId(x.id) ? ` data-nid="${esc(x.id)}"` : ''}><span>${esc(x.t)}</span><span class="due">${esc(x.w || '')}</span></li>`).join('')}</ul>` : '', nh = nl('⏳ Ждёт твоего ответа', N.w, N.wn) + nl('⚠️ Пропущено', N.m, N.mn) + nl('🔜 Скоро', N.s, 0);
 $('ntf').hidden = !nh; $('ntf').innerHTML = '<h2>🔔 Сейчас</h2>' + nh;
+try { renderWork(d.work); } catch (e) { $('dwork').hidden = true; }
 const MN = (d.money || {}).ntf || {}, mh = nl('💸 Скоро списание' + (MN.sum ? ' · ' + rub(MN.sum) : ''), MN.p, MN.pn) + nl('💰 Скоро доход', MN.i, 0); $('mntf').hidden = !mh; $('mntf').innerHTML = '<h2>🔔 Сейчас</h2>' + mh;
 const S = d.sched || []; $('dsch').hidden = !S.length; $('dsch').innerHTML = `<details><summary><h2 style="display:inline">🤖 Что делает Дан</h2></summary>${S.map(g => `<div class="sub" style="margin-top:8px"><b>${esc(g.h)}</b></div><ul>${g.i.map(x => `<li><span>${esc(x[1])}</span><span class="due">${esc(x[0])}</span></li>`).join('')}</ul>`).join('')}<div class="sub" style="margin-top:8px">${esc(d.sched_note || '')}</div></details>` + ((d.checks || []).length ? `<details style="margin-top:10px"><summary><h2 style="display:inline">🧾 Команды проверки</h2></summary><div class="sub">нажми — скопируется, отправь Дану после ответа</div>${d.checks.map(c => `<div class="sub" style="margin-top:10px"><b>${esc(c.t)}</b></div><button class="btn ghost" data-cp="${esc(c.c)}">⧉ ${esc(c.c)}</button><ul class="kbl">${c.i.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>` : '');
 }
@@ -1317,6 +1328,7 @@ el.innerHTML = `<h2>💪 Рекомпозиция и прогноз</h2>${fcVerd
     <details style="margin-top:8px"><summary class="sub">Как считается</summary><div class="sub">${esc(((D||{}).txt||{}).fc||'')}</div></details>`;
 }
 ['ntf', 'mntf'].forEach(k => $(k).addEventListener('click', e => { const l = e.target.closest('[data-nid]'); if (l) dunnLinks.notion(l.dataset.nid); }));
+$('dwork').addEventListener('click', e => { const l = e.target.closest('[data-nid]'); if (l) try { window.dunnLinks.notion(l.dataset.nid); } catch (err) {} });
 $('dsch').addEventListener('click', e => { const b = e.target.closest('[data-cp]'); if (!b) return; try { navigator.clipboard.writeText(b.dataset.cp); b.textContent = '✓ скопировано'; hap(); } catch (x) {} });
 $('fcast').addEventListener('toggle', e => { if (e.target.id === 'fc-what') store.set('dunn_fco', e.target.open ? '1' : '0'); }, true);
 $('fcast').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.fc; if (!k) return;
