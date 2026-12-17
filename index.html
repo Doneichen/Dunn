@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-11 06:10:47Z, sha 8095985ec476; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-17 12:00:39Z, sha c7149854888b; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -355,6 +355,22 @@ details.ml li .mm{width:100%;font:11px ui-monospace,Menlo,monospace;color:var(--
 #rtimer b{font:600 22px ui-monospace,Menlo,monospace;color:var(--cy)}
 #rtimer button{all:unset;cursor:pointer;padding:6px 10px;border-radius:9px;border:1px solid var(--line);font-size:13px}
 .fex input.note{width:100%;box-sizing:border-box;margin-top:6px;padding:8px;border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--tx);font-size:14px}
+.fold{border:1px solid var(--line);border-radius:12px;margin:8px 0 4px;padding:0 10px;background:rgba(var(--ambr),.035)}
+.fold>summary{cursor:pointer;list-style:none;padding:10px 0;-webkit-tap-highlight-color:transparent}.fold>summary::-webkit-details-marker{display:none}
+.fold .fh{display:flex;justify-content:space-between;gap:8px;font-weight:600}.fold .fh small{flex:none;font:12px ui-monospace,Menlo,monospace;color:var(--amb);font-weight:400}
+.fold .fh small.ok{color:var(--ok)}.fold .fh small::after{content:' ▾';color:var(--mut)}.fold[open] .fh small::after{content:' ▴'}
+.fold>summary .sub{margin-top:2px;line-height:1.35}.fold[open]>summary{border-bottom:1px dashed var(--line)}
+.fex .wtag{font:600 10.5px ui-monospace,Menlo,monospace;color:var(--amb);border:1px solid rgba(var(--ambr),.5);border-radius:6px;padding:0 4px;margin-left:4px}
+.fex .ldw{display:flex;gap:6px;align-items:center;margin-top:6px}.fex .ldw input.ld{margin-top:0;flex:1;min-width:0}
+.wrapb{all:unset;cursor:pointer;flex:none;box-sizing:border-box;min-width:40px;height:38px;padding:0 8px;border-radius:9px;border:1px solid var(--amb);color:var(--amb);font:600 13px ui-monospace,Menlo,monospace;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.wus{margin-top:6px;border:1px dashed var(--line);border-radius:9px;padding:0 10px}
+.wus>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px;color:var(--tx2);-webkit-tap-highlight-color:transparent}
+.wus>summary::-webkit-details-marker{display:none}.wus>summary small{font:12px ui-monospace,Menlo,monospace;color:var(--mut)}.wus>summary small.ok{color:var(--ok)}
+.wus>summary small::after{content:' ▾'}.wus[open]>summary small::after{content:' ▴'}
+.wsr{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--ln2);font-size:13.5px;line-height:1.35}.wsr.done span{color:var(--mut);text-decoration:line-through}
+.exft{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}.exft input.note{flex:1 1 100%}
+.tipb{all:unset;cursor:pointer;margin-top:6px;font-size:12px;color:var(--cyd)}.tipb::after{content:' ▾'}.tipb.on{color:var(--cy)}.tipb.on::after{content:' ▴'}
+.tipx{margin-top:6px;padding:8px 10px;border-left:2px solid var(--cyd);border-radius:0 8px 8px 0;background:rgba(var(--cyr),.05);font-size:13.5px;line-height:1.45;color:var(--tx2);white-space:pre-line}
 .btn{all:unset;cursor:pointer;display:block;text-align:center;padding:12px;border-radius:12px;background:var(--cy);color:var(--oncy);font-weight:700;margin-top:12px}
 .btn.ghost{background:transparent;border:1px solid var(--cyd);color:var(--cy)}
 .hint{font-size:13px;color:var(--ok);margin-top:8px;min-height:18px}
@@ -590,7 +606,7 @@ const encGet = () => idb('readonly', s => s.get('enc')).catch(() => null);
 const encSet = v => idb('readwrite', s => s.put(v, 'enc')).catch(() => {});
 const encFetch = () => fetch('data.enc.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json());
 let ENCP = null, PEND = null, TM = [];
-const APP_V = '11.12k';  // версия страницы — видно в шапке; менять при каждой выкладке
+const APP_V = '17.12t';  // версия страницы — видно в шапке; менять при каждой выкладке
 const ldi = (st, t) => { const i = $('ldi'); if (!i) return; i.className = 'ldi ldi-' + st; i.title = t + (TM.length ? ' · ' + TM.join(' · ') + ' с' : ''); };
 const tmark = l => { TM.push(l + ' ' + (performance.now() / 1000).toFixed(1)); if (l === 'данные') ldi('ok', 'загружено'); };
 function applyFresh(d) {
@@ -1347,7 +1363,7 @@ let gmv = 'w0', gMs = '';
 let GD = null, gv = store.get('dunn_gv') || 'cal', gMonth = null, gSel = null, gEx = null, gPi = null, gHist = false, gBest = false;
 const WDS = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
 const MON = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
-const setStr = x => [x.s1, x.s2].filter(v => v != null && v !== '').join(', ') || '—'; /* «было:» + RPE и до отказа прошлого раза (15.11) */ function lastTxt(l) { const [a, b] = setRpes(l); return `${l.load || '—'} × ${setStr(l)}${rpePair({rpe1: a ?? '', rpe2: b ?? ''})} · ${dmy(l.d)}`; } function lastLine(e) { const l = e.name ? lastOf(e.name) : null; return l ? lastTxt(l) : e.last; } /* подсказки «было N» в RPE и до отк. (15.11) */ function prevRpes(e) { const l = e.name ? lastOf(e.name) : null; return l ? setRpes(l) : [null, null]; } const prevPh = v => v == null || v === '' ? '—' : 'было ' + v;
+const setStr = x => [x.s1, x.s2].filter(v => v != null && v !== '').join(', ') || '—'; /* «было:» + RPE и до отказа прошлого раза (15.11) */ function lastTxt(l) { const [a, b] = setRpes(l); return `${l.load || '—'} × ${setStr(l)}${rpePair({rpe1: a ?? '', rpe2: b ?? ''})} · ${dmy(l.d)}`; } function lastLine(e, day, tn) { const l = e.name ? prevOf(e.name, day, tn) : null; return l ? lastTxt(l) + (day && l.day && l.day !== day && !tplOf(e.name, tn).warm ? ' · день ' + l.day : '') : e.last; } /* подсказки «было N» в RPE и до отк. (15.11); 17.12 — тот же тип дня */ function prevRpes(e, day, tn) { const l = e.name ? prevOf(e.name, day, tn) : null; return l ? setRpes(l) : [null, null]; } const prevPh = v => v == null || v === '' ? '—' : 'было ' + v;
 function sessions() {  // дата → {rows, act}
 const m = {};
 GD.log.forEach(x => { (m[x.d] = m[x.d] || {rows: [], act: null}).rows.push(x); });
@@ -1416,9 +1432,9 @@ return n.to ? 'Шаг: ' + cur + ' → ' + n.to + ' (' + n.why + ')' + (n.alt ? 
 function progHint(ex, rr, day) {
 const [lo, hi] = (String(rr || '').match(/\d+/g) || []).map(Number); if (!hi) return null;
 let R = GD.log.filter(x => x.ex === ex && (x.s1 != null || x.s2 != null) && x.day !== 'Лёгкая'); if (!R.length) return null;
-if (day && isBase(tplRr(ex) || rr)) { const D = R.filter(x => x.day === day);
-if (D.length) R = D; else if (day === 'А') { const l = R[R.length - 1]; return {cls: 'ok', txt: `Первый день А: нужна нагрузка на ${lo}–${hi} повторов. ${stepTxt(l.load)}. Выходит больше ${hi} — бери ещё тяжелее`}; }
-else { const L = R.filter(x => !x.day); if (L.length) R = L; } }
+if (day) { const D = R.filter(x => x.day === day);  // 17.12: и для изоляции — как «было» и поля (lastDayOf)
+if (D.length) R = D; else if (day === 'А' && isBase(tplRr(ex) || rr)) { const l = R[R.length - 1]; return {cls: 'ok', txt: `Первый день А: нужна нагрузка на ${lo}–${hi} повторов. ${stepTxt(l.load)}. Выходит больше ${hi} — бери ещё тяжелее`}; }
+else if (day === 'Б') { const L = R.filter(x => !x.day); if (L.length) R = L; } }
 const last = R[R.length - 1], sets = [last.s1, last.s2].filter(v => v != null);
 const lk = x => (x.load || '').toUpperCase().replace(/[\s.]/g, ''), sum = x => (x.s1 || 0) + (x.s2 || 0);
 if (sets.every(v => v >= hi)) return {cls: 'ok', txt: `⬆ Все подходы на ${hi}+ → сегодня на шаг тяжелее. ${stepTxt(last.load)}. Повторы упадут до ~${lo || hi - 4}, это норма`};
@@ -1429,6 +1445,11 @@ if (lo && sets.some(v => v < lo)) return {cls: 'warn', txt: same.length === 1 &&
 return {cls: '', txt: `Цель сегодня: ${sets.map(v => Math.min(hi, v + 1)).join(', ')}. По +1 повтору, пока не будет ${hi} в каждом подходе`};
 }
 function lastOf(ex) { for (let i = GD.log.length - 1; i >= 0; i--) if (GD.log[i].ex === ex) return GD.log[i]; return null; }
+/* 17.12: поля шаблона по названию упражнения — сначала из шаблона черновика, потом из любого (tips, wu, wrap, warm, fold, fold_note) */
+function tplOf(n, tn) { const T = (GD && GD.tpl) || [], t = T.find(x => x.name === tn), own = t && (t.exercises || []).find(e => e.name === n); if (own) return own;
+for (const x of T) for (const e of x.exercises || []) if (e.name === n) return e; return {}; }
+/* «было», подсказка и поля — с прошлого дня того же типа (А ↔ А, Б ↔ Б, «Лёгкая» не в счёт), как lastDayOf; разминка (warm) — просто последний раз */
+const prevOf = (n, day, tn) => tplOf(n, tn).warm ? lastOf(n) : lastDayOf(n, day);
 function gymCal() {
 const S = sessions(), dates = Object.keys(S).sort();
 if (!gMonth) gMonth = GD.today.slice(0, 7);
@@ -1525,7 +1546,7 @@ return name + '\nпрошлый раз ' + dm(pd) + ': ' + (a || 'свой ве�
 }
 let CMP_SEEN = '';
 function cmpExToast(f, i) {
-if (!featOn('cmp') || !f) return; const e = f.ex[i]; if (!e) return;
+if (!featOn('cmp') || !f) return; const e = f.ex[i]; if (!e || tplOf(e.name, f.tpl).warm) return;
 const cS = [e.s1, e.s2].map(v => String(v ?? '').trim()); if (cS.some(v => v === '') || isLite(f)) return;
 const sig = f.date + '|' + e.name + '|' + cS.join(',') + '|' + (e.load || ''); if (sig === CMP_SEEN) return; CMP_SEEN = sig;
 const l = cmpPrev(e.name, f.day, f.date); if (!l) return ftoast(e.name + '\n' + (f.day ? 'первый день ' + f.day + ' с этим упражнением' : 'первый раз') + ' — сравнивать не с чем', 3500);
@@ -1589,7 +1610,7 @@ function newDraft(tplName, day) {
 const t = GD.tpl.find(x => x.name === tplName) || GD.tpl[0];
 if (!day) day = nextDay();
 return {date: GD.today, tpl: t ? t.name : '', min: '', rpe: '', note: '', wu: {}, day,
-ex: (t ? t.exercises : []).map((e, k, A) => { const l = lastDayOf(e.name, day); return {rr0: e.reps || '', sec: e.sec || '', grp: e.grp || '', rest: !!e.rest, gi: e.sec === undefined ? null : A.slice(0, k + 1).filter((x, j) => !j || x.sec !== A[j - 1].sec || x.grp !== A[j - 1].grp || !!x.rest !== !!A[j - 1].rest).length, name: e.name, reps: dayReps(e.reps || '', day), load: l ? l.load : (e.load_hint || ''), s1: '', s2: '', rpe: '', rpe1: '', rpe2: '', ok1: false, ok2: false, sp: '', okp: false, note: '', p1: l && l.s1 != null ? l.s1 : '', p2: l && l.s2 != null ? l.s2 : '', last: l ? lastTxt(l) : ''}; })};
+ex: (t ? t.exercises : []).map((e, k, A) => { const l = e.warm ? lastOf(e.name) : lastDayOf(e.name, day); return {rr0: e.reps || '', sec: e.sec || '', grp: e.grp || '', rest: !!e.rest, gi: e.sec === undefined ? null : A.slice(0, k + 1).filter((x, j) => !j || x.sec !== A[j - 1].sec || x.grp !== A[j - 1].grp || !!x.rest !== !!A[j - 1].rest).length, name: e.name, reps: dayReps(e.reps || '', day), load: l ? l.load : (e.load_hint || ''), s1: '', s2: '', rpe: '', rpe1: '', rpe2: '', ok1: false, ok2: false, sp: '', okp: false, note: '', p1: l && l.s1 != null ? l.s1 : '', p2: l && l.s2 != null ? l.s2 : '', last: l ? lastTxt(l) : ''}; })};
 }
 const SLOT = ['sec', 'grp', 'rest', 'gi'];
 function exSwapContent(f, a, b) { const A = f.ex[a], B = f.ex[b]; if (!A || !B) return;
@@ -1606,6 +1627,53 @@ return `<div class="wcard"><div class="wh"><span>${title}</span><small class="${
     ${L.map(x => { const on = !!(f.wu && f.wu[x.id]); return `<div class="wu${on ? ' done' : ''}"><button class="wck${on ? ' on' : ''}" data-wu="${esc(x.id)}" aria-label="отметить">${on ? '✓' : ''}</button>
       <details><summary>${esc(x.name)}</summary><div class="wd">${esc(x.desc || '')}</div></details></div>`; }).join('')}
     ${key === 'cooldown' && W.evening ? `<div class="sub" style="margin-top:6px">🌙 ${esc(W.evening)}</div>` : ''}</div>`;
+}
+/* ── 17.12: разминочные подходы, «Как выполнять», (х2), раскрывающийся блок «Разминка плеч» ── */
+/* Разминочные подходы: явный список «wu» в шаблоне важнее правила. Правило — предложение (не подтверждено); менять только WU_DEF / WU_N.
+   base (повторы шаблона начинаются с ≤ 8): 1 + число резин в рабочей нагрузке, не больше 3, последний — «рабочая × 3».
+   iso: 1, при 2+ резинах 2; без резины, грифа и кг — нет. Разминка (warm) и «в паузах» (rest) — без них. В объём и прогресс не идут. */
+const WU_DEF = {base: [['рабочая × 3, не до отказа'], ['легче рабочей × 10', 'рабочая × 3, не до отказа'], ['легче рабочей × 10', 'на ступень легче рабочей × 6', 'рабочая × 3, не до отказа']],
+iso: [['легче рабочей × 10–12'], ['легче рабочей × 10–12', 'на ступень легче рабочей × 6']]};
+const WU_N = {base: b => Math.min(3, 1 + b), iso: b => b >= 2 ? 2 : 1};
+const bandCnt = l => Math.max(0, ...String(l || '').split('/').map(p => parseLoad(p).bands.length));  // «ГФ 4.5» и кг — не резина; «Ф / Ф+С-Я» — по тяжёлой части
+function wuSets(f, e) { const T = tplOf(e.name, f.tpl);
+if (Array.isArray(T.wu)) return T.wu.map(String);
+if (T.warm || e.rest) return [];
+const kind = isBase(T.reps || e.rr0 || e.reps) ? 'base' : 'iso', b = bandCnt(e.load), P = parseLoad(e.load);
+if (kind === 'iso' && !b && !P.gf && P.kg == null) return [];
+const L = WU_DEF[kind]; return L[Math.max(1, Math.min(L.length, WU_N[kind](b))) - 1].slice(); }
+const wuDone = (f, e) => { const W = wuSets(f, e), s = e.ws || []; return [W.filter((x, j) => s[j]).length, W.length]; };
+const exDone = x => !!(x.ok1 || x.ok2) || [x.s1, x.s2].some(v => String(v ?? '').trim() !== '');
+const WRAP_TXT = 'резина сложена вдвое — 4 полоски, см. База → Резинки';
+const gTip = new Set();  // открытые «Как выполнять» (по названию, до перезагрузки)
+function exHtml(f, e, i, num, allEx) {
+const T = tplOf(e.name, f.tpl), warm = !!T.warm, W = wuSets(f, e), ws = e.ws || [], wa = W.filter((x, j) => ws[j]).length, tip = String(T.tips || '').trim(), tOn = gTip.has(e.name);
+const h = warm ? null : hintAdj(progHint(e.name, e.reps, f.day), e, f), pr = prevRpes(e, f.day, f.tpl);
+const ld = `<input class="ld" data-k="load" value="${esc(e.load)}" placeholder="резина / вес — ГФ 4.5 + К1, пусто = свой вес">`;
+const legacyP = e.okp || (String(e.sp ?? '').trim() && store.get('dunn_ramp') === '1');  // старый «🔥 Подводящий подход» — только в черновиках, где он уже заполнен
+return `<div class="fex${e.rest ? ' rest' : ''}${warm ? ' warm' : ''}" data-i="${i}"><div class="n"><span>${typeof num === 'string' ? num : num + '.'} ${esc(e.name)}${e.reps ? ` <small>${esc(e.reps)}</small>` : ''}${warm ? ' <small class="wtag">разминка</small>' : ''}</span><span class="acts"><button class="mv" data-up="${i}" ${i ? '' : 'disabled'} aria-label="выше">↑</button><button class="mv" data-dn="${i}" ${i < f.ex.length - 1 ? '' : 'disabled'} aria-label="ниже">↓</button><button class="mv" data-sw="${i}" aria-label="заменить">⇄</button><button class="mv" data-rm="${i}" aria-label="убрать">✕</button></span></div>
+      ${e.swap ? `<select class="fsel swsel" data-swsel="${i}"><option value="">заменить на…</option>${allEx.filter(n => n !== e.name).map(n => `<option>${esc(n)}</option>`).join('')}</select>` : ''}
+      ${e.last ? `<div class="sub pt">было: ${esc(lastLine(e, f.day, f.tpl))}</div>` : ''}${h ? `<div class="phint ${h.cls}">${esc(h.txt)}</div>` : ''}
+      ${T.wrap ? `<div class="ldw">${ld}<button class="wrapb" data-wrap="${esc(T.wrap)}" title="${esc(WRAP_TXT)}" aria-label="${esc(T.wrap)}: ${esc(WRAP_TXT)}">${esc(T.wrap)}</button></div>` : ld}
+      ${W.length ? `<details class="wus" data-wus="${i}"${e.wso ? ' open' : ''}><summary><span>🔥 Разминочные подходы</span><small class="${wa === W.length ? 'ok' : ''}">${wa}/${W.length}</small></summary>${W.map((t, j) => `<div class="wsr${ws[j] ? ' done' : ''}"><button class="wck${ws[j] ? ' on' : ''}" data-ws="${i}_${j}" aria-label="разминочный подход сделан">${ws[j] ? '✓' : ''}</button><span>${j + 1}. ${esc(t)}</span></div>`).join('')}</details>` : ''}
+      <div class="sl sh"><span>#</span><span>повторы</span><span>RPE</span><span>до отк.</span><span></span></div>
+      ${legacyP ? `<div class="sl rmp${e.okp ? ' done' : ''}"><span class="no">П</span><input data-k="sp" inputmode="numeric" value="${esc(e.sp ?? '')}" placeholder="1–2"><span class="rt">рабочий вес, не до отказа</span><button class="ok" data-ok="${i}_p" aria-label="подводящий сделан">${e.okp ? '✓' : ''}</button></div>` : ''}
+      ${[1, 2].map(k => { const rp = setRpe(e, k), on = !!e['ok' + k]; return `<div class="sl${on ? ' done' : ''}"><span class="no">${k}</span><input data-k="s${k}" inputmode="numeric" value="${esc(e['s' + k])}" placeholder="${esc(e['p' + k] === '' || e['p' + k] == null ? '—' : 'было ' + e['p' + k])}"><input data-k="rpe${k}" inputmode="decimal" value="${esc(rp)}" placeholder="${esc(prevPh(pr[k - 1]))}"><input data-k="rir${k}" inputmode="decimal" value="${esc(rirOf(rp))}" placeholder="${esc(prevPh(rirOf(pr[k - 1])))}"><button class="ok" data-ok="${i}_${k}" aria-label="подход сделан">${on ? '✓' : ''}</button></div>`; }).join('')}
+      <div class="exft">${e.note || e.showNote ? `<input class="note" data-k="note" value="${esc(e.note)}" placeholder="заметка к упражнению">` : `<button class="rm" data-note="${i}" style="margin-top:6px;font-size:12px;color:var(--cyd)">＋ заметка</button>`}${tip ? `<button class="tipb${tOn ? ' on' : ''}" data-tip="${i}" aria-expanded="${tOn}">💡 Как выполнять</button>` : ''}</div>${tip ? `<div class="tipx"${tOn ? '' : ' hidden'}>${esc(tip)}</div>` : ''}</div>`;
+}
+function exList(f, allEx) {  // номера внутри двусета; подряд идущие упражнения с одним «fold» — один раскрывающийся пункт
+let h = '', u = 0;
+for (let i = 0; i < f.ex.length; i++) {
+const e = f.ex[i], pv = f.ex[i - 1], fold = String(tplOf(e.name, f.tpl).fold || ''), newSec = e.sec && (!pv || pv.sec !== e.sec), newGrp = e.gi != null && (!pv || pv.gi !== e.gi);
+if (newGrp) u = 0; u++;
+h += `${newSec ? `<div class="gsec">${esc(e.sec)}</div>` : ''}${newGrp && e.grp ? `<div class="ggrp${e.rest ? ' rest' : ''}">${esc(e.grp)}${e.rest ? ' <small>— в паузах между кругами</small>' : ''}</div>` : ''}`;
+if (!fold) { h += exHtml(f, e, i, u, allEx); continue; }
+const run = [i]; while (i + run.length < f.ex.length) { const x = f.ex[i + run.length]; if (x.gi !== e.gi || x.sec !== e.sec || String(tplOf(x.name, f.tpl).fold || '') !== fold) break; run.push(i + run.length); }
+const n = run.length, dn = run.filter(k => exDone(f.ex[k])).length, nx = run.find(k => !exDone(f.ex[k])), note = run.map(k => tplOf(f.ex[k].name, f.tpl).fold_note).find(Boolean) || '';
+const sub = [note, nx == null ? 'всё ✓' : 'дальше: ' + f.ex[nx].name].filter(Boolean).map(esc).join(' · ');
+h += `<details class="fold" data-fold="${esc(fold)}"${f.fo && f.fo[fold] ? ' open' : ''}><summary><div class="fh"><span>${u}. 🔥 ${esc(fold)}</span><small class="${dn === n ? 'ok' : ''}">${dn}/${n}</small></div><div class="sub">${sub}</div></summary>${run.map((k, s) => exHtml(f, f.ex[k], k, u + '.' + (s + 1), allEx)).join('')}</details>`;
+i += n - 1; }
+return h;
 }
 let gmode = store.get('dunn_gmode') || 'str', cdT = null, cdAudio = null, cdLock = null;
 const CDN = 'Беговая дорожка ZENECO';
@@ -1713,20 +1781,8 @@ return modeSeg() + (f.saved && f.sum ? sumCard(f.sum) : '') + (f.saved ? '' : dl
       <select class="fsel" id="w-tpl">${GD.tpl.map(t => `<option${t.name === f.tpl ? ' selected' : ''}>${esc(t.name)}</option>`).join('') || '<option>без шаблона</option>'}</select>
       <input class="finp" type="date" id="w-date" value="${esc(f.date)}"></div>
     <div class="sub" style="margin-top:6px">${esc(((D||{}).txt||{}).wo||'')}</div>
-    <label class="ramp"><input type="checkbox" id="w-ramp"${store.get('dunn_ramp') === '1' ? ' checked' : ''}><span>🔥 Подводящий подход: рабочая нагрузка × 1–2 повтора → отдых 1:30 → рабочие</span></label>
     ${wuCard(f, 'warmup', '🔥 Разминка')}
-    ${f.ex.map((e, i) => { const pv = f.ex[i - 1], newSec = e.sec && (!pv || pv.sec !== e.sec), newGrp = e.gi != null && (!pv || pv.gi !== e.gi);
-let k = 1; for (let j = i - 1; j >= 0 && f.ex[j].gi === e.gi && e.gi != null; j--) k++;
-const num = e.gi != null ? k : i + 1;
-return `${newSec ? `<div class="gsec">${esc(e.sec)}</div>` : ''}${newGrp && e.grp ? `<div class="ggrp${e.rest ? ' rest' : ''}">${esc(e.grp)}${e.rest ? ' <small>— в паузах между кругами</small>' : ''}</div>` : ''}
-      <div class="fex${e.rest ? ' rest' : ''}" data-i="${i}"><div class="n"><span>${num}. ${esc(e.name)}${e.reps ? ` <small>${esc(e.reps)}</small>` : ''}</span><span class="acts"><button class="mv" data-up="${i}" ${i ? '' : 'disabled'} aria-label="выше">↑</button><button class="mv" data-dn="${i}" ${i < f.ex.length - 1 ? '' : 'disabled'} aria-label="ниже">↓</button><button class="mv" data-sw="${i}" aria-label="заменить">⇄</button><button class="mv" data-rm="${i}" aria-label="убрать">✕</button></span></div>
-      ${e.swap ? `<select class="fsel swsel" data-swsel="${i}"><option value="">заменить на…</option>${allEx.filter(n => n !== e.name).map(n => `<option>${esc(n)}</option>`).join('')}</select>` : ''}
-      ${e.last ? `<div class="sub pt">было: ${esc(lastLine(e))}</div>` : ''}${(() => { const h = hintAdj(progHint(e.name, e.reps, f.day), e, f); return h ? `<div class="phint ${h.cls}">${esc(h.txt)}</div>` : ''; })()}
-      <input class="ld" data-k="load" value="${esc(e.load)}" placeholder="резина / вес — ГФ 4.5 + К1, пусто = свой вес">
-      <div class="sl sh"><span>#</span><span>повторы</span><span>RPE</span><span>до отк.</span><span></span></div>
-      ${store.get('dunn_ramp') === '1' ? `<div class="sl rmp${e.okp ? ' done' : ''}"><span class="no">П</span><input data-k="sp" inputmode="numeric" value="${esc(e.sp ?? '')}" placeholder="1–2"><span class="rt">рабочий вес, не до отказа</span><button class="ok" data-ok="${i}_p" aria-label="подводящий сделан">${e.okp ? '✓' : ''}</button></div>` : ''}
-      ${[1, 2].map(k => { const rp = setRpe(e, k), on = !!e['ok' + k]; return `<div class="sl${on ? ' done' : ''}"><span class="no">${k}</span><input data-k="s${k}" inputmode="numeric" value="${esc(e['s' + k])}" placeholder="${esc(e['p' + k] === '' || e['p' + k] == null ? '—' : 'было ' + e['p' + k])}"><input data-k="rpe${k}" inputmode="decimal" value="${esc(rp)}" placeholder="${esc(prevPh(prevRpes(e)[k - 1]))}"><input data-k="rir${k}" inputmode="decimal" value="${esc(rirOf(rp))}" placeholder="${esc(prevPh(rirOf(prevRpes(e)[k - 1])))}"><button class="ok" data-ok="${i}_${k}" aria-label="подход сделан">${on ? '✓' : ''}</button></div>`; }).join('')}
-      ${e.note || e.showNote ? `<input class="note" data-k="note" value="${esc(e.note)}" placeholder="заметка к упражнению">` : `<button class="rm" data-note="${i}" style="margin-top:6px;font-size:12px;color:var(--cyd)">＋ заметка</button>`}</div>`; }).join('')}
+    ${exList(f, allEx)}
     ${wuCard(f, 'cooldown', '🧊 Заминка · растяжка')}
     <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px"><select class="fsel" id="w-add"><option value="">+ добавить упражнение…</option>${allEx.map(n => `<option>${esc(n)}</option>`).join('')}</select><button class="btn ghost" id="w-addc" style="margin:0;padding:10px 12px">свое</button></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px"><input class="finp" id="w-min" inputmode="numeric" placeholder="длительность, мин" value="${esc(f.min)}"><input class="finp" id="w-rpe" inputmode="decimal" placeholder="RPE за тренировку" value="${esc(f.rpe)}"></div>
@@ -1740,7 +1796,7 @@ const plN = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h
 function gymSum(f) {
 const nk = x => (x.load || '—').toUpperCase().replace(/[\s.]/g, ''), num = v => Number(String(v ?? '').replace(',', '.')) || 0;
 let sets = 0, reps = 0; const rec = [];
-f.ex.forEach(e => { const ss = [e.s1, e.s2].filter(v => String(v ?? '').trim() !== ''); if (!ss.length) return; sets += ss.length; const sm = ss.reduce((a, v) => a + num(v), 0); reps += sm;
+f.ex.forEach(e => { if (tplOf(e.name, f.tpl).warm) return; const ss = [e.s1, e.s2].filter(v => String(v ?? '').trim() !== ''); if (!ss.length) return; sets += ss.length; const sm = ss.reduce((a, v) => a + num(v), 0); reps += sm;
 const prev = GD.log.filter(x => x.ex === e.name && x.d < f.date && (x.s1 != null || x.s2 != null)); if (!prev.length) return;
 const heavier = loadScore(e.load) > Math.max(...prev.map(x => loadScore(x.load)));
 const same = prev.filter(x => nk(x) === nk(e)), more = same.length && sm > Math.max(...same.map(x => (x.s1 || 0) + (x.s2 || 0)));
@@ -1760,7 +1816,8 @@ const lines = [`Тренировка ${dm(f.date)} · ${f.tpl}${isLite(f) ? ' ·
 f.ex.forEach((e, i) => { const s = [e.s1, e.s2].filter(v => String(v).trim() !== '').join(', ');
 if (!s && !e.note) return;
 const pv = String(e.sp ?? '').trim() && (e.okp || store.get('dunn_ramp') === '1') ? ' · подв. ' + String(e.sp).trim() : '';
-lines.push(`${i + 1}. ${e.name}: ${e.load || '—'} × ${s || '—'}${rpePair(e)}${pv}${e.note ? ' · ' + e.note : ''}`); });
+const [wa, wn] = wuDone(f, e), wz = wn ? ' · разм. ' + wa + '/' + wn : '';
+lines.push(`${i + 1}. ${e.name}: ${e.load || '—'} × ${s || '—'}${rpePair(e)}${wz}${pv}${e.note ? ' · ' + e.note : ''}`); });
 if (GD.warm) { const [a, A] = wuCount(f, 'warmup'), [c, C] = wuCount(f, 'cooldown'); lines.push(`Разминка ✓ ${a}/${A} · Заминка ✓ ${c}/${C}`); }
 { const mm = String(f.min).trim() || (f.t1 ? String(durMin(f)) : ''); if (mm) lines.push(`Длительность: ${mm} мин`); }
 if (String(f.rpe).trim()) lines.push(`RPE тренировки: ${f.rpe}`);
@@ -1886,12 +1943,12 @@ if (e.target.id === 'g-ex') { gEx = e.target.value; gPi = null; renderGym(); ret
 if (e.target.id === 'w-tpl') { const cur = saveDraftFromDom(), touched = cur && cur.ex.some(x => String(x.s1 || x.s2).trim());
 if (touched && !confirm('Сменить шаблон? Введённые цифры пропадут.')) { e.target.value = cur.tpl; return; }
 const f = newDraft(e.target.value); if (cur) f.date = cur.date; store.set('dunn_wdraft', JSON.stringify(f)); renderGym(); return; }
-if (e.target.dataset && e.target.dataset.swsel !== undefined && e.target.value) { const f = saveDraftFromDom(), i = Number(e.target.dataset.swsel), n = e.target.value, l = lastOf(n), x = f.ex[i];
-const tE = GD.tpl.flatMap(t => t.exercises || []).find(y => y.name === n);
-Object.assign(x, {name: n, reps: tE ? tE.reps || '' : '', load: l ? l.load : (tE ? tE.load_hint || '' : ''), s1: '', s2: '', rpe: '', rpe1: '', rpe2: '', ok1: false, ok2: false, sp: '', okp: false, note: '', showNote: false,
+if (e.target.dataset && e.target.dataset.swsel !== undefined && e.target.value) { const f = saveDraftFromDom(), i = Number(e.target.dataset.swsel), n = e.target.value, l = prevOf(n, f.day, f.tpl), x = f.ex[i];
+const tE = tplOf(n, f.tpl);
+Object.assign(x, {name: n, rr0: tE.reps || '', reps: dayReps(tE.reps || '', f.day), load: l ? l.load : (tE.load_hint || ''), s1: '', s2: '', rpe: '', rpe1: '', rpe2: '', ok1: false, ok2: false, sp: '', okp: false, ws: [], wso: false, note: '', showNote: false,
 p1: l && l.s1 != null ? l.s1 : '', p2: l && l.s2 != null ? l.s2 : '', last: l ? lastTxt(l) : ''}); delete x.swap;
 store.set('dunn_wdraft', JSON.stringify(f)); renderGym(); hap(); return; }
-if (e.target.id === 'w-add' && e.target.value) { const f = saveDraftFromDom(), n = e.target.value, l = lastOf(n);
+if (e.target.id === 'w-add' && e.target.value) { const f = saveDraftFromDom(), n = e.target.value, l = prevOf(n, f.day, f.tpl);
 f.ex.push({...addSlot(f), name: n, reps: '', load: l ? l.load : '', s1: '', s2: '', rpe: '', rpe1: '', rpe2: '', ok1: false, ok2: false, sp: '', okp: false, note: '', last: l ? lastTxt(l) : ''});
 store.set('dunn_wdraft', JSON.stringify(f)); renderGym(); }
 });
@@ -1904,7 +1961,12 @@ function restStart(sec) { let el = $('rtimer');
 if (!el) { el = document.createElement('div'); el.id = 'rtimer'; el.innerHTML = '<span>Отдых</span><b>0:00</b><span style="flex:1"></span><button data-rt="30">+30 с</button><button data-rt="x">✕</button>'; document.body.appendChild(el);
 el.addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return; if (t.dataset.rt === 'x') { clearInterval(rtH); el.style.display = 'none'; rtEnd = 0; rtSave(); } else { rtEnd += 30000; rtSave(); restTick(); } }); }
 rtEnd = Date.now() + sec * 1000; rtSave(); el.style.display = 'flex'; clearInterval(rtH); rtH = setInterval(restTick, 250); restTick(); }
-$('workouts').addEventListener('toggle', e => { if (e.target.id === 'g-hist') gHist = e.target.open; if (e.target.id === 'g-best') gBest = e.target.open; }, true);
+$('workouts').addEventListener('toggle', e => { if (e.target.id === 'g-hist') gHist = e.target.open; if (e.target.id === 'g-best') gBest = e.target.open;
+const t = e.target, ds = t.dataset || {}; if (gv !== 'new' || (ds.fold === undefined && ds.wus === undefined)) return;
+const f = gDraft(); if (!f) return;
+if (ds.fold !== undefined) { f.fo = f.fo || {}; if (!!f.fo[ds.fold] === t.open) return; f.fo[ds.fold] = t.open; }
+else { const x = f.ex[Number(ds.wus)]; if (!x || !!x.wso === t.open) return; x.wso = t.open; }
+store.set('dunn_wdraft', JSON.stringify(f)); }, true);
 $('workouts').addEventListener('click', async e => {
 if (gv === 'prog') {
 const sv = e.target.closest('#g-chart'), pr = e.target.closest('li[data-pi], .pbest .top[data-pi]');
@@ -1925,13 +1987,20 @@ if (b.dataset.d) { gSel = b.dataset.d; renderGym(); hap(); return; }
 if (b.dataset.wu) { const f = saveDraftFromDom(); if (!f) return; f.wu = f.wu || {}; f.wu[b.dataset.wu] = !f.wu[b.dataset.wu]; if (f.wu[b.dataset.wu]) { const n = Date.now(); if (!f.t1) f.t1 = n; f.tl = n; } store.set('dunn_wdraft', JSON.stringify(f));
 const y = window.scrollY; renderGym(); window.scrollTo(0, y); hap(); return; }
 if (b.dataset.note) { const f = saveDraftFromDom(); f.ex[Number(b.dataset.note)].showNote = true; store.set('dunn_wdraft', JSON.stringify(f)); renderGym(); const el = document.querySelector(`.fex[data-i="${b.dataset.note}"] input.note`); el && el.focus(); return; }
+if (b.dataset.ws) { const f = saveDraftFromDom(); if (!f) return; const [i, j] = b.dataset.ws.split('_').map(Number), x = f.ex[i]; if (!x) return;
+x.ws = Array.isArray(x.ws) ? x.ws : []; x.ws[j] = !x.ws[j]; x.wso = true; if (x.ws[j]) { const n = Date.now(); if (!f.t1) f.t1 = n; f.tl = n; }
+store.set('dunn_wdraft', JSON.stringify(f)); const y = window.scrollY; renderGym(); window.scrollTo(0, y); hap();
+if (x.ws[j] && j === wuSets(f, x).length - 1) restStart(90); return; }  // после последнего разминочного — отдых 1:30, как было у подводящего
+if (b.dataset.tip !== undefined) { const f = gDraft(), x = f && f.ex[Number(b.dataset.tip)]; if (!x) return; const on = !gTip.has(x.name); if (on) gTip.add(x.name); else gTip.delete(x.name);
+b.classList.toggle('on', on); b.ariaExpanded = String(on); const tx = b.closest('.fex').querySelector('.tipx'); if (tx) tx.hidden = !on; hap(); return; }
+if (b.dataset.wrap) { ftoast('(' + b.dataset.wrap + ') ' + WRAP_TXT, 4000); hap(); return; }
 if (b.dataset.ok && /_p$/.test(b.dataset.ok)) { const f = saveDraftFromDom(); if (!f) return; const x = f.ex[Number(b.dataset.ok.split('_')[0])]; if (!x) return;
 if (!x.okp && !String(x.sp ?? '').trim()) x.sp = '2';
 x.okp = !x.okp; store.set('dunn_wdraft', JSON.stringify(f)); const y = window.scrollY; renderGym(); window.scrollTo(0, y); hap(); if (x.okp) restStart(90); return; }
 if (b.dataset.ok) { const f = saveDraftFromDom(); if (!f) return; const [i, k] = b.dataset.ok.split('_').map(Number), x = f.ex[i]; if (!x) return;
 if (!x['ok' + k] && !String(x['s' + k] ?? '').trim()) { if (x['p' + k] !== '' && x['p' + k] != null) x['s' + k] = String(x['p' + k]); else { b.animate && b.animate([{transform: 'translateX(-3px)'}, {transform: 'translateX(3px)'}, {transform: 'none'}], 180); return; } }
 x['ok' + k] = !x['ok' + k]; store.set('dunn_wdraft', JSON.stringify(f)); const y = window.scrollY; renderGym(); window.scrollTo(0, y); hap();
-if (x['ok' + k]) restStart(90); return; }
+if (x['ok' + k] && !tplOf(x.name, f.tpl).warm) restStart(90); return; }
 if (b.dataset.rm) { const f = saveDraftFromDom(); f.ex.splice(Number(b.dataset.rm), 1); store.set('dunn_wdraft', JSON.stringify(f)); renderGym(); return; }
 if (b.dataset.up || b.dataset.dn) { const f = saveDraftFromDom(), i = Number(b.dataset.up || b.dataset.dn), j = b.dataset.up ? i - 1 : i + 1;
 if (j < 0 || j >= f.ex.length) return; exSwapContent(f, i, j); store.set('dunn_wdraft', JSON.stringify(f));
@@ -1941,7 +2010,7 @@ if (b.dataset.rd) { const f = saveDraftFromDom(); if (!f) return; const [k, v] =
 if (b.dataset.rdopen) { const f = saveDraftFromDom(); if (!f) return; f.rdOpen = b.dataset.rdopen === '1'; store.set('dunn_wdraft', JSON.stringify(f)); const y = window.scrollY; renderGym(); window.scrollTo(0, y); return; }
 if (b.dataset.wday) { const f = saveDraftFromDom(); if (!f || f.day === b.dataset.wday) return; const day = b.dataset.wday;
 if (f.ex.some(x => String(x.s1 || x.s2 || '').trim())) { if (!confirm('Сменить день? Нагрузка и «было» подставятся с прошлого дня ' + day + ', введённые повторы останутся.')) return; }
-f.day = day; f.ex.forEach(x => { const rr0 = x.rr0 != null ? x.rr0 : (tplRr(x.name) || x.reps); x.rr0 = rr0; x.reps = dayReps(rr0, day); const l = lastDayOf(x.name, day); if (l) { x.load = l.load || ''; x.p1 = l.s1 != null ? l.s1 : ''; x.p2 = l.s2 != null ? l.s2 : ''; x.last = `${l.load || '—'} × ${setStr(l)} · ${dmy(l.d)}`; } });
+f.day = day; f.ex.forEach(x => { const rr0 = x.rr0 != null ? x.rr0 : (tplRr(x.name) || x.reps); x.rr0 = rr0; x.reps = dayReps(rr0, day); const l = prevOf(x.name, day, f.tpl); if (l) { x.load = l.load || ''; x.p1 = l.s1 != null ? l.s1 : ''; x.p2 = l.s2 != null ? l.s2 : ''; x.last = `${l.load || '—'} × ${setStr(l)} · ${dmy(l.d)}`; } });
 store.set('dunn_wdraft', JSON.stringify(f)); const y = window.scrollY; renderGym(); window.scrollTo(0, y); hap(); return; }
 if (b.dataset.dlnow) { if (!confirm('Сделать эту неделю лёгкой? Те же резины, по 1 подходу, RPE 6–7. С понедельника — снова рабочие.')) return; store.set('dunn_dl', monOf(GD.today)); renderGym(); hap(); return; }
 if (b.dataset.dloff) { store.del('dunn_dl'); renderGym(); return; }
