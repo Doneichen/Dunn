@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- dash-promoter: принято 2026-12-22 15:31:36Z, sha 88e4e9e2c417; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
+<!-- dash-promoter: принято 2026-12-22 16:15:30Z, sha 646eadfb8f22; CSP и скрипт dunnLinks ниже ставит приёмщик, правки в них не сохраняются -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <script id="dash-promoter-links">
 /* dunnLinks — единственные ссылки наружу. Ставит приёмщик, правки здесь не сохраняются. См. /dash/README.md */
@@ -521,7 +521,7 @@ header .hbtns{margin-left:auto;display:flex;gap:6px;align-items:center}header .h
   <button id="camdot" hidden aria-label="выключить камеру">● камера включена · ✕ выключить</button>
   <section class="tab" data-tab="home"><div class="card" id="prof" hidden></div><div class="card" id="qbox" hidden></div><div class="card" id="ntf" hidden></div><div class="card" id="dwork" hidden></div><div class="tiles" id="tiles"></div><div class="card" id="rel"></div><div class="card" id="dsch" hidden></div></section>
   <section class="tab" data-tab="food" hidden><div class="seg" id="fseg" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"><button data-fv="diary">Дневник</button><button data-fv="prod">🥫 Продукты</button><button data-fv="vit">💊 Витамины</button><button data-fv="rec">📖 Рецепты</button></div><div class="card" id="fstreak"></div><div class="card" id="fdays"></div><div class="card strat" id="strat" hidden></div><div class="card" id="food"></div><div class="card" id="meals"></div><div class="card" id="prods" hidden></div><div class="card" id="vits" hidden></div><div class="card" id="recs" hidden></div></section>
-  <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(3,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div><div class="card" id="meds"></div><div class="card" id="labs"></div></section>
+  <section class="tab" data-tab="body" hidden><div class="seg" id="btabs" style="grid-template-columns:repeat(4,1fr)"></div><div class="card" id="weight"></div><div class="card" id="fcast"></div><div class="card" id="meas"></div><div class="card" id="steps"></div></section>
   <section class="tab" data-tab="gym" hidden><div class="card" id="workouts"></div></section>
   <section class="tab" data-tab="tasks" hidden><div class="seg" id="tseg" style="margin-top:12px;grid-template-columns:repeat(3,1fr)"><button data-tv="list">📋 Задачи</button><button data-tv="pj">📁 Проекты</button><button data-tv="dl">🔁 Дейлики</button></div><div class="card" id="tdays"></div><div class="card" id="tasks"></div><div class="card" id="dailies" hidden></div></section>
   <section class="tab" data-tab="me" hidden><div class="card" id="me"></div></section><section class="tab" data-tab="money" hidden><div class="card" id="mntf" hidden></div><div class="card" id="money"></div><div class="card" id="mfc"></div><div class="card" id="mdays"></div><div class="card" id="mcats"></div><div class="card" id="mdebts"></div><div class="card" id="mlast"></div></section>
@@ -1353,152 +1353,11 @@ const sl = FC_SL.find(x => x[0] === k); $('fcv-' + k).textContent = fcShow(k, c[
 $('fcast').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.fc) { renderForecast(); hap(); } });
 $('fcast').addEventListener('click', e => { const g = e.target.closest('[data-fcg]'); if (g) { const c = fcGet(); c.goal = Math.max(50, Math.min(110, Math.round((c.goal + Number(g.dataset.fcg)) * 2) / 2)); fcSet(c); renderForecast(); hap(); return; }
 if (e.target.closest('[data-fcr]')) { const c = fcGet(), goal = c.goal; store.del('dunn_fc'); const n = fcGet(); n.goal = goal; fcSet(n); renderForecast(); hap(); } });
-const BTABS = [['w', '⚖️ Вес', ['weight']], ['m', '📏 Замеры', ['meas']], ['s', '👟 Шаги', ['steps']], ['r', '💪 Рекомп.', ['fcast']], ['meds', '💊 Лекарства', ['meds']], ['labs', '🧪 Анализы', ['labs']]];
+const BTABS = [['w', '⚖️ Вес', ['weight']], ['m', '📏 Замеры', ['meas']], ['s', '👟 Шаги', ['steps']], ['r', '💪 Рекомп.', ['fcast']]];
 function applyBtab() { let b = 'w'; try { b = store.get('dunn_btab') || 'w'; } catch (e) {} if (!BTABS.some(x => x[0] === b)) b = 'w';
 $('btabs').innerHTML = BTABS.map(([k, l]) => `<button data-bt="${k}" class="${k === b ? 'on' : ''}">${l}</button>`).join('');
 BTABS.forEach(([k, , ids]) => ids.forEach(id => { const el = $(id); if (el) el.style.display = k === b ? '' : 'none'; })); }
 $('btabs').addEventListener('click', e => { const t = e.target.closest('[data-bt]'); if (!t) return; store.set('dunn_btab', t.dataset.bt); applyBtab(); hap(); window.scrollTo(0, 0); });
-// ── 💊 Лекарства + 🧪 Анализы (курс колопроктолога от 22.12.2026) ──────────────
-const MEDS_SCHED = {
-  "course": "Геморрой — лечение (назначение колопроктолога Трегубова, СМТ, 22.12.2026)",
-  "chat": 439576458,
-  "start": "2026-12-22",
-  "items": [
-    {
-      "id": "fleb1",
-      "n": "Флебодия-600",
-      "ic": "💊",
-      "dose": "1 таблетка",
-      "from": "2026-12-22",
-      "to": "2026-12-26",
-      "slots": ["09:00", "15:00", "21:00"],
-      "with": "во время еды; утреннюю — с завтраком и остальными БАДами",
-      "phase": "Фаза 1 — 3 раза в день (5 дней)"
-    },
-    {
-      "id": "fleb2",
-      "n": "Флебодия-600",
-      "ic": "💊",
-      "dose": "1 таблетка",
-      "from": "2026-12-27",
-      "to": "2027-01-01",
-      "slots": ["09:00", "21:00"],
-      "with": "во время еды",
-      "phase": "Фаза 2 — 2 раза в день (5–6 дней)"
-    },
-    {
-      "id": "fleb3",
-      "n": "Флебодия-600",
-      "ic": "💊",
-      "dose": "1 таблетка",
-      "from": "2027-01-02",
-      "to": "2027-01-16",
-      "slots": ["09:00"],
-      "with": "во время еды",
-      "phase": "Фаза 3 — 1 раз в день (10–20 дней)"
-    },
-    {
-      "id": "svechi",
-      "n": "Свечи Натальсид",
-      "ic": "🕯",
-      "dose": "1 свеча",
-      "from": "2026-12-22",
-      "to": "2026-12-31",
-      "slots": ["21:00"],
-      "with": "1 раз в день, разово после дефекации (ввести ректально)",
-      "phase": "Свечи — курс 10 дней"
-    },
-    {
-      "id": "maz",
-      "n": "Гепариновая мазь / Гепатромбин-Г",
-      "ic": "🧴",
-      "dose": "нанести на узел",
-      "from": "2027-01-01",
-      "to": "2027-01-16",
-      "slots": ["21:00"],
-      "with": "на ночь, на шишку, до полного размягчения узла",
-      "phase": "Мазь — после курса свечей"
-    }
-  ],
-  "note": "Фазы Флебодии переключаются автоматически по датам. Свечи заканчиваются 31.12, мазь стартует 01.01. Длительность фазы 3 — до 16.01 (ориентир; врач сказал 10–20 дней)."
-};
-const medToday = () => { try { return new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Yekaterinburg'}); } catch (e) { return new Date().toISOString().slice(0, 10); } };
-const MT_KEY = 'dunn_meds_taken';
-const mtGet = () => { try { return JSON.parse(store.get(MT_KEY) || '{}') || {}; } catch (e) { return {}; } };
-const mtSet = m => store.set(MT_KEY, JSON.stringify(m));
-const SLOTNM = {'09:00': '🌅 утро', '15:00': '☀️ день', '21:00': '🌙 вечер'};
-function renderMeds() {
-const el = $('meds'); if (!el) return;
-const S = MEDS_SCHED || {}, items = Array.isArray(S.items) ? S.items : [], td = medToday();
-const course0 = S.start || items.map(x => x.from).sort()[0] || '';
-const course1 = items.map(x => x.to).sort().slice(-1)[0] || '';
-const fleb = items.filter(x => /fleb/.test(x.id)).find(x => x.from <= td && td <= x.to);
-const phase = fleb ? fleb.phase : (td < course0 ? 'курс ещё не начался' : (td > course1 ? 'курс завершён' : 'вне фазы'));
-const due = items.filter(x => x.from <= td && td <= x.to);
-const taken = mtGet();
-const slots = [...new Set(due.flatMap(x => Array.isArray(x.slots) ? x.slots : []))].sort();
-let today = '';
-if (!due.length) today = `<div class="sub" style="margin-top:8px">Сегодня приёмов нет.</div>`;
-else {
-let done = 0, total = 0;
-const body = slots.map(sl => {
-const here = due.filter(x => (x.slots || []).includes(sl));
-if (!here.length) return '';
-const rows = here.map(x => {
-const key = td + '|' + x.id + '|' + sl, on = !!taken[key]; total++; if (on) done++;
-const tog = on
-? `<span style="color:var(--ok);font-weight:600;font-size:12px;white-space:nowrap">✓ выпил</span>`
-: `<span style="color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12px;white-space:nowrap">принял</span>`;
-return `<div class="pt" data-mt="${esc(key)}" style="${on ? 'opacity:.5' : ''}"><span>${esc(x.ic || '')} ${esc(x.n)} · ${esc(x.dose)}<span class="st">${esc(x.with || '')}</span></span>${tog}</div>`;
-}).join('');
-return `<div class="lbl" style="margin-top:10px"><span>${SLOTNM[sl] || sl}</span><span>${esc(sl)}</span></div>${rows}`;
-}).join('');
-today = `<div class="selrow" style="margin-top:8px"><span>Сегодня</span><span>принято <b>${done}</b> из ${total}</span></div>${body}`;
-}
-const tl = items.map(x => {
-const active = x.from <= td && td <= x.to;
-return `<div class="ps" style="${active ? 'border-color:var(--cy)' : 'opacity:.5'}"><div class="nm">${esc(x.ic || '')} ${esc(x.n)}${active ? ' · сейчас' : ''}</div><div class="sub">${esc(x.dose)} · ${(x.slots || []).map(esc).join(' / ')}</div><div class="sub">${dmy(x.from)} — ${dmy(x.to)} · ${esc(x.phase || '')}</div></div>`;
-}).join('');
-el.innerHTML = `<h2>💊 Лекарства</h2>
-<div class="selrow"><span>Фаза</span><span style="color:var(--cy);font-weight:600;font-size:13px;text-align:right">${esc(phase)}</span></div>
-<div class="sub">Курс: ${dmy(course0)} — ${dmy(course1)}</div>
-${today}
-<div class="lbl" style="margin-top:14px"><span>Весь курс</span><span class="sub">активное — ярче</span></div>${tl}`;
-}
-$('meds').onclick = e => { const r = e.target.closest('[data-mt]'); if (!r) return; const k = r.dataset.mt, m = mtGet(); if (m[k]) delete m[k]; else m[k] = true; mtSet(m); renderMeds(); hap(); };
-const LB_KEY = 'dunn_labs';
-const lbGet = () => { try { const a = JSON.parse(store.get(LB_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-const lbSet = a => store.set(LB_KEY, JSON.stringify(a));
-const LB_INP = 'width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyd);background:var(--bg2);color:var(--tx);font-size:16px;margin:0 0 8px;font-family:inherit';
-function renderLabs() {
-const el = $('labs'); if (!el) return;
-const a = lbGet().slice().sort((x, y) => (String(x.date) < String(y.date) ? 1 : String(x.date) > String(y.date) ? -1 : 0));
-const td = medToday();
-const form = `<div class="lbl" style="margin-top:4px"><span>Новый анализ</span></div>
-<input id="lab-d" type="date" value="${esc(td)}" style="${LB_INP}">
-<input id="lab-n" placeholder="название (напр. Гемоглобин)" autocomplete="off" style="${LB_INP}">
-<input id="lab-v" placeholder="значение (напр. 148 г/л)" autocomplete="off" style="${LB_INP}">
-<input id="lab-note" placeholder="заметка (необязательно)" autocomplete="off" style="${LB_INP}">
-<button id="lab-add" style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:10px;background:var(--cy);color:var(--oncy);font-weight:700;font-size:15px;cursor:pointer">＋ Добавить</button>`;
-const list = !a.length
-? `<div class="sub" style="margin-top:12px">Пока пусто — добавь первый анализ.</div>`
-: a.map(x => `<div class="ps"><div class="row"><div class="nm">${esc(x.name || '—')}${x.value ? ` · <b style="color:var(--cy)">${esc(x.value)}</b>` : ''}</div><button data-ld="${esc(x.id)}" aria-label="удалить" style="all:unset;cursor:pointer;color:var(--mut);padding:0 2px 0 8px;font-size:15px">✕</button></div><div class="sub">${esc(dmy(x.date))}${x.note ? ' · ' + esc(x.note) : ''}</div></div>`).join('');
-el.innerHTML = `<h2>🧪 Анализы</h2>${form}<div class="lbl" style="margin-top:12px"><span>История</span><span class="sub">${a.length || ''}</span></div>${list}`;
-}
-$('labs').onclick = e => {
-const del = e.target.closest('[data-ld]');
-if (del) { const id = del.dataset.ld; lbSet(lbGet().filter(x => String(x.id) !== String(id))); renderLabs(); hap(); return; }
-if (e.target.closest('#lab-add')) {
-const n = $('lab-n'), v = $('lab-v'), d = $('lab-d'), nt = $('lab-note');
-const name = (n && n.value || '').trim(), val = (v && v.value || '').trim();
-if (!name && !val) { if (n) n.focus(); return; }
-const a = lbGet();
-a.push({id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: (d && d.value) || medToday(), name, value: val, note: (nt && nt.value || '').trim()});
-lbSet(a); renderLabs(); hap();
-}
-};
-renderMeds(); renderLabs();
-
 
 let gmv = 'w0', gMs = '';
 let GD = null, gv = store.get('dunn_gv') || 'cal', gMonth = null, gSel = null, gEx = null, gPi = null, gHist = false, gBest = false;
